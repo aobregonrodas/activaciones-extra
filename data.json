@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T01:55:38.045Z",
+  "updatedAt": "2026-12-03T02:16:48.939Z",
   "ciclos": [
     "202618",
     "202617"
@@ -20,6 +20,18 @@
     {
       "name": "Recuperos",
       "encargado": "Contanza Natalini"
+    },
+    {
+      "name": "Comms CF",
+      "encargado": "Sofia Korbenfeld"
+    },
+    {
+      "name": "Reconocimientos",
+      "encargado": ""
+    },
+    {
+      "name": "Muestras",
+      "encargado": ""
     }
   ],
   "kits": [
@@ -28,18 +40,18 @@
       "area": "Recuperos",
       "encargado": "Contanza Natalini",
       "kitCode": "280064",
-      "kitDesc": "Accion Recuperos",
-      "changesCount": 1,
+      "kitDesc": "Accion Recuperos - ¡Aprovecha este kit al 75%! (Natura)",
+      "changesCount": 0,
       "components": [
         {
           "slot": 1,
-          "sku": "189451",
-          "desc": "ERVA DOCE DES ROLLON CLASSICO 70ML ARG",
-          "stock": 296536,
-          "changed": true,
-          "originalSku": "189452",
-          "originalDesc": "TODODIA DES ROLLON SEM PERFUME 70ML ARG",
-          "originalStock": 547265
+          "sku": "189452",
+          "desc": "TODODIA DES ROLLON SEM PERFUME 70ML ARG",
+          "stock": 547265,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
         },
         {
           "slot": 2,
@@ -68,17 +80,17 @@
       "area": "Recuperos",
       "encargado": "Contanza Natalini",
       "kitCode": "280037",
-      "kitDesc": "Accion Recuperos",
-      "changesCount": 0,
+      "kitDesc": "Accion Recuperos - ¡Aprovecha este kit al 75%! (Avon)",
+      "changesCount": 1,
       "components": [
         {
           "slot": 1,
           "sku": "158720",
           "desc": "AVON DELINEADOR LIQ SUPER DEF BLACK",
           "stock": 9215,
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
+          "changed": true,
+          "originalSku": "167530",
+          "originalDesc": "GEL LINER REFORM TO POWERSTAY BLACK",
           "originalStock": null
         },
         {
@@ -108,7 +120,7 @@
       "area": "Recuperos",
       "encargado": "Contanza Natalini",
       "kitCode": "280217",
-      "kitDesc": "Accion recuperos Avon",
+      "kitDesc": "Accion recuperos Avon - Envio gratis Avon",
       "changesCount": 0,
       "components": [
         {
@@ -125,17 +137,27 @@
     },
     {
       "ciclo": "202618",
-      "area": "Recuperos",
-      "encargado": "Contanza Natalini",
-      "kitCode": "280069",
-      "kitDesc": "Accion recuperos Natura",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "289407",
+      "kitDesc": "Regalo a inicios y reinicios (de ciclo 17) que pasen 2 pedidos consecutivos en sus primeros 2 ciclos(se cobra en ciclo 18) - Si pasan pedido en ciclo 17, se llevan este regalo a elegir(marca natura o avon)",
       "changesCount": 0,
       "components": [
         {
           "slot": 1,
-          "sku": "214891",
-          "desc": "CARTA PARA ACCIONES",
-          "stock": 1025999,
+          "sku": "189443",
+          "desc": "TODODIA DES ROLLON ALGODAO 70ML ARG",
+          "stock": 481455,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "5852",
+          "desc": "TODODIA SAB LIQ FRAMBOESA 300ML MEX",
+          "stock": 4212,
           "changed": false,
           "originalSku": "",
           "originalDesc": "",
@@ -144,18 +166,18 @@
       ]
     },
     {
-      "ciclo": "202617",
+      "ciclo": "202618",
       "area": "Atraccion",
       "encargado": "Melina Domengue",
-      "kitCode": "228809",
-      "kitDesc": "KMPP",
+      "kitCode": "289406",
+      "kitDesc": "Regalo a inicios y reinicios (de ciclo 17) que pasen 2 pedidos consecutivos en sus primeros 2 ciclos(se cobra en ciclo 18) - Si pasan pedido en ciclo 17, se llevan este regalo a elegir(marca natura o avon)",
       "changesCount": 0,
       "components": [
         {
           "slot": 1,
-          "sku": "207793",
-          "desc": "AVON CARE FRUTOS ROJOS CREMA CORPORAL 1L",
-          "stock": 8306,
+          "sku": "189443",
+          "desc": "TODODIA DES ROLLON ALGODAO 70ML ARG",
+          "stock": 481455,
           "changed": false,
           "originalSku": "",
           "originalDesc": "",
@@ -163,6 +185,56 @@
         },
         {
           "slot": 2,
+          "sku": "5852",
+          "desc": "TODODIA SAB LIQ FRAMBOESA 300ML MEX",
+          "stock": 4212,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "228809",
+      "kitDesc": "KMPP C18 - Kit bonificado Avon paso 1",
+      "changesCount": 2,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "189451",
+          "desc": "ERVA DOCE DES ROLLON CLASSICO 70ML ARG",
+          "stock": 296536,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "207793",
+          "desc": "AVON CARE FRUTOS ROJOS CREMA CORPORAL 1L",
+          "stock": 8306,
+          "changed": true,
+          "originalSku": "2831",
+          "originalDesc": "TODODIA FRAMBOESA SAB BARRA 5X90G COL",
+          "originalStock": 44643
+        },
+        {
+          "slot": 3,
+          "sku": "207820",
+          "desc": "AVON POWERSTAY LAB LÍQ VINYL MAGENTA FAS",
+          "stock": 7463,
+          "changed": true,
+          "originalSku": "207662",
+          "originalDesc": "AVON CARE ACEITE COCO CREMA CORPORAL 1L",
+          "originalStock": 18882
+        },
+        {
+          "slot": 4,
           "sku": "207741",
           "desc": "ADV TECH NUTRICIÓN ABSOLUTA SERUM 30ML",
           "stock": 101053,
@@ -172,20 +244,10 @@
           "originalStock": null
         },
         {
-          "slot": 3,
-          "sku": "207820",
-          "desc": "AVON POWERSTAY LAB LÍQ VINYL MAGENTA FAS",
-          "stock": 7463,
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null
-        },
-        {
-          "slot": 4,
-          "sku": "2831",
-          "desc": "TODODIA FRAMBOESA SAB BARRA 5X90G COL",
-          "stock": 44643,
+          "slot": 5,
+          "sku": "208710",
+          "desc": "AVON POWERSTAY LABIAL LÍQ STAY PUT SANGR",
+          "stock": -22,
           "changed": false,
           "originalSku": "",
           "originalDesc": "",
@@ -194,11 +256,11 @@
       ]
     },
     {
-      "ciclo": "202617",
+      "ciclo": "202618",
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "228810",
-      "kitDesc": "KMPP",
+      "kitDesc": "KMPP C18 - Kit bonificado Natura paso 1",
       "changesCount": 0,
       "components": [
         {
@@ -223,9 +285,1979 @@
         },
         {
           "slot": 3,
+          "sku": "207662",
+          "desc": "AVON CARE ACEITE COCO CREMA CORPORAL 1L",
+          "stock": 18882,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 4,
+          "sku": "207741",
+          "desc": "ADV TECH NUTRICIÓN ABSOLUTA SERUM 30ML",
+          "stock": 101053,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 5,
+          "sku": "208710",
+          "desc": "AVON POWERSTAY LABIAL LÍQ STAY PUT SANGR",
+          "stock": -22,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "228811",
+      "kitDesc": "KMPP C18 - Kit bonificado Avon paso 2",
+      "changesCount": 2,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "208695",
+          "desc": "AVON ULTRA MATTE LABIAL WILD CHERRY",
+          "stock": 3146,
+          "changed": true,
+          "originalSku": "207446",
+          "originalDesc": "LOVU EDP PARA ELLA 50ML",
+          "originalStock": 635
+        },
+        {
+          "slot": 2,
+          "sku": "207550",
+          "desc": "LOVU CONNECTED EDP PARA ELLA 50ML",
+          "stock": 3725,
+          "changed": true,
+          "originalSku": "214019",
+          "originalDesc": "AVON ULTRA MATTE LIPSTICK ROSEBERRY RED",
+          "originalStock": 767
+        },
+        {
+          "slot": 3,
+          "sku": "222087",
+          "desc": "AC HID FAC HIDRATANTE 100G",
+          "stock": 21683,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 4,
+          "sku": "207759",
+          "desc": "FOOTWORKS GUAYABA MARACUYÁ CR EXFO 80G",
+          "stock": 4296,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 5,
+          "sku": "207779",
+          "desc": "FOOTWORKS GUAYABA MCJ SPRAY REFRES 100ML",
+          "stock": 5070,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "228812",
+      "kitDesc": "KMPP C18 - Kit bonificado Natura paso 2",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "132557",
+          "desc": "TODODIA HID DES FRAM 400ML ETQ ARG AVN",
+          "stock": 190471,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "111176",
+          "desc": "KAIAK CLASS FEM EDT 100ML MEX",
+          "stock": 33437,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "164518",
+          "desc": "LUMINA COND PR TERM FORCA 150ML PS",
+          "stock": 11062,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "228813",
+      "kitDesc": "KMPP C18 - Kit bonificado Avon paso 3",
+      "changesCount": 1,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "207580",
+          "desc": "FAR AWAY ORIGINAL EDP 50ML",
+          "stock": 4564,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "207686",
+          "desc": "ANEW AH CREMA FAC 50G",
+          "stock": 8038,
+          "changed": true,
+          "originalSku": "207622",
+          "originalDesc": "ANEW POWER CREMA FACIAL 50G",
+          "originalStock": 791
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "228814",
+      "kitDesc": "KMPP C18 - Kit bonificado Natura paso 3",
+      "changesCount": 1,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "174921",
+          "desc": "UNA MASCARA DE CILIOS MULTI HD 9G",
+          "stock": 3970,
+          "changed": true,
+          "originalSku": "106123",
+          "originalDesc": "UNA MASCARA CILIOS 2 EM 1",
+          "originalStock": 2442
+        },
+        {
+          "slot": 2,
+          "sku": "111172",
+          "desc": "KAIAK URBE MASC EDT 100ML MEX",
+          "stock": 108275,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "228815",
+      "kitDesc": "KMPP C18 - Kit bonificado Avon paso 4",
+      "changesCount": 3,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "135847",
+          "desc": "300 KMH EDT SURFER 100ML",
+          "stock": 730,
+          "changed": true,
+          "originalSku": "135849",
+          "originalDesc": "300 KMH TURBO DES COLONIA 100ML",
+          "originalStock": 22886
+        },
+        {
+          "slot": 2,
+          "sku": "168779",
+          "desc": "GEL LINER POWERSTAY SILVER SHIMMER",
+          "stock": 11268,
+          "changed": true,
+          "originalSku": "167530",
+          "originalDesc": "GEL LINER REFORM TO POWERSTAY BLACK",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "235677",
+          "desc": "BOLSO KIT 4 MIS PRIMEROS PASOS",
+          "stock": 17952,
+          "changed": true,
+          "originalSku": "207623",
+          "originalDesc": "ANEW VITAMINA C SÉRUM FAC ANTIOXIDA 30ML",
+          "originalStock": -52
+        },
+        {
+          "slot": 4,
+          "sku": "207501",
+          "desc": "AVON ULTRA ESMALTE UÑAS NUDE SECRET",
+          "stock": 5880,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 5,
+          "sku": "235677",
+          "desc": "BOLSO KIT 4 MIS PRIMEROS PASOS",
+          "stock": 17952,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "228816",
+      "kitDesc": "KMPP C18 - Kit bonificado Natura paso 4",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "70720",
+          "desc": "UNA LP OLHO KAJAL PRETO 1,14G MEX",
+          "stock": 13483,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "133503",
+          "desc": "CHRONOS D AGUA MICELAR PS 150ML",
+          "stock": 8108,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "134725",
+          "desc": "CHRONOS D AS 45 FPS30 DIA PS 40G",
+          "stock": 4875,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 4,
+          "sku": "235677",
+          "desc": "BOLSO KIT 4 MIS PRIMEROS PASOS",
+          "stock": 17952,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 5,
+          "sku": "34262",
+          "desc": "UNA DELINEADOR FIBRA NEGRO 1ML MEX",
+          "stock": 6802,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "274928",
+      "kitDesc": "Regalo a inicios en su primer pedido regalo a elegir. PEDIDO NATURA",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "272034",
+          "desc": "REGALO DE BIENVENIDA NATURA",
+          "stock": null,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "272031",
+          "desc": "TARJETON REGALO DE BIENVENIDA N",
+          "stock": null,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "207763",
+          "desc": "AVON MÁSCARA VOLUMEN Y DEFINICIÓN NEGRO",
+          "stock": 5055,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 4,
+          "sku": "70983",
+          "desc": "EKOS HID MAOS CASTANHA 75G ARG",
+          "stock": 166532,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "274926",
+      "kitDesc": "Regalo a inicios en su primer pedido regalo a elegir. PEDIDO AVON",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "272034",
+          "desc": "REGALO DE BIENVENIDA NATURA",
+          "stock": null,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "272031",
+          "desc": "TARJETON REGALO DE BIENVENIDA N",
+          "stock": null,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "207763",
+          "desc": "AVON MÁSCARA VOLUMEN Y DEFINICIÓN NEGRO",
+          "stock": 5055,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 4,
+          "sku": "70983",
+          "desc": "EKOS HID MAOS CASTANHA 75G ARG",
+          "stock": 166532,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "282558",
+      "kitDesc": "Kit digitable para cbs que hacen su pedido avon o c&e con un 50% off",
+      "changesCount": 2,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "131159",
+          "desc": "WILD COUNTRY DES AERO ORIGINAL NEW 150ML",
+          "stock": 43371,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "127151",
+          "desc": "WILD COUNTRY DES ROLL ON 50ML",
+          "stock": 402877,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "214015",
+          "desc": "AVON ULTRA MATTE LIPSTICK ROSA CARMIM",
+          "stock": 5896,
+          "changed": true,
+          "originalSku": "201581",
+          "originalDesc": "AVON DELINEADOR RETR BLACK REFOR",
+          "originalStock": 47562
+        },
+        {
+          "slot": 4,
+          "sku": "ANEW POWER SÉRUM FACIAL 30ML",
+          "desc": "Producto ANEW POWER SÉRUM FACIAL 30ML",
+          "stock": null,
+          "changed": true,
+          "originalSku": "214001",
+          "originalDesc": "AVON ULTRA MATTE LIPSTICK NUDE CARMES",
+          "originalStock": 2326
+        },
+        {
+          "slot": 5,
+          "sku": "207704",
+          "desc": "ANEW CREMA VITA C CREMA FACIAL FPS50 50G",
+          "stock": 9417,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 6,
+          "sku": "207623",
+          "desc": "ANEW VITAMINA C SÉRUM FAC ANTIOXIDA 30ML",
+          "stock": -52,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "289411",
+      "kitDesc": "Kit digitable para cbs que hacen su pedido Natura con un 50% off",
+      "changesCount": 1,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "56754",
+          "desc": "KAIAK FEM DES SPRAY 100ML",
+          "stock": 78226,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "189391",
+          "desc": "KAIAK DES ROLLON CLASSICO FEM 75ML",
+          "stock": 62573,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "121599",
+          "desc": "EKOS SH PATAUA NFV 30ML LTM",
+          "stock": 1057,
+          "changed": true,
+          "originalSku": "162315",
+          "originalDesc": "EKOS HID LABIAL CACAU 3,5G",
+          "originalStock": 1079
+        },
+        {
+          "slot": 4,
+          "sku": "112776",
+          "desc": "EKOS TONICO PATAUA CAPIL ANGT 30ML",
+          "stock": 252,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 5,
+          "sku": "113245",
+          "desc": "EKOS COND PATAUA ANGT 300ML",
+          "stock": 3633,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 6,
+          "sku": "75955",
+          "desc": "EKOS EDT ACAI F 150ML ARG",
+          "stock": 75131,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 7,
+          "sku": "70720",
+          "desc": "UNA LP OLHO KAJAL PRETO 1,14G MEX",
+          "stock": 13483,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 8,
+          "sku": "118797",
+          "desc": "UNA PRIMER FACIAL FPS 40",
+          "stock": 339,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "289399",
+      "kitDesc": "Premio por Indicar cbs - hasta c1 2027 - pedido natura",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "207601",
+          "desc": "300KM/H BOOST EDT PARA ÉL 100ML",
+          "stock": 10474,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "111175",
+          "desc": "KAIAK OCEANO MASC EDT 100ML MEX",
+          "stock": 20372,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "148472",
+          "desc": "UNA BATOM ULTRA CARE 24H ROSA 2C 7ML 7ML",
+          "stock": 1911,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "289398",
+      "kitDesc": "Premio por Indicar cbs - hasta c1 2027 - pedido natura",
+      "changesCount": 1,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "207482",
+          "desc": "AVON EXXTRAVAGANT VOLU MÁSCARA WTP BLACK",
+          "stock": 10199,
+          "changed": true,
+          "originalSku": "135234",
+          "originalDesc": "AVON LASH GENIUS MASCARA MULTIBEN PRETO",
+          "originalStock": 8455
+        },
+        {
+          "slot": 2,
+          "sku": "187746",
+          "desc": "AVON ILUMINADOR EN POLVO GLISTENING GOLD",
+          "stock": 22902,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "289401",
+      "kitDesc": "Premio por Indicar cbs - hasta c1 2027 - pedido natura",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "288418",
+          "desc": "TERMO IYG N",
+          "stock": 368,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "289408",
+      "kitDesc": "Premio por Indicar cbs - hasta c1 2027 - pedido natura",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "177776",
+          "desc": "AVON UT PALETA SOMBRA NATURAL IMP",
+          "stock": 1930,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "158481",
+          "desc": "CUCINA DONNA PLANCHETA",
+          "stock": 404,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "289397",
+      "kitDesc": "Premio por Indicar cbs - hasta c1 2027 - pedido avon",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "207601",
+          "desc": "300KM/H BOOST EDT PARA ÉL 100ML",
+          "stock": 10474,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "111175",
+          "desc": "KAIAK OCEANO MASC EDT 100ML MEX",
+          "stock": 20372,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "148472",
+          "desc": "UNA BATOM ULTRA CARE 24H ROSA 2C 7ML 7ML",
+          "stock": 1911,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "289403",
+      "kitDesc": "Premio por Indicar cbs - hasta c1 2027 - pedido avon",
+      "changesCount": 1,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "207482",
+          "desc": "AVON EXXTRAVAGANT VOLU MÁSCARA WTP BLACK",
+          "stock": 10199,
+          "changed": true,
+          "originalSku": "135234",
+          "originalDesc": "AVON LASH GENIUS MASCARA MULTIBEN PRETO",
+          "originalStock": 8455
+        },
+        {
+          "slot": 2,
+          "sku": "187746",
+          "desc": "AVON ILUMINADOR EN POLVO GLISTENING GOLD",
+          "stock": 22902,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "288417",
+          "desc": "MATE IYG N",
+          "stock": 1380,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "289402",
+      "kitDesc": "Premio por Indicar cbs - hasta c1 2027 - pedido avon",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "288418",
+          "desc": "TERMO IYG N",
+          "stock": 368,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "289405",
+      "kitDesc": "Premio por Indicar cbs - hasta c1 2027 - pedido avon",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "168782",
+          "desc": "GEL LINER REFORM TO POWERSTAY COBALT",
+          "stock": 17358,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "177776",
+          "desc": "AVON UT PALETA SOMBRA NATURAL IMP",
+          "stock": 1930,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "158481",
+          "desc": "CUCINA DONNA PLANCHETA",
+          "stock": 404,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "289404",
+      "kitDesc": "Regalo a inicios y reinicios (de ciclo 16) que pasen 3 pedidos en sus primeros 3 ciclos(se cobra en ciclo 18) - regalo a elegir",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "72197",
+          "desc": "TODODIA SPRAY PERFUMADO FRUVER 200ML PM",
+          "stock": 123629,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "132557",
+          "desc": "TODODIA HID DES FRAM 400ML ETQ ARG AVN",
+          "stock": 190471,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "289400",
+      "kitDesc": "Regalo a inicios y reinicios (de ciclo 16) que pasen 3 pedidos en sus primeros 3 ciclos(se cobra en ciclo 18) - regalo a elegir",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "72197",
+          "desc": "TODODIA SPRAY PERFUMADO FRUVER 200ML PM",
+          "stock": 123629,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "132557",
+          "desc": "TODODIA HID DES FRAM 400ML ETQ ARG AVN",
+          "stock": 190471,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Recuperos",
+      "encargado": "Contanza Natalini",
+      "kitCode": "280069",
+      "kitDesc": "Accion recuperos Natura - Envio gratis Natura",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "214891",
+          "desc": "CARTA PARA ACCIONES",
+          "stock": 1025999,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Campañas",
+      "encargado": "Camila Cassano",
+      "kitCode": "SIN-KIT-01",
+      "kitDesc": "Materiales de Apoyo",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "120922",
+          "desc": "SOBRES NATURA MATERIAL APOYO X 3UNID AR",
+          "stock": 35816,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Campañas",
+      "encargado": "Camila Cassano",
+      "kitCode": "114439",
+      "kitDesc": "Materiales de Apoyo",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "109942",
+          "desc": "BOLSA MATERIAL DE APOYO 2021 ARG",
+          "stock": 90429,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Campañas",
+      "encargado": "Camila Cassano",
+      "kitCode": "SIN-KIT-02",
+      "kitDesc": "Materiales de Apoyo",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "170646",
+          "desc": "MANTEL CON LOGO NATURA ARG",
+          "stock": 2701,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Campañas",
+      "encargado": "Camila Cassano",
+      "kitCode": "SIN-KIT-03",
+      "kitDesc": "Materiales de Apoyo",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "170645",
+          "desc": "BANDERA CON LOGO NATURA ARG",
+          "stock": 3728,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Campañas",
+      "encargado": "Camila Cassano",
+      "kitCode": "SIN-KIT-04",
+      "kitDesc": "Materiales de Apoyo",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "168965",
+          "desc": "EXHIBIDOR GRAFICAS ARG",
+          "stock": 1,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Reconocimientos",
+      "encargado": "",
+      "kitCode": "SIN-KIT-05",
+      "kitDesc": "Se le entrega como regalo en proximo pedido una pulcera a las CBs que alcanzaron por primera vez el nivel zafiro en la V1 2026",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "96814",
+          "desc": "PULSERA DIJE ZAFIRO ARG",
+          "stock": 1994,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "MKT",
+      "encargado": "Catalina Pelella",
+      "kitCode": "SIN-KIT-06",
+      "kitDesc": "Muestras de regalo para activas pasando pedido Avon",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "225222",
+          "desc": "BLACK SUEDE ORIGINAL RESTAGE CARD FRAG",
+          "stock": 387822,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Muestras",
+      "encargado": "",
+      "kitCode": "MUESTRAS",
+      "kitDesc": "Muestras del ciclo",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "214420",
+          "desc": "HOMEM AMS EAU PARFUM EVOL 3X1ML TERC LTM",
+          "stock": 215024,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "203361",
+          "desc": "HUMOR AMS EDT CONEXAO PG 3X1ML TERC LTM",
+          "stock": 158758,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "203312",
+          "desc": "HUMOR AMS EDT FESTIVAL PG 3X1ML TERC LTM",
+          "stock": 164958,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Recuperos",
+      "encargado": "Contanza Natalini",
+      "kitCode": "270614",
+      "kitDesc": "Pasa pedido y llevate este kit al 75% (Natura)",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "111175",
+          "desc": "KAIAK OCEANO MASC EDT 100ML MEX",
+          "stock": 20372,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Recuperos",
+      "encargado": "Contanza Natalini",
+      "kitCode": "270557",
+      "kitDesc": "Pasa pedido y llevate este kit al 75% (Avon)",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "207597",
+          "desc": "FAR AWAY SHINE EDP PARA ELLA 50ML",
+          "stock": 8244,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "207541",
+          "desc": "FAR AWAY SHINE CR PERFUMADA CUERPO 90ML",
+          "stock": 52495,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Recuperos",
+      "encargado": "Contanza Natalini",
+      "kitCode": "280069",
+      "kitDesc": "Accion recuperos Natura - Envio gratis Natura",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "214891",
+          "desc": "CARTA PARA ACCIONES",
+          "stock": 1025999,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Recuperos",
+      "encargado": "Contanza Natalini",
+      "kitCode": "280217",
+      "kitDesc": "Accion recuperos Avon - Envio gratis Avon",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "214891",
+          "desc": "CARTA PARA ACCIONES",
+          "stock": 1025999,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Campañas",
+      "encargado": "Camila Cassano",
+      "kitCode": "296984",
+      "kitDesc": "PREMIO TRAMO 1 - BRONCE OP1 (Labial Rojo Malva) - COD ESPEJO NATURA",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "72197",
+          "desc": "TODODIA SPRAY PERFUMADO FRUVER 200ML PM",
+          "stock": 123629,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "214020",
+          "desc": "Producto 214020",
+          "stock": 5430,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "189451",
+          "desc": "ERVA DOCE DES ROLLON CLASSICO 70ML ARG",
+          "stock": 296536,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 4,
+          "sku": "201581",
+          "desc": "AVON DELINEADOR RETR BLACK REFOR",
+          "stock": 47562,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Campañas",
+      "encargado": "Camila Cassano",
+      "kitCode": "296955",
+      "kitDesc": "PREMIO TRAMO 1 - BRONCE OP2 (Labial Nude Terracota) - COD ESPEJO NATURA",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "72197",
+          "desc": "TODODIA SPRAY PERFUMADO FRUVER 200ML PM",
+          "stock": 123629,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "214006",
+          "desc": "Producto 214006",
+          "stock": 33148,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "189451",
+          "desc": "ERVA DOCE DES ROLLON CLASSICO 70ML ARG",
+          "stock": 296536,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 4,
+          "sku": "201581",
+          "desc": "AVON DELINEADOR RETR BLACK REFOR",
+          "stock": 47562,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Campañas",
+      "encargado": "Camila Cassano",
+      "kitCode": "296983",
+      "kitDesc": "PREMIO TRAMO 1 - PLATA OP1 (LUNA CLASSICO) - COD ESPEJO NATURA",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "116583",
+          "desc": "LUNA CLASSICO 75ML EDT LTM",
+          "stock": 23368,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "111175",
+          "desc": "KAIAK OCEANO MASC EDT 100ML MEX",
+          "stock": 20372,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Campañas",
+      "encargado": "Camila Cassano",
+      "kitCode": "296967",
+      "kitDesc": "PREMIO TRAMO 1 - PLATA OP2 (LUNA ABSOLUTA) - COD ESPEJO NATURA",
+      "changesCount": 1,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "116583",
+          "desc": "LUNA CLASSICO 75ML EDT LTM",
+          "stock": 23368,
+          "changed": true,
+          "originalSku": "116582",
+          "originalDesc": "LUNA EDT ABSUTA 75ML MEX",
+          "originalStock": -19
+        },
+        {
+          "slot": 2,
+          "sku": "111175",
+          "desc": "KAIAK OCEANO MASC EDT 100ML MEX",
+          "stock": 20372,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Campañas",
+      "encargado": "Camila Cassano",
+      "kitCode": "296971",
+      "kitDesc": "PREMIO TRAMO 1 - ORO OP1 (SERUM PLATINUM) - COD ESPEJO NATURA",
+      "changesCount": 1,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "2726",
+          "desc": "UNA ARTISAN EDP 50ML FEM COL",
+          "stock": 4726,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "212988",
+          "desc": "ESSENCIAL EDP SAFRAN MASC 100ML LTM",
+          "stock": 2080,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "207625",
+          "desc": "ANEW POWER SÉRUM FACIAL 30ML",
+          "stock": 3008,
+          "changed": true,
+          "originalSku": "207622",
+          "originalDesc": "ANEW POWER CREMA FACIAL 50G",
+          "originalStock": 791
+        },
+        {
+          "slot": 4,
+          "sku": "201541",
+          "desc": "ANEW PLATINUM LIFTING SERUM 30ML",
+          "stock": 0,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Campañas",
+      "encargado": "Camila Cassano",
+      "kitCode": "296966",
+      "kitDesc": "PREMIO TRAMO 1 - ORO OP2 (POWER SERUM) - COD ESPEJO NATURA",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "2726",
+          "desc": "UNA ARTISAN EDP 50ML FEM COL",
+          "stock": 4726,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "212988",
+          "desc": "ESSENCIAL EDP SAFRAN MASC 100ML LTM",
+          "stock": 2080,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "207622",
+          "desc": "ANEW POWER CREMA FACIAL 50G",
+          "stock": 791,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 4,
+          "sku": "207625",
+          "desc": "ANEW POWER SÉRUM FACIAL 30ML",
+          "stock": 3008,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Campañas",
+      "encargado": "Camila Cassano",
+      "kitCode": "297122",
+      "kitDesc": "PREMIO TRAMO 1 - BRONCE OP1 (Labial Rojo Malva) - COD ESPEJO AVON",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "72197",
+          "desc": "TODODIA SPRAY PERFUMADO FRUVER 200ML PM",
+          "stock": 123629,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "214020",
+          "desc": "Producto 214020",
+          "stock": 5430,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "189451",
+          "desc": "ERVA DOCE DES ROLLON CLASSICO 70ML ARG",
+          "stock": 296536,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 4,
+          "sku": "201581",
+          "desc": "AVON DELINEADOR RETR BLACK REFOR",
+          "stock": 47562,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Campañas",
+      "encargado": "Camila Cassano",
+      "kitCode": "297145",
+      "kitDesc": "PREMIO TRAMO 1 - BRONCE OP2 (Labial Nude Terracota) - COD ESPEJO AVON",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "72197",
+          "desc": "TODODIA SPRAY PERFUMADO FRUVER 200ML PM",
+          "stock": 123629,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "214006",
+          "desc": "Producto 214006",
+          "stock": 33148,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "189451",
+          "desc": "ERVA DOCE DES ROLLON CLASSICO 70ML ARG",
+          "stock": 296536,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 4,
+          "sku": "201581",
+          "desc": "AVON DELINEADOR RETR BLACK REFOR",
+          "stock": 47562,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Campañas",
+      "encargado": "Camila Cassano",
+      "kitCode": "297120",
+      "kitDesc": "PREMIO TRAMO 1 - PLATA OP1 (LUNA CLASSICO) - COD ESPEJO AVON",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "116583",
+          "desc": "LUNA CLASSICO 75ML EDT LTM",
+          "stock": 23368,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "111175",
+          "desc": "KAIAK OCEANO MASC EDT 100ML MEX",
+          "stock": 20372,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Campañas",
+      "encargado": "Camila Cassano",
+      "kitCode": "297134",
+      "kitDesc": "PREMIO TRAMO 1 - PLATA OP2 (LUNA ABSOLUTA) - COD ESPEJO AVON",
+      "changesCount": 1,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "116583",
+          "desc": "LUNA CLASSICO 75ML EDT LTM",
+          "stock": 23368,
+          "changed": true,
+          "originalSku": "116582",
+          "originalDesc": "LUNA EDT ABSUTA 75ML MEX",
+          "originalStock": -19
+        },
+        {
+          "slot": 2,
+          "sku": "111175",
+          "desc": "KAIAK OCEANO MASC EDT 100ML MEX",
+          "stock": 20372,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Campañas",
+      "encargado": "Camila Cassano",
+      "kitCode": "297160",
+      "kitDesc": "PREMIO TRAMO 1 - ORO OP1 (SERUM PLATINUM) - COD ESPEJO AVON",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "2726",
+          "desc": "UNA ARTISAN EDP 50ML FEM COL",
+          "stock": 4726,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "212989",
+          "desc": "Producto 212989",
+          "stock": 15290,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "207622",
+          "desc": "ANEW POWER CREMA FACIAL 50G",
+          "stock": 791,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 4,
+          "sku": "201581",
+          "desc": "AVON DELINEADOR RETR BLACK REFOR",
+          "stock": 47562,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Campañas",
+      "encargado": "Camila Cassano",
+      "kitCode": "297131",
+      "kitDesc": "PREMIO TRAMO 1 - ORO OP2 (POWER SERUM) - COD ESPEJO AVON",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "2726",
+          "desc": "UNA ARTISAN EDP 50ML FEM COL",
+          "stock": 4726,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "212988",
+          "desc": "ESSENCIAL EDP SAFRAN MASC 100ML LTM",
+          "stock": 2080,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "207622",
+          "desc": "ANEW POWER CREMA FACIAL 50G",
+          "stock": 791,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 4,
+          "sku": "207625",
+          "desc": "ANEW POWER SÉRUM FACIAL 30ML",
+          "stock": 3008,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Campañas",
+      "encargado": "Camila Cassano",
+      "kitCode": "SIN-KIT-01",
+      "kitDesc": "Materiales de Apoyo",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "120922",
+          "desc": "SOBRES NATURA MATERIAL APOYO X 3UNID AR",
+          "stock": 35816,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Campañas",
+      "encargado": "Camila Cassano",
+      "kitCode": "114439",
+      "kitDesc": "Materiales de Apoyo",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "109942",
+          "desc": "BOLSA MATERIAL DE APOYO 2021 ARG",
+          "stock": 90429,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Campañas",
+      "encargado": "Camila Cassano",
+      "kitCode": "SIN-KIT-02",
+      "kitDesc": "Materiales de Apoyo",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "170646",
+          "desc": "MANTEL CON LOGO NATURA ARG",
+          "stock": 2701,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Campañas",
+      "encargado": "Camila Cassano",
+      "kitCode": "SIN-KIT-03",
+      "kitDesc": "Materiales de Apoyo",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "170645",
+          "desc": "BANDERA CON LOGO NATURA ARG",
+          "stock": 3728,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "MKT",
+      "encargado": "Catalina Pelella",
+      "kitCode": "SIN-KIT-04",
+      "kitDesc": "Muestras de regalo para activas Oro + pasando pedido Avon en la mezclada",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "205949",
+          "desc": "Producto 205949",
+          "stock": 166462,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "MKT",
+      "encargado": "Catalina Pelella",
+      "kitCode": "299989",
+      "kitDesc": "Muestras de regalo para activas Oro + pasando pedido Natura en la mezclada",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "205949",
+          "desc": "Producto 205949",
+          "stock": 166462,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "289407",
+      "kitDesc": "Regalo a inicios y reinicios (de ciclo 16) que pasen 2 pedidos en sus primeros 2 ciclos(se cobra en ciclo 17) - Si pasan pedido en ciclo 16, se llevan este regalo a elegir(marca natura o avon)",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "189443",
+          "desc": "TODODIA DES ROLLON ALGODAO 70ML ARG",
+          "stock": 481455,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "5852",
+          "desc": "TODODIA SAB LIQ FRAMBOESA 300ML MEX",
+          "stock": 4212,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "289406",
+      "kitDesc": "Regalo a inicios y reinicios (de ciclo 16) que pasen 2 pedidos en sus primeros 2 ciclos(se cobra en ciclo 17) - Si pasan pedido en ciclo 16, se llevan este regalo a elegir(marca natura o avon)",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "189443",
+          "desc": "TODODIA DES ROLLON ALGODAO 70ML ARG",
+          "stock": 481455,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "5852",
+          "desc": "TODODIA SAB LIQ FRAMBOESA 300ML MEX",
+          "stock": 4212,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "228809",
+      "kitDesc": "KMPP C17 - Kit bonificado",
+      "changesCount": 2,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "189451",
+          "desc": "ERVA DOCE DES ROLLON CLASSICO 70ML ARG",
+          "stock": 296536,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
           "sku": "207793",
           "desc": "AVON CARE FRUTOS ROJOS CREMA CORPORAL 1L",
           "stock": 8306,
+          "changed": true,
+          "originalSku": "207662",
+          "originalDesc": "AVON CARE ACEITE COCO CREMA CORPORAL 1L",
+          "originalStock": 18882
+        },
+        {
+          "slot": 3,
+          "sku": "207820",
+          "desc": "AVON POWERSTAY LAB LÍQ VINYL MAGENTA FAS",
+          "stock": 7463,
+          "changed": true,
+          "originalSku": "207741",
+          "originalDesc": "ADV TECH NUTRICIÓN ABSOLUTA SERUM 30ML",
+          "originalStock": 101053
+        },
+        {
+          "slot": 4,
+          "sku": "207741",
+          "desc": "ADV TECH NUTRICIÓN ABSOLUTA SERUM 30ML",
+          "stock": 101053,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 5,
+          "sku": "2831",
+          "desc": "TODODIA FRAMBOESA SAB BARRA 5X90G COL",
+          "stock": 44643,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "228810",
+      "kitDesc": "KMPP C17 - Kit bonificado",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "189451",
+          "desc": "ERVA DOCE DES ROLLON CLASSICO 70ML ARG",
+          "stock": 296536,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "2831",
+          "desc": "TODODIA FRAMBOESA SAB BARRA 5X90G COL",
+          "stock": 44643,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "207662",
+          "desc": "AVON CARE ACEITE COCO CREMA CORPORAL 1L",
+          "stock": 18882,
           "changed": false,
           "originalSku": "",
           "originalDesc": "",
@@ -246,6 +2278,1376 @@
           "sku": "207820",
           "desc": "AVON POWERSTAY LAB LÍQ VINYL MAGENTA FAS",
           "stock": 7463,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "228811",
+      "kitDesc": "KMPP C17 - Kit bonificado",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "207550",
+          "desc": "LOVU CONNECTED EDP PARA ELLA 50ML",
+          "stock": 3725,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "208695",
+          "desc": "AVON ULTRA MATTE LABIAL WILD CHERRY",
+          "stock": 3146,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "207812",
+          "desc": "AVON CARE 6EN1 CREMA HIDRATANTE FAC 100G",
+          "stock": 12891,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "228812",
+      "kitDesc": "KMPP C17 - Kit bonificado",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "132557",
+          "desc": "TODODIA HID DES FRAM 400ML ETQ ARG AVN",
+          "stock": 190471,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "111176",
+          "desc": "KAIAK CLASS FEM EDT 100ML MEX",
+          "stock": 33437,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "111176",
+          "desc": "KAIAK CLASS FEM EDT 100ML MEX",
+          "stock": 33437,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "228813",
+      "kitDesc": "KMPP C17 - Kit bonificado",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "207580",
+          "desc": "FAR AWAY ORIGINAL EDP 50ML",
+          "stock": 4564,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "207686",
+          "desc": "ANEW AH CREMA FAC 50G",
+          "stock": 8038,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "228814",
+      "kitDesc": "KMPP C17 - Kit bonificado",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "174921",
+          "desc": "UNA MASCARA DE CILIOS MULTI HD 9G",
+          "stock": 3970,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "111172",
+          "desc": "KAIAK URBE MASC EDT 100ML MEX",
+          "stock": 108275,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "228815",
+      "kitDesc": "KMPP C17 - Kit bonificado",
+      "changesCount": 1,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "135847",
+          "desc": "300 KMH EDT SURFER 100ML",
+          "stock": 730,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "168779",
+          "desc": "GEL LINER POWERSTAY SILVER SHIMMER",
+          "stock": 11268,
+          "changed": true,
+          "originalSku": "167530",
+          "originalDesc": "GEL LINER REFORM TO POWERSTAY BLACK",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "207625",
+          "desc": "ANEW POWER SÉRUM FACIAL 30ML",
+          "stock": 3008,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 4,
+          "sku": "235677",
+          "desc": "BOLSO KIT 4 MIS PRIMEROS PASOS",
+          "stock": 17952,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 5,
+          "sku": "207585",
+          "desc": "AVON CRUSHED CRYSTALS ESMALTE RUBY",
+          "stock": 16752,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "228816",
+      "kitDesc": "KMPP C17 - Kit bonificado",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "70720",
+          "desc": "UNA LP OLHO KAJAL PRETO 1,14G MEX",
+          "stock": 13483,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "133503",
+          "desc": "CHRONOS D AGUA MICELAR PS 150ML",
+          "stock": 8108,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "34262",
+          "desc": "UNA DELINEADOR FIBRA NEGRO 1ML MEX",
+          "stock": 6802,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 4,
+          "sku": "134725",
+          "desc": "CHRONOS D AS 45 FPS30 DIA PS 40G",
+          "stock": 4875,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 5,
+          "sku": "235677",
+          "desc": "BOLSO KIT 4 MIS PRIMEROS PASOS",
+          "stock": 17952,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "238565",
+      "kitDesc": "Regalo a inicios en su primer pedido regalo a elegir",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "70983",
+          "desc": "EKOS HID MAOS CASTANHA 75G ARG",
+          "stock": 166532,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "158873",
+          "desc": "AVON LABIAL BARRA EXTRA LAST MAUVE ICE",
+          "stock": 6140,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "238561",
+      "kitDesc": "Regalo a inicios en su primer pedido regalo a elegir",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "70983",
+          "desc": "EKOS HID MAOS CASTANHA 75G ARG",
+          "stock": 166532,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "158873",
+          "desc": "AVON LABIAL BARRA EXTRA LAST MAUVE ICE",
+          "stock": 6140,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "282558",
+      "kitDesc": "Kit digitable para cbs que hacen su pedido avon o c&e con un 50% off",
+      "changesCount": 2,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "131159",
+          "desc": "WILD COUNTRY DES AERO ORIGINAL NEW 150ML",
+          "stock": 43371,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "127151",
+          "desc": "WILD COUNTRY DES ROLL ON 50ML",
+          "stock": 402877,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "214015",
+          "desc": "AVON ULTRA MATTE LIPSTICK ROSA CARMIM",
+          "stock": 5896,
+          "changed": true,
+          "originalSku": "201581",
+          "originalDesc": "AVON DELINEADOR RETR BLACK REFOR",
+          "originalStock": 47562
+        },
+        {
+          "slot": 4,
+          "sku": "ANEW POWER SÉRUM FACIAL 30ML",
+          "desc": "Producto ANEW POWER SÉRUM FACIAL 30ML",
+          "stock": null,
+          "changed": true,
+          "originalSku": "214001",
+          "originalDesc": "AVON ULTRA MATTE LIPSTICK NUDE CARMES",
+          "originalStock": 2326
+        },
+        {
+          "slot": 5,
+          "sku": "207704",
+          "desc": "ANEW CREMA VITA C CREMA FACIAL FPS50 50G",
+          "stock": 9417,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 6,
+          "sku": "207623",
+          "desc": "ANEW VITAMINA C SÉRUM FAC ANTIOXIDA 30ML",
+          "stock": -52,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "289411",
+      "kitDesc": "Kit digitable para cbs que hacen su pedido Natura con un 50% off",
+      "changesCount": 1,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "56754",
+          "desc": "KAIAK FEM DES SPRAY 100ML",
+          "stock": 78226,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "189391",
+          "desc": "KAIAK DES ROLLON CLASSICO FEM 75ML",
+          "stock": 62573,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "121599",
+          "desc": "EKOS SH PATAUA NFV 30ML LTM",
+          "stock": 1057,
+          "changed": true,
+          "originalSku": "162315",
+          "originalDesc": "EKOS HID LABIAL CACAU 3,5G",
+          "originalStock": 1079
+        },
+        {
+          "slot": 4,
+          "sku": "112776",
+          "desc": "EKOS TONICO PATAUA CAPIL ANGT 30ML",
+          "stock": 252,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 5,
+          "sku": "113245",
+          "desc": "EKOS COND PATAUA ANGT 300ML",
+          "stock": 3633,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 6,
+          "sku": "75955",
+          "desc": "EKOS EDT ACAI F 150ML ARG",
+          "stock": 75131,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 7,
+          "sku": "70720",
+          "desc": "UNA LP OLHO KAJAL PRETO 1,14G MEX",
+          "stock": 13483,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 8,
+          "sku": "118797",
+          "desc": "UNA PRIMER FACIAL FPS 40",
+          "stock": 339,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "289399",
+      "kitDesc": "Premio por Indicar cbs - hasta c1 2027 - pedido natura",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "207601",
+          "desc": "300KM/H BOOST EDT PARA ÉL 100ML",
+          "stock": 10474,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "111175",
+          "desc": "KAIAK OCEANO MASC EDT 100ML MEX",
+          "stock": 20372,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "148472",
+          "desc": "UNA BATOM ULTRA CARE 24H ROSA 2C 7ML 7ML",
+          "stock": 1911,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "289398",
+      "kitDesc": "Premio por Indicar cbs - hasta c1 2027 - pedido natura",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "207482",
+          "desc": "AVON EXXTRAVAGANT VOLU MÁSCARA WTP BLACK",
+          "stock": 10199,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "187746",
+          "desc": "AVON ILUMINADOR EN POLVO GLISTENING GOLD",
+          "stock": 22902,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "289408",
+      "kitDesc": "Premio por Indicar cbs - hasta c1 2027 - pedido natura",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "177776",
+          "desc": "AVON UT PALETA SOMBRA NATURAL IMP",
+          "stock": 1930,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "158481",
+          "desc": "CUCINA DONNA PLANCHETA",
+          "stock": 404,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "289397",
+      "kitDesc": "Premio por Indicar cbs - hasta c1 2027 - pedido avon",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "207601",
+          "desc": "300KM/H BOOST EDT PARA ÉL 100ML",
+          "stock": 10474,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "111175",
+          "desc": "KAIAK OCEANO MASC EDT 100ML MEX",
+          "stock": 20372,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "148472",
+          "desc": "UNA BATOM ULTRA CARE 24H ROSA 2C 7ML 7ML",
+          "stock": 1911,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "289403",
+      "kitDesc": "Premio por Indicar cbs - hasta c1 2027 - pedido avon",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "207482",
+          "desc": "AVON EXXTRAVAGANT VOLU MÁSCARA WTP BLACK",
+          "stock": 10199,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "187746",
+          "desc": "AVON ILUMINADOR EN POLVO GLISTENING GOLD",
+          "stock": 22902,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "289405",
+      "kitDesc": "Premio por Indicar cbs - hasta c1 2027 - pedido avon",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "168782",
+          "desc": "GEL LINER REFORM TO POWERSTAY COBALT",
+          "stock": 17358,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "177776",
+          "desc": "AVON UT PALETA SOMBRA NATURAL IMP",
+          "stock": 1930,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "158481",
+          "desc": "CUCINA DONNA PLANCHETA",
+          "stock": 404,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "289404",
+      "kitDesc": "Regalo a inicios y reinicios (de ciclo 15) que pasen 3 pedidos en sus primeros 3 ciclos(se cobra en ciclo 17) - regalo a elegir",
+      "changesCount": 2,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "189443",
+          "desc": "TODODIA DES ROLLON ALGODAO 70ML ARG",
+          "stock": 481455,
+          "changed": true,
+          "originalSku": "72197",
+          "originalDesc": "TODODIA SPRAY PERFUMADO FRUVER 200ML PM",
+          "originalStock": 123629
+        },
+        {
+          "slot": 2,
+          "sku": "5852",
+          "desc": "TODODIA SAB LIQ FRAMBOESA 300ML MEX",
+          "stock": 4212,
+          "changed": true,
+          "originalSku": "132557",
+          "originalDesc": "TODODIA HID DES FRAM 400ML ETQ ARG AVN",
+          "originalStock": 190471
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "289400",
+      "kitDesc": "Regalo a inicios y reinicios (de ciclo 15) que pasen 3 pedidos en sus primeros 3 ciclos(se cobra en ciclo 17) - regalo a elegir",
+      "changesCount": 2,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "189443",
+          "desc": "TODODIA DES ROLLON ALGODAO 70ML ARG",
+          "stock": 481455,
+          "changed": true,
+          "originalSku": "72197",
+          "originalDesc": "TODODIA SPRAY PERFUMADO FRUVER 200ML PM",
+          "originalStock": 123629
+        },
+        {
+          "slot": 2,
+          "sku": "5852",
+          "desc": "TODODIA SAB LIQ FRAMBOESA 300ML MEX",
+          "stock": 4212,
+          "changed": true,
+          "originalSku": "132557",
+          "originalDesc": "TODODIA HID DES FRAM 400ML ETQ ARG AVN",
+          "originalStock": 190471
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "MKT",
+      "encargado": "Catalina Pelella",
+      "kitCode": "SIN-KIT-05",
+      "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "156228",
+          "desc": "KAIAK AMOS SONAR EDT MASC 3X1ML LTM",
+          "stock": 147872,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "MKT",
+      "encargado": "Catalina Pelella",
+      "kitCode": "SIN-KIT-06",
+      "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "156228",
+          "desc": "KAIAK AMOS SONAR EDT MASC 3X1ML LTM",
+          "stock": 147872,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "MKT",
+      "encargado": "Catalina Pelella",
+      "kitCode": "SIN-KIT-07",
+      "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "179455",
+          "desc": "CHRONOS AMS SERUM HIDRA 1ML TERC PSE",
+          "stock": 70346,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "MKT",
+      "encargado": "Catalina Pelella",
+      "kitCode": "SIN-KIT-08",
+      "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "179469",
+          "desc": "CHRONOS AMS SERUM MULTCLARE 1ML TERC PSE",
+          "stock": 58046,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "MKT",
+      "encargado": "Catalina Pelella",
+      "kitCode": "SIN-KIT-09",
+      "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "179469",
+          "desc": "CHRONOS AMS SERUM MULTCLARE 1ML TERC PSE",
+          "stock": 58046,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "MKT",
+      "encargado": "Catalina Pelella",
+      "kitCode": "SIN-KIT-10",
+      "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "179469",
+          "desc": "CHRONOS AMS SERUM MULTCLARE 1ML TERC PSE",
+          "stock": 58046,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Comms CF",
+      "encargado": "Sofia Korbenfeld",
+      "kitCode": "SIN-KIT-11",
+      "kitDesc": "Destacados del ciclo Natura C18 (Natura) Precio $3000",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "283939",
+          "desc": "REVISTA IMPRESA NATURA C18",
+          "stock": 24686,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Comms CF",
+      "encargado": "Sofia Korbenfeld",
+      "kitCode": "SIN-KIT-12",
+      "kitDesc": "Destacados del ciclo Avon C18 (Avon) Precio $3000",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "283938",
+          "desc": "REVISTA IMPRESA AVON C18",
+          "stock": 18075,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Comms CF",
+      "encargado": "Sofia Korbenfeld",
+      "kitCode": "287225",
+      "kitDesc": "Kit x 5 Natura Exclusivo Diamante (Natura) $12000",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "283939",
+          "desc": "REVISTA IMPRESA NATURA C18",
+          "stock": 24686,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Comms CF",
+      "encargado": "Sofia Korbenfeld",
+      "kitCode": "288853",
+      "kitDesc": "Kit x 5 Natura Exclusivo Diamante (Avon) $12000",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "283939",
+          "desc": "REVISTA IMPRESA NATURA C18",
+          "stock": 24686,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Comms CF",
+      "encargado": "Sofia Korbenfeld",
+      "kitCode": "288851",
+      "kitDesc": "Kit x 5 Avon Exclusivo Diamante (Natura) $1200",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "283939",
+          "desc": "REVISTA IMPRESA NATURA C18",
+          "stock": 24686,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Comms CF",
+      "encargado": "Sofia Korbenfeld",
+      "kitCode": "287222",
+      "kitDesc": "Kit x 5 Avon Exclusivo Diamante (Avon) $12000",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "283939",
+          "desc": "REVISTA IMPRESA NATURA C18",
+          "stock": 24686,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Reconocimientos",
+      "encargado": "",
+      "kitCode": "93213-1",
+      "kitDesc": "Reposición Diamante - Reposición Diamante (V1 2025) (Parte 1/4)",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "31488",
+          "desc": "UNA ESTOJO QUARTETO SOMBRAS LAVANDA",
+          "stock": 1220,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "54378",
+          "desc": "UNA BATOM MATTE INTRANSF ROUGE 6M",
+          "stock": 886,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "74058",
+          "desc": "LUMINA SH QUIMICA TRATADOS 300ML LATAM",
+          "stock": 616,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 4,
+          "sku": "128752",
+          "desc": "FACES DEMAQ BALSAMO 45G",
+          "stock": 5231,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 5,
+          "sku": "132564",
+          "desc": "TODODIA HID DES AV CAS 400ML ETQ ARG AVN",
+          "stock": 56618,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 6,
+          "sku": "132566",
+          "desc": "TODODIA HID DES FRU V 400ML ETQ ARG AVN",
+          "stock": 107432,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 7,
+          "sku": "132669",
+          "desc": "EKOS HIDRA DES CORP MARACUJA 400ML LTM",
+          "stock": 398,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 8,
+          "sku": "133869",
+          "desc": "EKOS RYOS EDT CHUVA 75ML MX",
+          "stock": 13181,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Reconocimientos",
+      "encargado": "",
+      "kitCode": "93213-2",
+      "kitDesc": "Reposición Diamante - Reposición Diamante (V1 2025) (Parte 2/4)",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "135123",
+          "desc": "AT ACONDICIONADOR HIDRAT PROFUNDA 250ML",
+          "stock": 1555,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "135896",
+          "desc": "SEGNO IMPACT DEO PARFUM 100ML",
+          "stock": 2985,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "147461",
+          "desc": "CHRONOS MINI ESFOLIANTE PSE 15G",
+          "stock": 523,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 4,
+          "sku": "148479",
+          "desc": "EKOS EAU DE PARFUM ALMA 50ML",
+          "stock": 1550,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 5,
+          "sku": "158812",
+          "desc": "AVON POWERSTAY TINTE CEJAS DARK BROWN",
+          "stock": 9034,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 6,
+          "sku": "174196",
+          "desc": "LUMINA COND MASC ANTSSI PS 250ML PS",
+          "stock": 10055,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 7,
+          "sku": "174202",
+          "desc": "EKOS HID MAOS MARAC 40G",
+          "stock": 10754,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 8,
+          "sku": "177400",
+          "desc": "ESSENCIAL EAU PARFUM ATRAI MAS 100ML LTM",
+          "stock": 540,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Reconocimientos",
+      "encargado": "",
+      "kitCode": "93213-3",
+      "kitDesc": "Reposición Diamante - Reposición Diamante (V1 2025) (Parte 3/4)",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "184838",
+          "desc": "CTR DELINEADOR LIQUIDO NEGRO MET IMP",
+          "stock": 16823,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "187747",
+          "desc": "AVON POLVO COMPCT ILUMINADOR ROSE GOLD",
+          "stock": 31029,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "187748",
+          "desc": "AVON BRONCEADOR EN POLVO SUN SOAKED",
+          "stock": 16864,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 4,
+          "sku": "189452",
+          "desc": "TODODIA DES ROLLON SEM PERFUME 70ML ARG",
+          "stock": 547265,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 5,
+          "sku": "204458",
+          "desc": "LUNA EDT NUIT 75ML LTM",
+          "stock": 4216,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 6,
+          "sku": "207501",
+          "desc": "AVON ULTRA ESMALTE UÑAS NUDE SECRET",
+          "stock": 5880,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 7,
+          "sku": "207551",
+          "desc": "TTA EVERLASTING EDP PARA ELLA 50ML",
+          "stock": 9802,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 8,
+          "sku": "207577",
+          "desc": "FAR AWAY MOON EDP PARA ELLA 50ML",
+          "stock": 4631,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Reconocimientos",
+      "encargado": "",
+      "kitCode": "93213-4",
+      "kitDesc": "Reposición Diamante - Reposición Diamante (V1 2025) (Parte 4/4)",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "207616",
+          "desc": "ANEW POWER CREMA CONTORNO DE OJOS 15G",
+          "stock": 9721,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "207683",
+          "desc": "ADV TECH ARGAN MASCARILLA TRATAMIE 150ML",
+          "stock": 18180,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 3,
+          "sku": "207705",
+          "desc": "ANEW AGUA MICELAR FACIAL 150ML",
+          "stock": 28724,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 4,
+          "sku": "207722",
+          "desc": "FOOTWORKS CR HIDRATANT NOCTURNA PIES 80G",
+          "stock": 12435,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 5,
+          "sku": "207744",
+          "desc": "AVON CARE FIRMEZA CREMA CORPORAL 400ML",
+          "stock": 15597,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 6,
+          "sku": "207799",
+          "desc": "AVON CARE CREMA MANOS SILICONA 75G",
+          "stock": 28399,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 7,
+          "sku": "236362",
+          "desc": "MUSK EDT PROVISORIO M 75ML",
+          "stock": 15879,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Recuperos",
+      "encargado": "Contanza Natalini",
+      "kitCode": "280036",
+      "kitDesc": "Pasa pedido y llevate este kit al 75% (Natura)",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "201469",
+          "desc": "EKOS POLPA HID PIT PRETA MAOS 40G LTM",
+          "stock": 8350,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null
+        },
+        {
+          "slot": 2,
+          "sku": "164518",
+          "desc": "LUMINA COND PR TERM FORCA 150ML PS",
+          "stock": 11062,
           "changed": false,
           "originalSku": "",
           "originalDesc": "",
