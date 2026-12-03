@@ -59,7 +59,7 @@
             <div class="text-center mb-6">
                 <h2 class="text-2xl sm:text-[26px] font-extrabold text-text-main tracking-tight mb-1.5">Activaciones Extra</h2>
                 <p class="text-text-sec text-xs sm:text-[13px] leading-relaxed max-w-xs mx-auto">
-                    Elegí el ciclo comercial para consultar kits vigentes, componentes y reemplazos.
+                    Elegí el ciclo comercial para consultar kits vigentes, componentes y alertas de stock.
                 </p>
             </div>
 
@@ -142,20 +142,72 @@
     <!-- MAIN -->
     <main id="main-content" class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-7 invisible">
 
-        <!-- BARRA DE FILTROS RÁPIDOS / KPIs -->
+        <!-- CENTRO DE ALERTAS DE STOCK (SOLO LO IMPLEMENTADO) -->
+        <section id="stock-alert-banner" class="hidden mb-6 rounded-2xl border border-amber-300/80 bg-gradient-to-r from-red-50/90 via-amber-50/90 to-white shadow-soft overflow-hidden animate-fade-in">
+            <div class="px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex items-start sm:items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-700 shrink-0">
+                        <i data-lucide="bell-ring" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h2 id="alert-banner-title" class="text-sm font-extrabold text-text-main"></h2>
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/80 text-text-sec border border-gray-200/70">Solo SKUs implementados</span>
+                        </div>
+                        <p id="alert-banner-subtitle" class="text-xs text-text-sec mt-0.5"></p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <button type="button" onclick="copyStockAlertsReport()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-gray-50 border border-gray-200 text-text-main text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-2xs">
+                        <i data-lucide="copy" class="w-3.5 h-3.5 text-brand-orange"></i>
+                        <span>Copiar alertas</span>
+                    </button>
+                    <button type="button" id="alert-drawer-btn" onclick="toggleAlertPanel()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-xs">
+                        <span id="alert-drawer-btn-text">Ver detalle de alertas</span>
+                        <i id="alert-drawer-icon" data-lucide="chevron-down" class="w-4 h-4 transition-transform"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DETALLE DESPLEGABLE DE ALERTAS -->
+            <div id="stock-alert-panel" class="hidden border-t border-amber-200/70 bg-white/95 px-5 py-4">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <div id="alert-zero-section" class="hidden">
+                        <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-red-700 flex items-center gap-1.5 mb-2.5">
+                            <span class="w-2 h-2 rounded-full bg-red-600"></span>
+                            Sin Stock (0 unidades)
+                        </h3>
+                        <div id="alert-zero-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+                    </div>
+                    <div id="alert-low-section" class="hidden">
+                        <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700 flex items-center gap-1.5 mb-2.5">
+                            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                            Stock Bajo (debajo del mínimo)
+                        </h3>
+                        <div id="alert-low-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BARRA DE FILTROS RÁPIDOS -->
         <div id="status-pills-bar" class="hidden mb-6 flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-2">
                 <button type="button" onclick="setStatusFilter('all')" id="pill-all" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer bg-slate-900 text-white shadow-xs">
                     Todos (<span id="count-all">0</span>)
+                </button>
+                <button type="button" onclick="setStatusFilter('zero')" id="pill-zero" class="hidden px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer bg-white text-red-700 border border-red-200 hover:bg-red-50">
+                    Sin stock (<span id="count-zero">0</span>)
+                </button>
+                <button type="button" onclick="setStatusFilter('low')" id="pill-low" class="hidden px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer bg-white text-amber-700 border border-amber-200 hover:bg-amber-50">
+                    Stock bajo (<span id="count-low">0</span>)
                 </button>
                 <button type="button" onclick="setStatusFilter('changed')" id="pill-changed" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer bg-white text-text-sec border border-gray-200 hover:border-brand-orange/40">
                     Con cambios (<span id="count-changed">0</span>)
                 </button>
                 <button type="button" onclick="setStatusFilter('original')" id="pill-original" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer bg-white text-text-sec border border-gray-200 hover:border-emerald-300">
                     Sin cambios (<span id="count-original">0</span>)
-                </button>
-                <button type="button" onclick="setStatusFilter('lowstock')" id="pill-lowstock" class="hidden px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer bg-white text-amber-700 border border-amber-200 hover:bg-amber-50">
-                    Revisar stock (<span id="count-lowstock">0</span>)
                 </button>
             </div>
             <span class="text-[11px] text-text-mut font-medium">Seleccioná un kit para ver componentes y reemplazos</span>
@@ -224,13 +276,25 @@
         let db = { kits: [], areas: [], ciclos: [] };
         let state = { ciclo: '', area: '', search: '', status: 'all' };
         let currentFilteredKits = [];
+        let currentCycleAlerts = { zero: [], low: [] };
         let activeModalKit = null;
         let compViewState = {};
         let allShowingOriginal = false;
+        let alertPanelOpen = false;
 
         const formatCicloLabel = c => { const d = String(c || '').replace(/\D/g, ''); return d ? `Ciclo ${parseInt(d.slice(-2), 10)}` : c; };
         const getCicloFolder = c => `C${parseInt(String(c || '').replace(/\D/g, '').slice(-2) || '0', 10)}`;
         const formatCicloSub = c => { const d = String(c || '').replace(/\D/g, ''); return d.length >= 6 ? `${d.slice(0, 4)} · C${d.slice(-2)}` : `Ciclo ${d}`; };
+
+        // Clasifica ÚNICAMENTE el producto implementado (c.stock y c.minStock)
+        function getCompStockStatus(c) {
+            if (c.stock === null || c.stock === undefined || c.stock === '') return 'unknown';
+            const n = Number(c.stock);
+            const min = (c.minStock !== undefined && c.minStock !== null) ? Number(c.minStock) : 2000;
+            if (n <= 0) return 'zero';
+            if (n < min) return 'low';
+            return 'ok';
+        }
 
         async function init() {
             if (window.lucide) lucide.createIcons();
@@ -267,6 +331,14 @@
             document.getElementById('area-select').value = '';
             updateAreaBadge();
             clearSearch();
+        }
+
+        function toggleAlertPanel() {
+            alertPanelOpen = !alertPanelOpen;
+            document.getElementById('stock-alert-panel').classList.toggle('hidden', !alertPanelOpen);
+            document.getElementById('alert-drawer-btn-text').textContent = alertPanelOpen ? 'Ocultar detalle' : 'Ver detalle de alertas';
+            const icon = document.getElementById('alert-drawer-icon');
+            if (icon) icon.style.transform = alertPanelOpen ? 'rotate(180deg)' : 'rotate(0deg)';
         }
 
         async function fetchJsonData(onlyWelcome = false) {
@@ -390,34 +462,156 @@
             window._toastTimer = setTimeout(() => { toast.classList.add('hidden'); toast.classList.remove('flex'); }, 1800);
         }
 
+        function buildAndRenderAlertCenter(baseKits) {
+            const zeroItems = [];
+            const lowItems = [];
+
+            baseKits.forEach(kit => {
+                (kit.components || []).forEach(c => {
+                    const st = getCompStockStatus(c);
+                    if (st === 'zero') {
+                        zeroItems.push({ kit, comp: c });
+                    } else if (st === 'low') {
+                        lowItems.push({ kit, comp: c });
+                    }
+                });
+            });
+
+            currentCycleAlerts = { zero: zeroItems, low: lowItems };
+
+            const banner = document.getElementById('stock-alert-banner');
+            if (zeroItems.length === 0 && lowItems.length === 0) {
+                banner.classList.add('hidden');
+                return;
+            }
+
+            banner.classList.remove('hidden');
+            const affectedKitsCount = new Set([...zeroItems, ...lowItems].map(x => `${x.kit.kitCode}-${x.kit.area}`)).size;
+
+            const parts = [];
+            if (zeroItems.length > 0) parts.push(`${zeroItems.length} sin stock (0 un.)`);
+            if (lowItems.length > 0) parts.push(`${lowItems.length} con stock bajo`);
+
+            document.getElementById('alert-banner-title').textContent = `Alerta de Stock: ${parts.join(' · ')}`;
+            document.getElementById('alert-banner-subtitle').textContent = `Detectado en ${affectedKitsCount} ${affectedKitsCount === 1 ? 'kit activo' : 'kits activos'} de ${formatCicloLabel(state.ciclo)}${state.area ? ` (${state.area})` : ''}.`;
+
+            const zeroSec = document.getElementById('alert-zero-section');
+            const lowSec = document.getElementById('alert-low-section');
+            const zeroList = document.getElementById('alert-zero-list');
+            const lowList = document.getElementById('alert-low-list');
+
+            zeroList.innerHTML = '';
+            lowList.innerHTML = '';
+
+            if (zeroItems.length > 0) {
+                zeroSec.classList.remove('hidden');
+                zeroItems.forEach(({ kit, comp }) => {
+                    const row = document.createElement('div');
+                    row.onclick = () => openKitObject(kit);
+                    row.className = 'p-2.5 rounded-xl bg-red-50/70 hover:bg-red-100/70 border border-red-200/80 flex items-center justify-between gap-3 cursor-pointer transition-colors';
+                    row.innerHTML = `
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 text-[10px] font-extrabold text-red-700">
+                                <span>SKU ${comp.sku}</span>
+                                ${comp.changed ? '<span class="px-1.5 py-0.2 rounded bg-brand-orange text-white text-[8px] uppercase">Reemplazo</span>' : ''}
+                                <span class="text-text-mut">· Kit ${kit.kitCode} (${kit.area})</span>
+                            </div>
+                            <p class="text-xs font-bold text-text-main truncate">${comp.desc}</p>
+                        </div>
+                        <span class="px-2 py-1 rounded-lg bg-red-600 text-white text-[10px] font-extrabold whitespace-nowrap shrink-0">0 un.</span>`;
+                    zeroList.appendChild(row);
+                });
+            } else {
+                zeroSec.classList.add('hidden');
+            }
+
+            if (lowItems.length > 0) {
+                lowSec.classList.remove('hidden');
+                lowItems.forEach(({ kit, comp }) => {
+                    const row = document.createElement('div');
+                    row.onclick = () => openKitObject(kit);
+                    row.className = 'p-2.5 rounded-xl bg-amber-50/70 hover:bg-amber-100/70 border border-amber-200/80 flex items-center justify-between gap-3 cursor-pointer transition-colors';
+                    row.innerHTML = `
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 text-[10px] font-extrabold text-amber-800">
+                                <span>SKU ${comp.sku}</span>
+                                ${comp.changed ? '<span class="px-1.5 py-0.2 rounded bg-brand-orange text-white text-[8px] uppercase">Reemplazo</span>' : ''}
+                                <span class="text-text-mut">· Kit ${kit.kitCode} (${kit.area})</span>
+                            </div>
+                            <p class="text-xs font-bold text-text-main truncate">${comp.desc}</p>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <span class="block text-[11px] font-extrabold text-amber-700">${Number(comp.stock).toLocaleString('es-AR')} un.</span>
+                            <span class="block text-[9px] font-semibold text-text-sec">Mín: ${Number(comp.minStock || 2000).toLocaleString('es-AR')}</span>
+                        </div>`;
+                    lowList.appendChild(row);
+                });
+            } else {
+                lowSec.classList.add('hidden');
+            }
+        }
+
+        function copyStockAlertsReport() {
+            const { zero, low } = currentCycleAlerts;
+            if (!zero.length && !low.length) return;
+            const lines = [`🚨 *Alertas de Stock Implementado - ${formatCicloLabel(state.ciclo)}*`, ''];
+            if (zero.length) {
+                lines.push('🔴 *SIN STOCK (0 un.):*');
+                zero.forEach(({ kit, comp }) => {
+                    lines.push(`• *SKU ${comp.sku}* (${comp.desc}) → Kit ${kit.kitCode} [${kit.area}]`);
+                });
+                lines.push('');
+            }
+            if (low.length) {
+                lines.push('🟡 *STOCK BAJO (debajo del mínimo):*');
+                low.forEach(({ kit, comp }) => {
+                    lines.push(`• *SKU ${comp.sku}* (${comp.desc}): *${Number(comp.stock).toLocaleString('es-AR')} un.* (mín. ${Number(comp.minStock || 2000).toLocaleString('es-AR')}) → Kit ${kit.kitCode} [${kit.area}]`);
+                });
+            }
+            copyText(lines.join('\n'), 'Reporte de alertas copiado');
+        }
+
         function updatePillStyles(baseKits) {
+            const zeroKitsCount = baseKits.filter(k => (k.components || []).some(c => getCompStockStatus(c) === 'zero')).length;
+            const lowKitsCount = baseKits.filter(k => (k.components || []).some(c => getCompStockStatus(c) === 'low')).length;
             const changedCount = baseKits.filter(k => k.changesCount > 0).length;
             const origCount = baseKits.filter(k => k.changesCount === 0).length;
-            const lowCount = baseKits.filter(k => (k.components || []).some(c => c.stock !== null && Number(c.stock) <= 0)).length;
 
             document.getElementById('count-all').textContent = baseKits.length;
             document.getElementById('count-changed').textContent = changedCount;
             document.getElementById('count-original').textContent = origCount;
 
-            const lowBtn = document.getElementById('pill-lowstock');
-            if (lowCount > 0) {
+            const zeroBtn = document.getElementById('pill-zero');
+            if (zeroKitsCount > 0) {
+                zeroBtn.classList.remove('hidden');
+                document.getElementById('count-zero').textContent = zeroKitsCount;
+            } else {
+                zeroBtn.classList.add('hidden');
+                if (state.status === 'zero') state.status = 'all';
+            }
+
+            const lowBtn = document.getElementById('pill-low');
+            if (lowKitsCount > 0) {
                 lowBtn.classList.remove('hidden');
-                document.getElementById('count-lowstock').textContent = lowCount;
+                document.getElementById('count-low').textContent = lowKitsCount;
             } else {
                 lowBtn.classList.add('hidden');
-                if (state.status === 'lowstock') state.status = 'all';
+                if (state.status === 'low') state.status = 'all';
             }
 
             const styles = {
                 all: state.status === 'all' ? 'bg-slate-900 text-white shadow-xs' : 'bg-white text-text-sec border border-gray-200 hover:border-gray-300',
+                zero: state.status === 'zero' ? 'bg-red-600 text-white shadow-xs' : 'bg-white text-red-700 border border-red-200 hover:bg-red-50',
+                low: state.status === 'low' ? 'bg-amber-500 text-white shadow-xs' : 'bg-white text-amber-700 border border-amber-200 hover:bg-amber-50',
                 changed: state.status === 'changed' ? 'bg-brand-orange text-white shadow-xs' : 'bg-white text-text-sec border border-gray-200 hover:border-brand-orange/40',
-                original: state.status === 'original' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-white text-text-sec border border-gray-200 hover:border-emerald-300',
-                lowstock: state.status === 'lowstock' ? 'bg-amber-500 text-white shadow-xs' : 'bg-white text-amber-700 border border-amber-200 hover:bg-amber-50'
+                original: state.status === 'original' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-white text-text-sec border border-gray-200 hover:border-emerald-300'
             };
 
             Object.keys(styles).forEach(k => {
                 const el = document.getElementById(`pill-${k}`);
-                if (el) el.className = `${k === 'lowstock' && lowCount === 0 ? 'hidden ' : ''}px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${styles[k]}`;
+                if (!el) return;
+                const hide = (k === 'zero' && zeroKitsCount === 0) || (k === 'low' && lowKitsCount === 0);
+                el.className = `${hide ? 'hidden ' : ''}px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${styles[k]}`;
             });
         }
 
@@ -438,12 +632,14 @@
                 return true;
             });
 
+            buildAndRenderAlertCenter(baseFiltered);
             updatePillStyles(baseFiltered);
 
             currentFilteredKits = baseFiltered.filter(k => {
+                if (state.status === 'zero') return (k.components || []).some(c => getCompStockStatus(c) === 'zero');
+                if (state.status === 'low') return (k.components || []).some(c => getCompStockStatus(c) === 'low');
                 if (state.status === 'changed') return k.changesCount > 0;
                 if (state.status === 'original') return k.changesCount === 0;
-                if (state.status === 'lowstock') return (k.components || []).some(c => c.stock !== null && Number(c.stock) <= 0);
                 return true;
             });
 
@@ -457,7 +653,16 @@
 
                 currentFilteredKits.forEach((kit, idx) => {
                     const hasChanges = kit.changesCount > 0, total = (kit.components || []).length;
-                    const lowStock = (kit.components || []).some(c => c.stock !== null && Number(c.stock) <= 0);
+                    const hasZero = (kit.components || []).some(c => getCompStockStatus(c) === 'zero');
+                    const hasLow = (kit.components || []).some(c => getCompStockStatus(c) === 'low');
+
+                    let stockBadgeHtml = `<span class="text-[10px] font-bold text-emerald-600 flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Stock OK</span>`;
+                    if (hasZero) {
+                        stockBadgeHtml = `<span class="text-[10px] font-extrabold text-red-600 flex items-center gap-1"><i data-lucide="x-circle" class="w-3.5 h-3.5"></i> Sin stock</span>`;
+                    } else if (hasLow) {
+                        stockBadgeHtml = `<span class="text-[10px] font-bold text-amber-600 flex items-center gap-1"><i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> Stock bajo</span>`;
+                    }
+
                     const card = document.createElement('div');
                     card.onclick = () => openKitModal(idx);
                     card.className = `group cursor-pointer animate-fade-in bg-white rounded-2xl border ${hasChanges ? 'border-brand-orange/35 ring-1 ring-brand-orange/10' : 'border-gray-200/75'} shadow-soft hover:shadow-lift hover:border-brand-orange/50 hover:-translate-y-1 transition-all duration-300 p-5 flex flex-col`;
@@ -480,7 +685,7 @@
                             </div>
                             <h4 class="text-sm font-extrabold text-text-main leading-snug mb-4 flex-1 group-hover:text-brand-orange transition-colors">${kit.kitDesc}</h4>
                             <div class="pt-3.5 border-t border-gray-100 flex items-center justify-between">
-                                ${lowStock ? `<span class="text-[10px] font-bold text-amber-600 flex items-center gap-1"><i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> Revisar stock</span>` : `<span class="text-[10px] font-bold text-emerald-600 flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Stock OK</span>`}
+                                ${stockBadgeHtml}
                                 <span class="text-[11px] font-bold text-brand-orange uppercase tracking-wider flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">Ver detalle <i data-lucide="chevron-right" class="w-3.5 h-3.5 stroke-[2.5]"></i></span>
                             </div>
                         </div>`;
@@ -490,17 +695,30 @@
             if (window.lucide) lucide.createIcons();
         }
 
-        function formatStock(val, dark = false) {
-            if (val === null || val === undefined || val === '') return `<span class="text-[10px] font-semibold ${dark ? 'text-slate-400' : 'text-text-mut'}">Stock: Sin datos</span>`;
+        function formatStock(val, minVal, statusVal, dark = false) {
+            if (val === null || val === undefined || val === '' || statusVal === 'unknown') {
+                return `<span class="text-[10px] font-semibold ${dark ? 'text-slate-400' : 'text-text-mut'}">Stock: Sin datos</span>`;
+            }
             const n = Number(val);
-            if (n <= 0) return `<span class="text-[10px] font-extrabold ${dark ? 'text-red-400' : 'text-red-600'}">Sin stock (${n.toLocaleString('es-AR')} un.)</span>`;
-            if (n < 500) return `<span class="text-[10px] font-bold ${dark ? 'text-amber-400' : 'text-amber-600'}">Stock bajo: ${n.toLocaleString('es-AR')} un.</span>`;
+            const min = (minVal !== undefined && minVal !== null) ? Number(minVal) : 2000;
+            const st = statusVal || (n <= 0 ? 'zero' : (n < min ? 'low' : 'ok'));
+
+            if (st === 'zero') {
+                return `<span class="text-[10px] font-extrabold ${dark ? 'text-red-400' : 'text-red-600'}">Sin stock (${n.toLocaleString('es-AR')} un.)</span>`;
+            }
+            if (st === 'low') {
+                return `<span class="text-[10px] font-bold ${dark ? 'text-amber-400' : 'text-amber-600'}">Stock bajo: ${n.toLocaleString('es-AR')} un. <span class="opacity-75 font-semibold">(mín. ${min.toLocaleString('es-AR')})</span></span>`;
+            }
             return `<span class="text-[10px] font-bold ${dark ? 'text-emerald-400' : 'text-emerald-600'}">Stock: ${n.toLocaleString('es-AR')} un.</span>`;
         }
 
         function openKitModal(idx) {
-            activeModalKit = currentFilteredKits[idx];
-            if (!activeModalKit) return;
+            openKitObject(currentFilteredKits[idx]);
+        }
+
+        function openKitObject(kit) {
+            if (!kit) return;
+            activeModalKit = kit;
             compViewState = {};
             allShowingOriginal = false;
             (activeModalKit.components || []).forEach(c => { compViewState[c.slot] = 'current'; });
@@ -564,6 +782,7 @@
             (activeModalKit.components || []).forEach(c => {
                 const card = document.createElement('div');
                 const anim = animatedSlot === c.slot ? 'state-swap' : '';
+                const st = getCompStockStatus(c);
 
                 if (c.changed) {
                     const isOrig = compViewState[c.slot] === 'original';
@@ -587,7 +806,7 @@
                                 <h5 class="text-xs font-extrabold text-text-main leading-snug line-clamp-2 mb-3">${c.desc}</h5>
                             </div>
                             <div class="pt-2.5 border-t border-amber-200/60 flex flex-col gap-1.5">
-                                <div class="flex items-center justify-between">${formatStock(c.stock)}<span class="text-[9px] font-bold text-text-mut uppercase">Comp. ${c.slot}</span></div>
+                                <div class="flex items-center justify-between gap-2">${formatStock(c.stock, c.minStock, st)}<span class="text-[9px] font-bold text-text-mut uppercase shrink-0">Comp. ${c.slot}</span></div>
                                 <button type="button" onclick="setCompView(${c.slot}, 'original')" class="w-full py-1.5 px-2.5 rounded-lg bg-amber-100/75 hover:bg-amber-100 text-[10px] font-semibold text-amber-950 flex items-center justify-between cursor-pointer transition-colors">
                                     <span>Reemplazó a <strong>SKU ${c.originalSku}</strong></span>
                                     <span class="text-brand-orange font-bold flex items-center gap-0.5">Ver <i data-lucide="arrow-up-right" class="w-3 h-3"></i></span>
@@ -611,7 +830,7 @@
                                 <h5 class="text-xs font-extrabold text-white leading-snug line-clamp-2 mb-3">${c.originalDesc}</h5>
                             </div>
                             <div class="pt-2.5 border-t border-slate-800 flex flex-col gap-1.5">
-                                <div class="flex items-center justify-between">${formatStock(c.originalStock, true)}<span class="text-[9px] font-bold text-slate-400 uppercase">Comp. ${c.slot}</span></div>
+                                <div class="flex items-center justify-between gap-2">${formatStock(c.originalStock, c.originalMinStock, c.originalStockStatus, true)}<span class="text-[9px] font-bold text-slate-400 uppercase shrink-0">Comp. ${c.slot}</span></div>
                                 <button type="button" onclick="setCompView(${c.slot}, 'current')" class="w-full py-1.5 px-2.5 rounded-lg bg-white/10 hover:bg-white/15 text-[10px] font-semibold text-slate-200 flex items-center justify-between cursor-pointer transition-colors">
                                     <span>Vigente: <strong class="text-amber-300">SKU ${c.sku}</strong></span>
                                     <span class="text-amber-300 font-bold flex items-center gap-0.5">Volver <i data-lucide="corner-up-left" class="w-3 h-3"></i></span>
@@ -629,7 +848,7 @@
                             </button>
                             <h5 class="text-xs font-extrabold text-text-main leading-snug line-clamp-2 mb-3">${c.desc}</h5>
                         </div>
-                        <div class="pt-2.5 border-t border-gray-100 flex items-center justify-between">${formatStock(c.stock)}</div>`;
+                        <div class="pt-2.5 border-t border-gray-100 flex items-center justify-between">${formatStock(c.stock, c.minStock, st)}</div>`;
                 }
                 grid.appendChild(card);
             });
@@ -644,13 +863,17 @@
 
         function exportToExcel() {
             if (!currentFilteredKits.length) return;
+            const statusLabels = { zero: 'Sin stock', low: 'Stock bajo', ok: 'Stock OK', unknown: 'Sin datos' };
             const rows = [];
             currentFilteredKits.forEach(k => (k.components || []).forEach(c => rows.push({
                 'Ciclo': formatCicloLabel(k.ciclo), 'Área': k.area, 'Responsable': k.encargado || '-',
                 'Código Kit': k.kitCode, 'Descripción Kit': k.kitDesc, 'Componente #': c.slot,
                 'SKU Implementado': c.sku, 'Descripción Implementada': c.desc,
                 'Stock Implementado': c.stock !== null ? c.stock : 'Sin datos',
-                'Estado': c.changed ? 'Cambiado' : 'Original', 'SKU Original': c.originalSku || '-',
+                'Stock Mínimo': c.minStock !== undefined ? c.minStock : 2000,
+                'Estado Stock': statusLabels[getCompStockStatus(c)] || 'Sin datos',
+                'Cambio': c.changed ? 'Cambiado' : 'Original',
+                'SKU Original': c.originalSku || '-',
                 'Descripción Original': c.originalDesc || '-',
                 'Stock Original': c.changed ? (c.originalStock !== null ? c.originalStock : 'Sin datos') : '-'
             })));
