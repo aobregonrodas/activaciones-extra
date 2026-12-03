@@ -35,11 +35,6 @@
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
         .state-swap { animation: swapIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both; }
         @keyframes swapIn { from { opacity: 0; transform: scale(0.975); } to { opacity: 1; transform: scale(1); } }
-        .img-frame-bg {
-            background-color: #F4F4F5;
-            background-image: radial-gradient(#E4E4E7 1px, transparent 1px);
-            background-size: 14px 14px;
-        }
         /* Tarjetas con stock: suaves en reposo y vibrantes al pasar por encima */
         .card-interactive {
             opacity: 0.92;
@@ -463,25 +458,35 @@
             else { document.getElementById('loading').classList.add('hidden'); render(); }
         }
 
-        function renderImageSlot(ciclo, code, labelText, theme = 'default') {
+        // Marco SIEMPRE con fondo blanco puro (#FFFFFF) a ancho completo
+        function renderImageSlot(ciclo, code, labelText, theme = 'default', aspectClass = 'aspect-square') {
             const folder = getCicloFolder(ciclo), cod = String(code || '').trim();
-            const styles = {
-                dark: { bg: 'bg-slate-800/80 border-slate-700', iconBox: 'bg-slate-700 text-slate-400', label: 'text-slate-300', sub: 'text-slate-500', blend: '' },
-                red: { bg: 'bg-red-50/75 border-red-300', iconBox: 'bg-white text-red-400 shadow-soft', label: 'text-red-500', sub: 'text-red-400', blend: 'mix-blend-multiply' },
-                green: { bg: 'bg-emerald-50/60 border-emerald-200/80', iconBox: 'bg-white text-emerald-400 shadow-soft', label: 'text-emerald-600', sub: 'text-emerald-500/80', blend: 'mix-blend-multiply' },
-                orange: { bg: 'bg-orange-50/65 border-orange-200/80', iconBox: 'bg-white text-orange-400 shadow-soft', label: 'text-orange-500', sub: 'text-orange-400/80', blend: 'mix-blend-multiply' },
-                default: { bg: 'img-frame-bg border-gray-200/90', iconBox: 'bg-white text-gray-300 shadow-soft', label: 'text-gray-400', sub: 'text-gray-400', blend: 'mix-blend-multiply' }
+            const borderColors = {
+                dark: 'border-slate-700',
+                red: 'border-red-200',
+                green: 'border-emerald-200/80',
+                orange: 'border-orange-200/80',
+                default: 'border-gray-200/80'
             };
-            const s = styles[theme] || styles.default;
+            const borderCls = borderColors[theme] || borderColors.default;
 
-            return `<div class="relative aspect-square ${s.bg} rounded-2xl border border-dashed flex flex-col items-center justify-center p-4 overflow-hidden select-none">
+            return `<div class="relative w-full ${aspectClass} bg-white ${borderCls} rounded-2xl border flex flex-col items-center justify-center p-2.5 overflow-hidden select-none">
                 <div class="flex flex-col items-center justify-center text-center">
-                    <div class="w-10 h-10 rounded-2xl ${s.iconBox} flex items-center justify-center mb-2"><i data-lucide="image" class="w-5 h-5"></i></div>
-                    <span class="text-[10px] font-extrabold uppercase tracking-widest ${s.label}">${labelText}</span>
-                    <span class="text-[9px] ${s.sub} mt-0.5">Espacio para imagen</span>
+                    <div class="w-10 h-10 rounded-2xl bg-gray-50 text-gray-300 flex items-center justify-center mb-1.5"><i data-lucide="image" class="w-5 h-5"></i></div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-gray-400">${labelText}</span>
+                    <span class="text-[9px] text-gray-400 mt-0.5">Sin imagen</span>
                 </div>
-                <img src="./Imagenes/${cod}.jpg" alt="${cod}" onload="this.classList.remove('hidden');this.previousElementSibling.classList.add('hidden')" onerror="handleImgFallback(this,'${folder}','${cod}')" class="hidden max-w-full max-h-full object-contain ${s.blend}" />
+                <img src="./Imagenes/${cod}.jpg" alt="${cod}" onload="handleImgLoad(this)" onerror="handleImgFallback(this,'${folder}','${cod}')" class="hidden w-full h-full object-contain" />
             </div>`;
+        }
+
+        function handleImgLoad(img) {
+            img.classList.remove('hidden');
+            if (img.previousElementSibling) img.previousElementSibling.classList.add('hidden');
+            // Si levantó el logo genérico sin-imagen, le da un aire más sutil sobre el blanco
+            if (img.src.toLowerCase().includes('sin-imagen')) {
+                img.classList.add('p-4', 'opacity-80');
+            }
         }
 
         function handleImgFallback(img, folder, cod) {
@@ -494,7 +499,11 @@
                 `./Imagenes/${folder}/${cod}.jpg`,
                 `./Imagenes/${folder}/${cod}.png`,
                 `./imagenes/${cod}.jpg`,
-                `./imagenes/${cod}.png`
+                `./imagenes/${cod}.png`,
+                `./Imagenes/sin-imagen.png`,
+                `./Imagenes/sin-imagen.jpg`,
+                `./sin-imagen.png`,
+                `./sin-imagen.jpg`
             ];
             if (step <= candidates.length) {
                 img.dataset.tryStep = String(step + 1);
@@ -712,10 +721,9 @@
             const anim = animateSwap ? 'state-swap' : 'animate-fade-in';
 
             card.dataset.kitUid = uid;
-            card.onclick = null; // No abre modal: toda la info se ve directamente desde afuera
+            card.onclick = null;
 
             if (c.changed && mode === 'original') {
-                // Vista del plan ORIGINAL en tarjeta SIN-KIT
                 card.className = `group ${anim} card-interactive bg-slate-900 text-white rounded-2xl border-2 border-slate-700 hover:border-amber-400 shadow-lg hover:shadow-lift p-5 flex flex-col`;
                 card.innerHTML = `
                     <div class="relative mb-4">
@@ -752,7 +760,6 @@
             }
 
             if (c.changed) {
-                // Vista del plan IMPLEMENTADO (Actual) en tarjeta SIN-KIT
                 const cardClass = isZero
                     ? 'card-zero-stock border-2 border-red-500 hover:border-red-600 bg-gradient-to-b from-red-50/90 via-white to-white shadow-md shadow-red-500/10'
                     : 'card-interactive border-2 border-orange-200 hover:border-brand-orange bg-white hover:bg-gradient-to-b hover:from-orange-50/75 hover:via-white hover:to-white shadow-soft';
@@ -793,7 +800,6 @@
                 return;
             }
 
-            // Vista ORIGINAL sin cambios en tarjeta SIN-KIT
             let cardClass = 'card-interactive border-2 border-emerald-200/90 hover:border-emerald-500 bg-white hover:bg-gradient-to-b hover:from-emerald-50/75 hover:via-white hover:to-white shadow-soft';
             let statusBadge = `<span class="bg-emerald-600 text-white text-[9px] font-bold px-2.5 py-1 rounded-lg uppercase tracking-wider shadow-xs">Original</span>`;
             let skuColor = 'text-emerald-700';
@@ -878,7 +884,6 @@
                 currentFilteredKits.forEach((kit, idx) => {
                     const card = document.createElement('div');
 
-                    // Si NO tiene kit (SIN-KIT / SKU único), se muestra completo desde afuera sin modal
                     if (isSingleSkuKit(kit)) {
                         populateSingleSkuCard(card, kit, false);
                         grid.appendChild(card);
@@ -1054,7 +1059,7 @@
                                         <button type="button" onclick="setCompView(${c.slot}, 'original')" class="px-2 py-0.5 rounded-md text-amber-900 hover:text-brand-orange cursor-pointer transition-colors">Original</button>
                                     </div>
                                 </div>
-                                <div class="w-32 mx-auto mb-3">${renderImageSlot(activeModalKit.ciclo, c.sku, `SKU ${c.sku}`, isZero ? 'red' : 'orange')}</div>
+                                <div class="w-full mb-3">${renderImageSlot(activeModalKit.ciclo, c.sku, `SKU ${c.sku}`, isZero ? 'red' : 'orange', 'aspect-[4/3]')}</div>
                                 <button type="button" onclick="copyText('${c.sku}', 'SKU ${c.sku} copiado')" class="inline-flex items-center gap-1 text-[10px] font-bold ${skuColor} hover:underline uppercase tracking-widest mb-0.5 cursor-pointer">
                                     SKU: ${c.sku} <i data-lucide="copy" class="w-2.5 h-2.5"></i>
                                 </button>
@@ -1078,7 +1083,7 @@
                                         <button type="button" onclick="setCompView(${c.slot}, 'original')" class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 shadow-xs cursor-pointer">Original</button>
                                     </div>
                                 </div>
-                                <div class="w-32 mx-auto mb-3">${renderImageSlot(activeModalKit.ciclo, c.originalSku, `ORIG ${c.originalSku}`, 'dark')}</div>
+                                <div class="w-full mb-3">${renderImageSlot(activeModalKit.ciclo, c.originalSku, `ORIG ${c.originalSku}`, 'dark', 'aspect-[4/3]')}</div>
                                 <button type="button" onclick="copyText('${c.originalSku}', 'SKU ${c.originalSku} copiado')" class="inline-flex items-center gap-1 text-[10px] font-bold text-amber-400 hover:underline uppercase tracking-widest mb-0.5 cursor-pointer">
                                     SKU Original: ${c.originalSku} <i data-lucide="copy" class="w-2.5 h-2.5"></i>
                                 </button>
@@ -1102,7 +1107,7 @@
                                 </span>
                                 <span class="text-[10px] font-bold text-red-700 bg-red-100 px-2 py-0.5 rounded-md">Comp. ${c.slot}</span>
                             </div>
-                            <div class="w-32 mx-auto mb-3">${renderImageSlot(activeModalKit.ciclo, c.sku, `SKU ${c.sku}`, 'red')}</div>
+                            <div class="w-full mb-3">${renderImageSlot(activeModalKit.ciclo, c.sku, `SKU ${c.sku}`, 'red', 'aspect-[4/3]')}</div>
                             <button type="button" onclick="copyText('${c.sku}', 'SKU ${c.sku} copiado')" class="inline-flex items-center gap-1 text-[10px] font-bold text-red-600 hover:underline uppercase tracking-widest mb-0.5 cursor-pointer">
                                 SKU: ${c.sku} <i data-lucide="copy" class="w-2.5 h-2.5"></i>
                             </button>
@@ -1119,7 +1124,7 @@
                                 </span>
                                 <span class="text-[10px] font-bold text-amber-800 bg-amber-100/80 px-2 py-0.5 rounded-md">Comp. ${c.slot}</span>
                             </div>
-                            <div class="w-32 mx-auto mb-3">${renderImageSlot(activeModalKit.ciclo, c.sku, `SKU ${c.sku}`, 'orange')}</div>
+                            <div class="w-full mb-3">${renderImageSlot(activeModalKit.ciclo, c.sku, `SKU ${c.sku}`, 'orange', 'aspect-[4/3]')}</div>
                             <button type="button" onclick="copyText('${c.sku}', 'SKU ${c.sku} copiado')" class="inline-flex items-center gap-1 text-[10px] font-bold text-amber-700 hover:underline uppercase tracking-widest mb-0.5 cursor-pointer">
                                 SKU: ${c.sku} <i data-lucide="copy" class="w-2.5 h-2.5"></i>
                             </button>
@@ -1136,7 +1141,7 @@
                                 </span>
                                 <span class="text-[10px] font-bold text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-md">Comp. ${c.slot}</span>
                             </div>
-                            <div class="w-32 mx-auto mb-3">${renderImageSlot(activeModalKit.ciclo, c.sku, `SKU ${c.sku}`, 'green')}</div>
+                            <div class="w-full mb-3">${renderImageSlot(activeModalKit.ciclo, c.sku, `SKU ${c.sku}`, 'green', 'aspect-[4/3]')}</div>
                             <button type="button" onclick="copyText('${c.sku}', 'SKU ${c.sku} copiado')" class="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 hover:underline uppercase tracking-widest mb-0.5 cursor-pointer">
                                 SKU: ${c.sku} <i data-lucide="copy" class="w-2.5 h-2.5"></i>
                             </button>
