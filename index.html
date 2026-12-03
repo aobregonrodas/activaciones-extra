@@ -153,7 +153,7 @@
         let state = { ciclo: '', area: '', search: '' };
         let currentFilteredKits = [];
         let activeModalKit = null;
-        let compViewState = {}; // slot -> 'current' | 'original'
+        let compViewState = {};
         let allShowingOriginal = false;
 
         const formatCicloLabel = c => { const d = String(c || '').replace(/\D/g, ''); return d ? `Ciclo ${parseInt(d.slice(-2), 10)}` : c; };
@@ -303,12 +303,12 @@
             if (window.lucide) lucide.createIcons();
         }
 
-        function formatStock(val) {
-            if (val === null || val === undefined || val === '') return `<span class="text-[10px] font-semibold text-text-mut">Stock: Sin datos</span>`;
+        function formatStock(val, dark = false) {
+            if (val === null || val === undefined || val === '') return `<span class="text-[10px] font-semibold ${dark ? 'text-slate-400' : 'text-text-mut'}">Stock: Sin datos</span>`;
             const n = Number(val);
-            if (n <= 0) return `<span class="text-[10px] font-extrabold text-red-600">Sin stock (${n.toLocaleString('es-AR')} un.)</span>`;
-            if (n < 500) return `<span class="text-[10px] font-bold text-amber-600">Stock bajo: ${n.toLocaleString('es-AR')} un.</span>`;
-            return `<span class="text-[10px] font-bold text-emerald-600">Stock: ${n.toLocaleString('es-AR')} un.</span>`;
+            if (n <= 0) return `<span class="text-[10px] font-extrabold ${dark ? 'text-red-400' : 'text-red-600'}">Sin stock (${n.toLocaleString('es-AR')} un.)</span>`;
+            if (n < 500) return `<span class="text-[10px] font-bold ${dark ? 'text-amber-400' : 'text-amber-600'}">Stock bajo: ${n.toLocaleString('es-AR')} un.</span>`;
+            return `<span class="text-[10px] font-bold ${dark ? 'text-emerald-400' : 'text-emerald-600'}">Stock: ${n.toLocaleString('es-AR')} un.</span>`;
         }
 
         function openKitModal(idx) {
@@ -362,7 +362,6 @@
                 if (c.changed) {
                     const isOrig = compViewState[c.slot] === 'original';
                     if (!isOrig) {
-                        // VISTA IMPLEMENTADA ACTUAL
                         card.className = `${anim} bg-gradient-to-b from-amber-50/90 via-white to-white rounded-2xl border-2 border-brand-orange shadow-soft p-4 flex flex-col justify-between transition-all`;
                         card.innerHTML = `
                             <div>
@@ -387,7 +386,6 @@
                                 </button>
                             </div>`;
                     } else {
-                        // VISTA ORIGINAL REEMPLAZADO
                         card.className = `${anim} bg-slate-900 text-white rounded-2xl border-2 border-slate-700 shadow-lg p-4 flex flex-col justify-between transition-all`;
                         card.innerHTML = `
                             <div>
@@ -403,7 +401,7 @@
                                 <h5 class="text-xs font-bold text-white leading-snug line-clamp-2 mb-3">${c.originalDesc}</h5>
                             </div>
                             <div class="pt-2.5 border-t border-slate-800 flex flex-col gap-1.5">
-                                <div class="flex items-center justify-between text-[10px] text-slate-400"><span>Estado: Reemplazado</span><span class="uppercase font-bold">Comp. ${c.slot}</span></div>
+                                <div class="flex items-center justify-between">${formatStock(c.originalStock, true)}<span class="text-[9px] font-bold text-slate-400 uppercase">Comp. ${c.slot}</span></div>
                                 <button type="button" onclick="setCompView(${c.slot}, 'current')" class="w-full py-1.5 px-2.5 rounded-lg bg-white/10 hover:bg-white/15 text-[10px] font-semibold text-slate-200 flex items-center justify-between cursor-pointer transition-colors">
                                     <span>Vigente: <strong class="text-amber-300">SKU ${c.sku}</strong></span>
                                     <span class="text-amber-300 font-bold flex items-center gap-0.5">Volver <i data-lucide="corner-up-left" class="w-3 h-3"></i></span>
@@ -439,8 +437,10 @@
                 'Ciclo': formatCicloLabel(k.ciclo), 'Área': k.area, 'Responsable': k.encargado || '-',
                 'Código Kit': k.kitCode, 'Descripción Kit': k.kitDesc, 'Componente #': c.slot,
                 'SKU Implementado': c.sku, 'Descripción Implementada': c.desc,
-                'Stock Disponible': c.stock !== null ? c.stock : 'Sin datos',
-                'Estado': c.changed ? 'Cambiado' : 'Original', 'SKU Original': c.originalSku || '-', 'Descripción Original': c.originalDesc || '-'
+                'Stock Implementado': c.stock !== null ? c.stock : 'Sin datos',
+                'Estado': c.changed ? 'Cambiado' : 'Original', 'SKU Original': c.originalSku || '-',
+                'Descripción Original': c.originalDesc || '-',
+                'Stock Original': c.changed ? (c.originalStock !== null ? c.originalStock : 'Sin datos') : '-'
             })));
             const ws = XLSX.utils.json_to_sheet(rows);
             const wb = XLSX.utils.book_new();
