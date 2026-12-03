@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T14:15:04Z",
+  "updatedAt": "2026-12-03T14:22:20Z",
   "ciclos": [
     "202618",
     "202617"
@@ -14,7 +14,7 @@
       "encargado": "Camila Cassano"
     },
     {
-      "name": "MKT",
+      "name": "Muestras",
       "encargado": "Catalina Pelella"
     },
     {
@@ -1543,7 +1543,7 @@
       "ciclo": "202618",
       "area": "Campañas",
       "encargado": "Camila Cassano",
-      "kitCode": "SIN-KIT-01",
+      "kitCode": "SIN-COD-29",
       "kitDesc": "Materiales de Apoyo",
       "changesCount": 0,
       "components": [
@@ -1591,7 +1591,7 @@
       "ciclo": "202618",
       "area": "Campañas",
       "encargado": "Camila Cassano",
-      "kitCode": "SIN-KIT-02",
+      "kitCode": "SIN-COD-31",
       "kitDesc": "Materiales de Apoyo",
       "changesCount": 0,
       "components": [
@@ -1615,7 +1615,7 @@
       "ciclo": "202618",
       "area": "Campañas",
       "encargado": "Camila Cassano",
-      "kitCode": "SIN-KIT-03",
+      "kitCode": "SIN-COD-32",
       "kitDesc": "Materiales de Apoyo",
       "changesCount": 0,
       "components": [
@@ -1639,7 +1639,7 @@
       "ciclo": "202618",
       "area": "Campañas",
       "encargado": "Camila Cassano",
-      "kitCode": "SIN-KIT-04",
+      "kitCode": "SIN-COD-33",
       "kitDesc": "Materiales de Apoyo",
       "changesCount": 0,
       "components": [
@@ -1661,9 +1661,9 @@
     },
     {
       "ciclo": "202618",
-      "area": "MKT",
+      "area": "Muestras",
       "encargado": "Catalina Pelella",
-      "kitCode": "SIN-KIT-06",
+      "kitCode": "SIN-COD-34",
       "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
       "changesCount": 0,
       "components": [
@@ -1685,7 +1685,7 @@
     },
     {
       "ciclo": "202618",
-      "area": "MKT",
+      "area": "Muestras",
       "encargado": "Catalina Pelella",
       "kitCode": "SIN-COD-35",
       "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
@@ -2529,7 +2529,7 @@
       "ciclo": "202617",
       "area": "Campañas",
       "encargado": "Camila Cassano",
-      "kitCode": "SIN-KIT-01",
+      "kitCode": "SIN-COD-52",
       "kitDesc": "Materiales de Apoyo",
       "changesCount": 0,
       "components": [
@@ -2577,7 +2577,7 @@
       "ciclo": "202617",
       "area": "Campañas",
       "encargado": "Camila Cassano",
-      "kitCode": "SIN-KIT-02",
+      "kitCode": "SIN-COD-54",
       "kitDesc": "Materiales de Apoyo",
       "changesCount": 0,
       "components": [
@@ -2601,7 +2601,7 @@
       "ciclo": "202617",
       "area": "Campañas",
       "encargado": "Camila Cassano",
-      "kitCode": "SIN-KIT-03",
+      "kitCode": "SIN-COD-55",
       "kitDesc": "Materiales de Apoyo",
       "changesCount": 0,
       "components": [
@@ -2623,16 +2623,16 @@
     },
     {
       "ciclo": "202617",
-      "area": "MKT",
+      "area": "Muestras",
       "encargado": "Catalina Pelella",
-      "kitCode": "SIN-KIT-04",
+      "kitCode": "SIN-COD-56",
       "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
       "changesCount": 0,
       "components": [
         {
           "slot": 1,
           "sku": "205949",
-          "desc": "Producto 205949",
+          "desc": "AVON POWER STAY DEO PARFUM AMOSTR 3X08ML",
           "stock": 164057,
           "minStock": 1000,
           "stockStatus": "ok",
@@ -2647,7 +2647,7 @@
     },
     {
       "ciclo": "202617",
-      "area": "MKT",
+      "area": "Muestras",
       "encargado": "Catalina Pelella",
       "kitCode": "299989",
       "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
@@ -2656,7 +2656,7 @@
         {
           "slot": 1,
           "sku": "205949",
-          "desc": "Producto 205949",
+          "desc": "AVON POWER STAY DEO PARFUM AMOSTR 3X08ML",
           "stock": 164057,
           "minStock": 1000,
           "stockStatus": "ok",
@@ -3885,9 +3885,9 @@
     },
     {
       "ciclo": "202617",
-      "area": "MKT",
+      "area": "Muestras",
       "encargado": "Catalina Pelella",
-      "kitCode": "SIN-KIT-05",
+      "kitCode": "SIN-COD-80",
       "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
       "changesCount": 0,
       "components": [
@@ -3909,9 +3909,9 @@
     },
     {
       "ciclo": "202617",
-      "area": "MKT",
+      "area": "Muestras",
       "encargado": "Catalina Pelella",
-      "kitCode": "SIN-KIT-06",
+      "kitCode": "SIN-COD-81",
       "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
       "changesCount": 0,
       "components": [
@@ -3933,9 +3933,9 @@
     },
     {
       "ciclo": "202617",
-      "area": "MKT",
+      "area": "Muestras",
       "encargado": "Catalina Pelella",
-      "kitCode": "SIN-KIT-07",
+      "kitCode": "SIN-COD-82",
       "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
       "changesCount": 0,
       "components": [
@@ -3957,9 +3957,9 @@
     },
     {
       "ciclo": "202617",
-      "area": "MKT",
+      "area": "Muestras",
       "encargado": "Catalina Pelella",
-      "kitCode": "SIN-KIT-08",
+      "kitCode": "SIN-COD-83",
       "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
       "changesCount": 0,
       "components": [
@@ -3981,9 +3981,9 @@
     },
     {
       "ciclo": "202617",
-      "area": "MKT",
+      "area": "Muestras",
       "encargado": "Catalina Pelella",
-      "kitCode": "SIN-KIT-09",
+      "kitCode": "SIN-COD-84",
       "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
       "changesCount": 0,
       "components": [
@@ -4005,9 +4005,9 @@
     },
     {
       "ciclo": "202617",
-      "area": "MKT",
+      "area": "Muestras",
       "encargado": "Catalina Pelella",
-      "kitCode": "SIN-KIT-10",
+      "kitCode": "SIN-COD-85",
       "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
       "changesCount": 0,
       "components": [
