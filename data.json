@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T17:04:53Z",
+  "updatedAt": "2026-12-03T17:38:33Z",
   "ciclos": [
     "202618",
     "202617"
@@ -173,6 +173,39 @@
     "214420": "214420.jpg",
     "223318": "223318.jpg",
     "223328": "223328.jpg",
+    "285854": "285854.jpg",
+    "285855": "285855.jpg",
+    "285857": "285857.jpg",
+    "285859": "285859.jpg",
+    "285863": "285863.jpg",
+    "285868": "285868.jpg",
+    "285875": "285875.jpg",
+    "285876": "285876.jpg",
+    "285877": "285877.jpg",
+    "285878": "285878.jpg",
+    "285879": "285879.jpg",
+    "285881": "285881.jpg",
+    "285882": "285882.jpg",
+    "285883": "285883.jpg",
+    "285886": "285886.jpg",
+    "285888": "285888.jpg",
+    "289397": "289397.jpg",
+    "289398": "289398.jpg",
+    "289399": "289399.jpg",
+    "289403": "289403.jpg",
+    "289405": "289405.jpg",
+    "289408": "289408.jpg",
+    "289930": "289930.jpg",
+    "296709": "296709.jpg",
+    "296710": "296710.jpg",
+    "296711": "296711.jpg",
+    "296714": "296714.jpg",
+    "296716": "296716.jpg",
+    "296718": "296718.jpg",
+    "296726": "296726.jpg",
+    "296731": "296731.jpg",
+    "296732": "296732.jpg",
+    "296739": "296739.jpg",
     "301033": "301033.jpg",
     "301036": "301036.jpg",
     "301037": "301037.jpg",
@@ -2825,30 +2858,6 @@
     },
     {
       "ciclo": "202617",
-      "area": "Muestras",
-      "encargado": "Catalina Pelella",
-      "kitCode": "299989",
-      "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
-      "changesCount": 0,
-      "components": [
-        {
-          "slot": 1,
-          "sku": "205949",
-          "desc": "AVON POWER STAY DEO PARFUM AMOSTR 3X08ML",
-          "stock": 163773,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        }
-      ]
-    },
-    {
-      "ciclo": "202617",
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "289407",
@@ -4065,55 +4074,31 @@
       "ciclo": "202617",
       "area": "Muestras",
       "encargado": "Catalina Pelella",
+      "kitCode": "SIN-COD-81",
+      "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "156228",
+          "desc": "KAIAK AMOS SONAR EDT MASC 3X1ML LTM",
+          "stock": 149226,
+          "minStock": 1000,
+          "stockStatus": "ok",
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null,
+          "originalMinStock": null,
+          "originalStockStatus": "unknown"
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Muestras",
+      "encargado": "Catalina Pelella",
       "kitCode": "SIN-COD-82",
-      "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
-      "changesCount": 0,
-      "components": [
-        {
-          "slot": 1,
-          "sku": "156228",
-          "desc": "KAIAK AMOS SONAR EDT MASC 3X1ML LTM",
-          "stock": 149226,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        }
-      ]
-    },
-    {
-      "ciclo": "202617",
-      "area": "Muestras",
-      "encargado": "Catalina Pelella",
-      "kitCode": "SIN-COD-83",
-      "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
-      "changesCount": 0,
-      "components": [
-        {
-          "slot": 1,
-          "sku": "156228",
-          "desc": "KAIAK AMOS SONAR EDT MASC 3X1ML LTM",
-          "stock": 149226,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        }
-      ]
-    },
-    {
-      "ciclo": "202617",
-      "area": "Muestras",
-      "encargado": "Catalina Pelella",
-      "kitCode": "SIN-COD-84",
       "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
       "changesCount": 0,
       "components": [
@@ -4137,55 +4122,7 @@
       "ciclo": "202617",
       "area": "Muestras",
       "encargado": "Catalina Pelella",
-      "kitCode": "SIN-COD-85",
-      "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
-      "changesCount": 0,
-      "components": [
-        {
-          "slot": 1,
-          "sku": "179469",
-          "desc": "CHRONOS AMS SERUM MULTCLARE 1ML TERC PSE",
-          "stock": 57825,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        }
-      ]
-    },
-    {
-      "ciclo": "202617",
-      "area": "Muestras",
-      "encargado": "Catalina Pelella",
-      "kitCode": "SIN-COD-86",
-      "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
-      "changesCount": 0,
-      "components": [
-        {
-          "slot": 1,
-          "sku": "179469",
-          "desc": "CHRONOS AMS SERUM MULTCLARE 1ML TERC PSE",
-          "stock": 57825,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        }
-      ]
-    },
-    {
-      "ciclo": "202617",
-      "area": "Muestras",
-      "encargado": "Catalina Pelella",
-      "kitCode": "SIN-COD-87",
+      "kitCode": "SIN-COD-83",
       "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
       "changesCount": 0,
       "components": [
