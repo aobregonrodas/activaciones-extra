@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T14:22:20Z",
+  "updatedAt": "2026-12-03T14:38:46Z",
   "ciclos": [
     "202618",
     "202617"
@@ -1704,9 +1704,19 @@
           "originalStock": null,
           "originalMinStock": null,
           "originalStockStatus": "unknown"
-        },
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Muestras",
+      "encargado": "Catalina Pelella",
+      "kitCode": "SIN-COD-36",
+      "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
+      "changesCount": 0,
+      "components": [
         {
-          "slot": 2,
+          "slot": 1,
           "sku": "203361",
           "desc": "HUMOR AMS EDT CONEXAO PG 3X1ML TERC LTM",
           "stock": 158758,
@@ -1718,9 +1728,19 @@
           "originalStock": null,
           "originalMinStock": null,
           "originalStockStatus": "unknown"
-        },
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Muestras",
+      "encargado": "Catalina Pelella",
+      "kitCode": "SIN-COD-37",
+      "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
+      "changesCount": 0,
+      "components": [
         {
-          "slot": 3,
+          "slot": 1,
           "sku": "203312",
           "desc": "HUMOR AMS EDT FESTIVAL PG 3X1ML TERC LTM",
           "stock": 164958,
@@ -2529,7 +2549,7 @@
       "ciclo": "202617",
       "area": "Campañas",
       "encargado": "Camila Cassano",
-      "kitCode": "SIN-COD-52",
+      "kitCode": "SIN-COD-54",
       "kitDesc": "Materiales de Apoyo",
       "changesCount": 0,
       "components": [
@@ -2577,7 +2597,7 @@
       "ciclo": "202617",
       "area": "Campañas",
       "encargado": "Camila Cassano",
-      "kitCode": "SIN-COD-54",
+      "kitCode": "SIN-COD-56",
       "kitDesc": "Materiales de Apoyo",
       "changesCount": 0,
       "components": [
@@ -2601,7 +2621,7 @@
       "ciclo": "202617",
       "area": "Campañas",
       "encargado": "Camila Cassano",
-      "kitCode": "SIN-COD-55",
+      "kitCode": "SIN-COD-57",
       "kitDesc": "Materiales de Apoyo",
       "changesCount": 0,
       "components": [
@@ -2625,7 +2645,7 @@
       "ciclo": "202617",
       "area": "Muestras",
       "encargado": "Catalina Pelella",
-      "kitCode": "SIN-COD-56",
+      "kitCode": "SIN-COD-58",
       "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
       "changesCount": 0,
       "components": [
@@ -3887,55 +3907,55 @@
       "ciclo": "202617",
       "area": "Muestras",
       "encargado": "Catalina Pelella",
-      "kitCode": "SIN-COD-80",
-      "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
-      "changesCount": 0,
-      "components": [
-        {
-          "slot": 1,
-          "sku": "156228",
-          "desc": "KAIAK AMOS SONAR EDT MASC 3X1ML LTM",
-          "stock": 150112,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        }
-      ]
-    },
-    {
-      "ciclo": "202617",
-      "area": "Muestras",
-      "encargado": "Catalina Pelella",
-      "kitCode": "SIN-COD-81",
-      "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
-      "changesCount": 0,
-      "components": [
-        {
-          "slot": 1,
-          "sku": "156228",
-          "desc": "KAIAK AMOS SONAR EDT MASC 3X1ML LTM",
-          "stock": 150112,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        }
-      ]
-    },
-    {
-      "ciclo": "202617",
-      "area": "Muestras",
-      "encargado": "Catalina Pelella",
       "kitCode": "SIN-COD-82",
+      "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "156228",
+          "desc": "KAIAK AMOS SONAR EDT MASC 3X1ML LTM",
+          "stock": 150112,
+          "minStock": 1000,
+          "stockStatus": "ok",
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null,
+          "originalMinStock": null,
+          "originalStockStatus": "unknown"
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Muestras",
+      "encargado": "Catalina Pelella",
+      "kitCode": "SIN-COD-83",
+      "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "156228",
+          "desc": "KAIAK AMOS SONAR EDT MASC 3X1ML LTM",
+          "stock": 150112,
+          "minStock": 1000,
+          "stockStatus": "ok",
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null,
+          "originalMinStock": null,
+          "originalStockStatus": "unknown"
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Muestras",
+      "encargado": "Catalina Pelella",
+      "kitCode": "SIN-COD-84",
       "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
       "changesCount": 0,
       "components": [
@@ -3959,55 +3979,55 @@
       "ciclo": "202617",
       "area": "Muestras",
       "encargado": "Catalina Pelella",
-      "kitCode": "SIN-COD-83",
-      "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
-      "changesCount": 0,
-      "components": [
-        {
-          "slot": 1,
-          "sku": "179469",
-          "desc": "CHRONOS AMS SERUM MULTCLARE 1ML TERC PSE",
-          "stock": 58023,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        }
-      ]
-    },
-    {
-      "ciclo": "202617",
-      "area": "Muestras",
-      "encargado": "Catalina Pelella",
-      "kitCode": "SIN-COD-84",
-      "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
-      "changesCount": 0,
-      "components": [
-        {
-          "slot": 1,
-          "sku": "179469",
-          "desc": "CHRONOS AMS SERUM MULTCLARE 1ML TERC PSE",
-          "stock": 58023,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        }
-      ]
-    },
-    {
-      "ciclo": "202617",
-      "area": "Muestras",
-      "encargado": "Catalina Pelella",
       "kitCode": "SIN-COD-85",
+      "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "179469",
+          "desc": "CHRONOS AMS SERUM MULTCLARE 1ML TERC PSE",
+          "stock": 58023,
+          "minStock": 1000,
+          "stockStatus": "ok",
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null,
+          "originalMinStock": null,
+          "originalStockStatus": "unknown"
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Muestras",
+      "encargado": "Catalina Pelella",
+      "kitCode": "SIN-COD-86",
+      "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "179469",
+          "desc": "CHRONOS AMS SERUM MULTCLARE 1ML TERC PSE",
+          "stock": 58023,
+          "minStock": 1000,
+          "stockStatus": "ok",
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null,
+          "originalMinStock": null,
+          "originalStockStatus": "unknown"
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Muestras",
+      "encargado": "Catalina Pelella",
+      "kitCode": "SIN-COD-87",
       "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
       "changesCount": 0,
       "components": [
