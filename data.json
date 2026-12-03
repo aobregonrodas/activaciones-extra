@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T13:26:10Z",
+  "updatedAt": "2026-12-03T13:55:02Z",
   "ciclos": [
     "202618",
     "202617"
@@ -237,7 +237,7 @@
       "encargado": "Melina Domengue",
       "kitCode": "228809",
       "kitDesc": "KMPP C18",
-      "changesCount": 2,
+      "changesCount": 4,
       "components": [
         {
           "slot": 1,
@@ -269,9 +269,9 @@
         },
         {
           "slot": 3,
-          "sku": "207820",
-          "desc": "AVON POWERSTAY LAB LÍQ VINYL MAGENTA FAS",
-          "stock": 7263,
+          "sku": "207741",
+          "desc": "ADV TECH NUTRICIÓN ABSOLUTA SERUM 30ML",
+          "stock": 100209,
           "minStock": 1000,
           "stockStatus": "ok",
           "changed": true,
@@ -283,31 +283,31 @@
         },
         {
           "slot": 4,
-          "sku": "207741",
-          "desc": "ADV TECH NUTRICIÓN ABSOLUTA SERUM 30ML",
-          "stock": 100209,
+          "sku": "207820",
+          "desc": "AVON POWERSTAY LAB LÍQ VINYL MAGENTA FAS",
+          "stock": 7263,
           "minStock": 1000,
           "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
+          "changed": true,
+          "originalSku": "207741",
+          "originalDesc": "ADV TECH NUTRICIÓN ABSOLUTA SERUM 30ML",
+          "originalStock": 100209,
+          "originalMinStock": 1000,
+          "originalStockStatus": "ok"
         },
         {
           "slot": 5,
-          "sku": "208710",
-          "desc": "AVON POWERSTAY LABIAL LÍQ STAY PUT SANGR",
-          "stock": -22,
+          "sku": "2831",
+          "desc": "TODODIA FRAMBOESA SAB BARRA 5X90G COL",
+          "stock": 39418,
           "minStock": 1000,
-          "stockStatus": "zero",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
+          "stockStatus": "ok",
+          "changed": true,
+          "originalSku": "208710",
+          "originalDesc": "AVON POWERSTAY LABIAL LÍQ STAY PUT SANGR",
+          "originalStock": -22,
+          "originalMinStock": 1000,
+          "originalStockStatus": "zero"
         }
       ]
     },
@@ -317,7 +317,7 @@
       "encargado": "Melina Domengue",
       "kitCode": "228810",
       "kitDesc": "KMPP C18",
-      "changesCount": 0,
+      "changesCount": 2,
       "components": [
         {
           "slot": 1,
@@ -349,17 +349,17 @@
         },
         {
           "slot": 3,
-          "sku": "207662",
-          "desc": "AVON CARE ACEITE COCO CREMA CORPORAL 1L",
-          "stock": 18751,
+          "sku": "207793",
+          "desc": "AVON CARE FRUTOS ROJOS CREMA CORPORAL 1L",
+          "stock": 8060,
           "minStock": 1000,
           "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
+          "changed": true,
+          "originalSku": "207662",
+          "originalDesc": "AVON CARE ACEITE COCO CREMA CORPORAL 1L",
+          "originalStock": 18751,
+          "originalMinStock": 1000,
+          "originalStockStatus": "ok"
         },
         {
           "slot": 4,
@@ -377,17 +377,17 @@
         },
         {
           "slot": 5,
-          "sku": "208710",
-          "desc": "AVON POWERSTAY LABIAL LÍQ STAY PUT SANGR",
-          "stock": -22,
+          "sku": "207820",
+          "desc": "AVON POWERSTAY LAB LÍQ VINYL MAGENTA FAS",
+          "stock": 7263,
           "minStock": 1000,
-          "stockStatus": "zero",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
+          "stockStatus": "ok",
+          "changed": true,
+          "originalSku": "208710",
+          "originalDesc": "AVON POWERSTAY LABIAL LÍQ STAY PUT SANGR",
+          "originalStock": -22,
+          "originalMinStock": 1000,
+          "originalStockStatus": "zero"
         }
       ]
     },
@@ -397,7 +397,7 @@
       "encargado": "Melina Domengue",
       "kitCode": "228811",
       "kitDesc": "KMPP C18",
-      "changesCount": 2,
+      "changesCount": 3,
       "components": [
         {
           "slot": 1,
@@ -429,17 +429,17 @@
         },
         {
           "slot": 3,
-          "sku": "222087",
-          "desc": "AC HID FAC HIDRATANTE 100G",
-          "stock": 21307,
+          "sku": "207812",
+          "desc": "AVON CARE 6EN1 CREMA HIDRATANTE FAC 100G",
+          "stock": 12685,
           "minStock": 1000,
           "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
+          "changed": true,
+          "originalSku": "222087",
+          "originalDesc": "AC HID FAC HIDRATANTE 100G",
+          "originalStock": 21307,
+          "originalMinStock": 1000,
+          "originalStockStatus": "ok"
         },
         {
           "slot": 4,
@@ -556,8 +556,8 @@
           "originalSku": "207622",
           "originalDesc": "ANEW POWER CREMA FACIAL 50G",
           "originalStock": 867,
-          "originalMinStock": 1000,
-          "originalStockStatus": "low"
+          "originalMinStock": 500,
+          "originalStockStatus": "ok"
         }
       ]
     },
@@ -605,7 +605,7 @@
       "encargado": "Melina Domengue",
       "kitCode": "228815",
       "kitDesc": "KMPP C18",
-      "changesCount": 3,
+      "changesCount": 5,
       "components": [
         {
           "slot": 1,
@@ -637,9 +637,9 @@
         },
         {
           "slot": 3,
-          "sku": "235677",
-          "desc": "BOLSO KIT 4 MIS PRIMEROS PASOS",
-          "stock": 17948,
+          "sku": "207625",
+          "desc": "ANEW POWER SÉRUM FACIAL 30ML",
+          "stock": 2459,
           "minStock": 1000,
           "stockStatus": "ok",
           "changed": true,
@@ -651,31 +651,31 @@
         },
         {
           "slot": 4,
-          "sku": "207501",
-          "desc": "AVON ULTRA ESMALTE UÑAS NUDE SECRET",
-          "stock": 5817,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 5,
           "sku": "235677",
           "desc": "BOLSO KIT 4 MIS PRIMEROS PASOS",
           "stock": 17948,
           "minStock": 1000,
           "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
+          "changed": true,
+          "originalSku": "207501",
+          "originalDesc": "AVON ULTRA ESMALTE UÑAS NUDE SECRET",
+          "originalStock": 5817,
+          "originalMinStock": 1000,
+          "originalStockStatus": "ok"
+        },
+        {
+          "slot": 5,
+          "sku": "207585",
+          "desc": "AVON CRUSHED CRYSTALS ESMALTE RUBY",
+          "stock": 16736,
+          "minStock": 1000,
+          "stockStatus": "ok",
+          "changed": true,
+          "originalSku": "235677",
+          "originalDesc": "BOLSO KIT 4 MIS PRIMEROS PASOS",
+          "originalStock": 17948,
+          "originalMinStock": 1000,
+          "originalStockStatus": "ok"
         }
       ]
     },
@@ -896,7 +896,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "282558",
-      "kitDesc": "Premio por Indicar cbs",
+      "kitDesc": "Kit de Inicios",
       "changesCount": 2,
       "components": [
         {
@@ -929,25 +929,25 @@
         },
         {
           "slot": 3,
+          "sku": "201581",
+          "desc": "AVON DELINEADOR RETR BLACK REFOR",
+          "stock": 44660,
+          "minStock": 1000,
+          "stockStatus": "ok",
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null,
+          "originalMinStock": null,
+          "originalStockStatus": "unknown"
+        },
+        {
+          "slot": 4,
           "sku": "214015",
           "desc": "AVON ULTRA MATTE LIPSTICK ROSA CARMIM",
           "stock": 5822,
           "minStock": 1000,
           "stockStatus": "ok",
-          "changed": true,
-          "originalSku": "201581",
-          "originalDesc": "AVON DELINEADOR RETR BLACK REFOR",
-          "originalStock": 44660,
-          "originalMinStock": 1000,
-          "originalStockStatus": "ok"
-        },
-        {
-          "slot": 4,
-          "sku": "ANEW POWER SÉRUM FACIAL 30ML",
-          "desc": "Producto ANEW POWER SÉRUM FACIAL 30ML",
-          "stock": null,
-          "minStock": 1000,
-          "stockStatus": "unknown",
           "changed": true,
           "originalSku": "214001",
           "originalDesc": "AVON ULTRA MATTE LIPSTICK NUDE CARMES",
@@ -971,17 +971,17 @@
         },
         {
           "slot": 6,
-          "sku": "207623",
-          "desc": "ANEW VITAMINA C SÉRUM FAC ANTIOXIDA 30ML",
-          "stock": -52,
+          "sku": "207625",
+          "desc": "ANEW POWER SÉRUM FACIAL 30ML",
+          "stock": 2459,
           "minStock": 1000,
-          "stockStatus": "zero",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
+          "stockStatus": "ok",
+          "changed": true,
+          "originalSku": "207623",
+          "originalDesc": "ANEW VITAMINA C SÉRUM FAC ANTIOXIDA 30ML",
+          "originalStock": -52,
+          "originalMinStock": 1000,
+          "originalStockStatus": "zero"
         }
       ]
     },
@@ -991,7 +991,7 @@
       "encargado": "Melina Domengue",
       "kitCode": "289411",
       "kitDesc": "Premio por Indicar cbs",
-      "changesCount": 1,
+      "changesCount": 2,
       "components": [
         {
           "slot": 1,
@@ -1023,31 +1023,31 @@
         },
         {
           "slot": 3,
-          "sku": "121599",
-          "desc": "EKOS SH PATAUA NFV 30ML LTM",
-          "stock": 1038,
+          "sku": "162315",
+          "desc": "EKOS HID LABIAL CACAU 3,5G",
+          "stock": 2435,
           "minStock": 1000,
           "stockStatus": "ok",
-          "changed": true,
-          "originalSku": "162315",
-          "originalDesc": "EKOS HID LABIAL CACAU 3,5G",
-          "originalStock": 2435,
-          "originalMinStock": 1000,
-          "originalStockStatus": "ok"
-        },
-        {
-          "slot": 4,
-          "sku": "112776",
-          "desc": "EKOS TONICO PATAUA CAPIL ANGT 30ML",
-          "stock": -1,
-          "minStock": 1000,
-          "stockStatus": "zero",
           "changed": false,
           "originalSku": "",
           "originalDesc": "",
           "originalStock": null,
           "originalMinStock": null,
           "originalStockStatus": "unknown"
+        },
+        {
+          "slot": 4,
+          "sku": "121599",
+          "desc": "EKOS SH PATAUA NFV 30ML LTM",
+          "stock": 1038,
+          "minStock": 1000,
+          "stockStatus": "ok",
+          "changed": true,
+          "originalSku": "112776",
+          "originalDesc": "EKOS TONICO PATAUA CAPIL ANGT 30ML",
+          "originalStock": -1,
+          "originalMinStock": 1000,
+          "originalStockStatus": "zero"
         },
         {
           "slot": 5,
@@ -1093,17 +1093,17 @@
         },
         {
           "slot": 8,
-          "sku": "118797",
-          "desc": "UNA PRIMER FACIAL FPS 40",
-          "stock": 332,
+          "sku": "59313",
+          "desc": "UNA PRIMER BLUR BF 30ML",
+          "stock": 2668,
           "minStock": 1000,
-          "stockStatus": "low",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
+          "stockStatus": "ok",
+          "changed": true,
+          "originalSku": "118797",
+          "originalDesc": "UNA PRIMER FACIAL FPS 40",
+          "originalStock": 332,
+          "originalMinStock": 1000,
+          "originalStockStatus": "low"
         }
       ]
     },
@@ -2091,31 +2091,31 @@
         },
         {
           "slot": 3,
-          "sku": "207625",
-          "desc": "ANEW POWER SÉRUM FACIAL 30ML",
-          "stock": 2459,
-          "minStock": 1000,
+          "sku": "207622",
+          "desc": "ANEW POWER CREMA FACIAL 50G",
+          "stock": 867,
+          "minStock": 500,
           "stockStatus": "ok",
-          "changed": true,
-          "originalSku": "207622",
-          "originalDesc": "ANEW POWER CREMA FACIAL 50G",
-          "originalStock": 867,
-          "originalMinStock": 1000,
-          "originalStockStatus": "low"
-        },
-        {
-          "slot": 4,
-          "sku": "201541",
-          "desc": "ANEW PLATINUM LIFTING SERUM 30ML",
-          "stock": -5,
-          "minStock": 1000,
-          "stockStatus": "zero",
           "changed": false,
           "originalSku": "",
           "originalDesc": "",
           "originalStock": null,
           "originalMinStock": null,
           "originalStockStatus": "unknown"
+        },
+        {
+          "slot": 4,
+          "sku": "207625",
+          "desc": "ANEW POWER SÉRUM FACIAL 30ML",
+          "stock": 2459,
+          "minStock": 1000,
+          "stockStatus": "ok",
+          "changed": true,
+          "originalSku": "201541",
+          "originalDesc": "ANEW PLATINUM LIFTING SERUM 30ML",
+          "originalStock": -5,
+          "originalMinStock": 1000,
+          "originalStockStatus": "zero"
         }
       ]
     },
@@ -2160,8 +2160,8 @@
           "sku": "207622",
           "desc": "ANEW POWER CREMA FACIAL 50G",
           "stock": 867,
-          "minStock": 1000,
-          "stockStatus": "low",
+          "minStock": 500,
+          "stockStatus": "ok",
           "changed": false,
           "originalSku": "",
           "originalDesc": "",
@@ -2434,8 +2434,8 @@
           "sku": "207622",
           "desc": "ANEW POWER CREMA FACIAL 50G",
           "stock": 867,
-          "minStock": 1000,
-          "stockStatus": "low",
+          "minStock": 500,
+          "stockStatus": "ok",
           "changed": false,
           "originalSku": "",
           "originalDesc": "",
@@ -2500,8 +2500,8 @@
           "sku": "207622",
           "desc": "ANEW POWER CREMA FACIAL 50G",
           "stock": 867,
-          "minStock": 1000,
-          "stockStatus": "low",
+          "minStock": 500,
+          "stockStatus": "ok",
           "changed": false,
           "originalSku": "",
           "originalDesc": "",
@@ -2783,20 +2783,6 @@
         },
         {
           "slot": 3,
-          "sku": "207820",
-          "desc": "AVON POWERSTAY LAB LÍQ VINYL MAGENTA FAS",
-          "stock": 7263,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": true,
-          "originalSku": "207741",
-          "originalDesc": "ADV TECH NUTRICIÓN ABSOLUTA SERUM 30ML",
-          "originalStock": 100209,
-          "originalMinStock": 1000,
-          "originalStockStatus": "ok"
-        },
-        {
-          "slot": 4,
           "sku": "207741",
           "desc": "ADV TECH NUTRICIÓN ABSOLUTA SERUM 30ML",
           "stock": 100209,
@@ -2808,6 +2794,20 @@
           "originalStock": null,
           "originalMinStock": null,
           "originalStockStatus": "unknown"
+        },
+        {
+          "slot": 4,
+          "sku": "207820",
+          "desc": "AVON POWERSTAY LAB LÍQ VINYL MAGENTA FAS",
+          "stock": 7263,
+          "minStock": 1000,
+          "stockStatus": "ok",
+          "changed": true,
+          "originalSku": "207741",
+          "originalDesc": "ADV TECH NUTRICIÓN ABSOLUTA SERUM 30ML",
+          "originalStock": 100209,
+          "originalMinStock": 1000,
+          "originalStockStatus": "ok"
         },
         {
           "slot": 5,
@@ -2831,7 +2831,7 @@
       "encargado": "Melina Domengue",
       "kitCode": "228810",
       "kitDesc": "KMPP C17",
-      "changesCount": 0,
+      "changesCount": 1,
       "components": [
         {
           "slot": 1,
@@ -2863,17 +2863,17 @@
         },
         {
           "slot": 3,
-          "sku": "207662",
-          "desc": "AVON CARE ACEITE COCO CREMA CORPORAL 1L",
-          "stock": 18751,
+          "sku": "207793",
+          "desc": "AVON CARE FRUTOS ROJOS CREMA CORPORAL 1L",
+          "stock": 8060,
           "minStock": 1000,
           "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
+          "changed": true,
+          "originalSku": "207662",
+          "originalDesc": "AVON CARE ACEITE COCO CREMA CORPORAL 1L",
+          "originalStock": 18751,
+          "originalMinStock": 1000,
+          "originalStockStatus": "ok"
         },
         {
           "slot": 4,
@@ -3095,11 +3095,11 @@
       "components": [
         {
           "slot": 1,
-          "sku": "135847",
-          "desc": "300 KMH EDT SURFER 100ML",
-          "stock": 0,
+          "sku": "135849",
+          "desc": "301 KMH TURBO DES COLONIA 100ML",
+          "stock": 22434,
           "minStock": 1000,
-          "stockStatus": "zero",
+          "stockStatus": "ok",
           "changed": false,
           "originalSku": "",
           "originalDesc": "",
@@ -3359,25 +3359,25 @@
         },
         {
           "slot": 3,
+          "sku": "201581",
+          "desc": "AVON DELINEADOR RETR BLACK REFOR",
+          "stock": 44660,
+          "minStock": 1000,
+          "stockStatus": "ok",
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null,
+          "originalMinStock": null,
+          "originalStockStatus": "unknown"
+        },
+        {
+          "slot": 4,
           "sku": "214015",
           "desc": "AVON ULTRA MATTE LIPSTICK ROSA CARMIM",
           "stock": 5822,
           "minStock": 1000,
           "stockStatus": "ok",
-          "changed": true,
-          "originalSku": "201581",
-          "originalDesc": "AVON DELINEADOR RETR BLACK REFOR",
-          "originalStock": 44660,
-          "originalMinStock": 1000,
-          "originalStockStatus": "ok"
-        },
-        {
-          "slot": 4,
-          "sku": "ANEW POWER SÉRUM FACIAL 30ML",
-          "desc": "Producto ANEW POWER SÉRUM FACIAL 30ML",
-          "stock": null,
-          "minStock": 1000,
-          "stockStatus": "unknown",
           "changed": true,
           "originalSku": "214001",
           "originalDesc": "AVON ULTRA MATTE LIPSTICK NUDE CARMES",
@@ -3401,17 +3401,17 @@
         },
         {
           "slot": 6,
-          "sku": "207623",
-          "desc": "ANEW VITAMINA C SÉRUM FAC ANTIOXIDA 30ML",
-          "stock": -52,
+          "sku": "207625",
+          "desc": "ANEW POWER SÉRUM FACIAL 30ML",
+          "stock": 2459,
           "minStock": 1000,
-          "stockStatus": "zero",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
+          "stockStatus": "ok",
+          "changed": true,
+          "originalSku": "207623",
+          "originalDesc": "ANEW VITAMINA C SÉRUM FAC ANTIOXIDA 30ML",
+          "originalStock": -52,
+          "originalMinStock": 1000,
+          "originalStockStatus": "zero"
         }
       ]
     },
@@ -3421,7 +3421,7 @@
       "encargado": "Melina Domengue",
       "kitCode": "289411",
       "kitDesc": "Kit de Inicios",
-      "changesCount": 1,
+      "changesCount": 2,
       "components": [
         {
           "slot": 1,
@@ -3453,31 +3453,31 @@
         },
         {
           "slot": 3,
-          "sku": "121599",
-          "desc": "EKOS SH PATAUA NFV 30ML LTM",
-          "stock": 1038,
+          "sku": "162315",
+          "desc": "EKOS HID LABIAL CACAU 3,5G",
+          "stock": 2435,
           "minStock": 1000,
           "stockStatus": "ok",
-          "changed": true,
-          "originalSku": "162315",
-          "originalDesc": "EKOS HID LABIAL CACAU 3,5G",
-          "originalStock": 2435,
-          "originalMinStock": 1000,
-          "originalStockStatus": "ok"
-        },
-        {
-          "slot": 4,
-          "sku": "112776",
-          "desc": "EKOS TONICO PATAUA CAPIL ANGT 30ML",
-          "stock": -1,
-          "minStock": 1000,
-          "stockStatus": "zero",
           "changed": false,
           "originalSku": "",
           "originalDesc": "",
           "originalStock": null,
           "originalMinStock": null,
           "originalStockStatus": "unknown"
+        },
+        {
+          "slot": 4,
+          "sku": "121599",
+          "desc": "EKOS SH PATAUA NFV 30ML LTM",
+          "stock": 1038,
+          "minStock": 1000,
+          "stockStatus": "ok",
+          "changed": true,
+          "originalSku": "112776",
+          "originalDesc": "EKOS TONICO PATAUA CAPIL ANGT 30ML",
+          "originalStock": -1,
+          "originalMinStock": 1000,
+          "originalStockStatus": "zero"
         },
         {
           "slot": 5,
@@ -3523,17 +3523,17 @@
         },
         {
           "slot": 8,
-          "sku": "118797",
-          "desc": "UNA PRIMER FACIAL FPS 40",
-          "stock": 332,
+          "sku": "59313",
+          "desc": "UNA PRIMER BLUR BF 30ML",
+          "stock": 2668,
           "minStock": 1000,
-          "stockStatus": "low",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
+          "stockStatus": "ok",
+          "changed": true,
+          "originalSku": "118797",
+          "originalDesc": "UNA PRIMER FACIAL FPS 40",
+          "originalStock": 332,
+          "originalMinStock": 1000,
+          "originalStockStatus": "low"
         }
       ]
     },
