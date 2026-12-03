@@ -329,35 +329,6 @@
             return 'ok';
         }
 
-        // Respaldo solo si data.json aún no trae imageMap generado por Apps Script
-        async function loadRepoImageIndexBackup() {
-            if (Object.keys(repoImageMap).length > 0 || defaultFallbackSrc) return;
-            try {
-                const res = await fetch('https://api.github.com/repos/aobregonrodas/activaciones-extra/git/trees/main?recursive=1');
-                if (!res.ok) return;
-                const data = await res.json();
-                const imgExtRegex = /\.(jpg|jpeg|png|webp|gif)$/i;
-                const sortedTree = (data.tree || [])
-                    .filter(item => item.type === 'blob' && imgExtRegex.test(item.path))
-                    .sort((a, b) => {
-                        const aInImg = a.path.toLowerCase().startsWith('imagenes/') ? 0 : 1;
-                        const bInImg = b.path.toLowerCase().startsWith('imagenes/') ? 0 : 1;
-                        return aInImg - bInImg;
-                    });
-
-                sortedTree.forEach(item => {
-                    const fileName = item.path.split('/').pop();
-                    const baseName = fileName.replace(imgExtRegex, '').toLowerCase().trim();
-                    const relPath = toRelPath(item.path);
-                    if (baseName === 'sin-imagen' || baseName === 'sin_imagen' || baseName === 'sin imagen') {
-                        if (!defaultFallbackSrc) defaultFallbackSrc = relPath;
-                    } else if (!repoImageMap[baseName]) {
-                        repoImageMap[baseName] = relPath;
-                    }
-                });
-            } catch (e) {}
-        }
-
         async function init() {
             if (window.lucide) lucide.createIcons();
             document.getElementById('year').textContent = new Date().getFullYear();
@@ -371,7 +342,6 @@
             };
             document.addEventListener('keydown', e => { if (e.key === 'Escape') closeKitModal(); });
             await fetchJsonData(true);
-            await loadRepoImageIndexBackup();
         }
 
         function clearSearch() {
@@ -501,7 +471,8 @@
             else { document.getElementById('loading').classList.add('hidden'); render(); }
         }
 
-        function renderImageSlot(ciclo, code, labelText, theme = 'default', aspectClass = 'aspect-square', eager = false) {
+        // Imagen SIEMPRE visible en el DOM (sin display:none ni loading="lazy") para carga instantánea
+        function renderImageSlot(ciclo, code, labelText, theme = 'default', aspectClass = 'aspect-square') {
             const cod = String(code || '').trim();
             const key = cod.toLowerCase();
             const borderColors = {
@@ -515,7 +486,6 @@
 
             const directSrc = repoImageMap[key] || defaultFallbackSrc || `./Imagenes/${cod}.jpg`;
             const isFallback = !repoImageMap[key] && Boolean(defaultFallbackSrc);
-            const loadingAttr = eager ? '' : 'loading="lazy"';
 
             return `<div class="relative w-full ${aspectClass} bg-white ${borderCls} rounded-2xl border flex flex-col items-center justify-center p-2.5 overflow-hidden select-none">
                 <div class="flex flex-col items-center justify-center text-center">
@@ -523,15 +493,17 @@
                     <span class="text-[10px] font-extrabold uppercase tracking-widest text-gray-400">${labelText}</span>
                     <span class="text-[9px] text-gray-400 mt-0.5">Sin imagen</span>
                 </div>
-                <img src="${directSrc}" alt="${cod}" data-is-fallback="${isFallback ? '1' : '0'}" ${loadingAttr} decoding="async" onload="handleImgLoad(this)" onerror="handleImgFallback(this,'${cod}')" class="hidden w-full h-full object-contain" />
+                <img src="${directSrc}" alt="${cod}" data-is-fallback="${isFallback ? '1' : '0'}" onload="handleImgLoad(this)" onerror="handleImgFallback(this,'${cod}')" class="absolute inset-0 w-full h-full object-contain p-2.5 bg-white opacity-0 transition-opacity duration-200" />
             </div>`;
         }
 
         function handleImgLoad(img) {
-            img.classList.remove('hidden');
-            if (img.previousElementSibling) img.previousElementSibling.classList.add('hidden');
+            img.classList.remove('opacity-0');
+            img.classList.add('opacity-100');
+            if (img.previousElementSibling) img.previousElementSibling.style.display = 'none';
             if (img.dataset.isFallback === '1' || img.src.toLowerCase().includes('sin-imagen')) {
-                img.classList.add('p-4', 'opacity-85');
+                img.classList.remove('p-2.5');
+                img.classList.add('p-6', 'opacity-85');
             }
         }
 
@@ -539,18 +511,18 @@
             const step = parseInt(img.dataset.tryStep || '1', 10);
             const candidates = [
                 `./Imagenes/${cod}.png`,
-                `./Imagenes/${cod}.jpeg`,
                 `./${cod}.jpg`,
                 `./${cod}.png`,
                 `./Imagenes/sin-imagen.png`,
                 `./Imagenes/sin-imagen.jpg`,
-                `./Imagenes/sin-imagen.jpeg`,
                 `./sin-imagen.png`,
-                `./sin-imagen.jpg`
+                `./sin-imagen.jpg`,
+                `./Imagenes/sin-imagen.jpeg`,
+                `./Imagenes/sin-imagen.webp`
             ];
             if (step <= candidates.length) {
                 img.dataset.tryStep = String(step + 1);
-                if (step >= 5) img.dataset.isFallback = '1';
+                if (step >= 4) img.dataset.isFallback = '1';
                 img.src = candidates[step - 1];
             } else {
                 img.onerror = null;
@@ -781,7 +753,7 @@
                                 <button type="button" onclick="setSingleCardView('${uid}', 'original')" class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 shadow-xs cursor-pointer">Original</button>
                             </div>
                         </div>
-                        ${renderImageSlot(kit.ciclo, c.originalSku, `ORIG ${c.originalSku}`, 'dark', 'aspect-square', animateSwap)}
+                        ${renderImageSlot(kit.ciclo, c.originalSku, `ORIG ${c.originalSku}`, 'dark')}
                     </div>
                     <div class="flex-1 flex flex-col">
                         <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider truncate mb-1" title="${kit.kitDesc}">${kit.kitDesc}</p>
@@ -822,7 +794,7 @@
                                 <button type="button" onclick="setSingleCardView('${uid}', 'original')" class="px-2 py-0.5 rounded-md text-amber-900 hover:text-brand-orange cursor-pointer transition-colors">Original</button>
                             </div>
                         </div>
-                        ${renderImageSlot(kit.ciclo, c.sku, `SKU ${c.sku}`, isZero ? 'red' : 'orange', 'aspect-square', animateSwap)}
+                        ${renderImageSlot(kit.ciclo, c.sku, `SKU ${c.sku}`, isZero ? 'red' : 'orange')}
                     </div>
                     <div class="flex-1 flex flex-col">
                         <p class="text-[10px] font-bold text-text-sec uppercase tracking-wider truncate mb-1" title="${kit.kitDesc}">${kit.kitDesc}</p>
@@ -967,7 +939,7 @@
                                     ? `<span class="bg-brand-orange text-white text-[9px] font-bold px-2.5 py-1 rounded-lg uppercase tracking-wider shadow-xs flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>${kit.changesCount} ${kit.changesCount === 1 ? 'cambio' : 'cambios'}</span>`
                                     : `<span class="bg-emerald-600 text-white text-[9px] font-bold px-2.5 py-1 rounded-lg uppercase tracking-wider shadow-xs">Original</span>`}
                             </div>
-                            ${renderImageSlot(kit.ciclo, kit.kitCode, `KIT ${kit.kitCode}`, imgTheme, 'aspect-square', idx < 8)}
+                            ${renderImageSlot(kit.ciclo, kit.kitCode, `KIT ${kit.kitCode}`, imgTheme)}
                         </div>
                         <div class="flex-1 flex flex-col">
                             <div class="flex items-center justify-between text-[10px] text-text-mut font-bold tracking-widest uppercase mb-1">
@@ -1103,7 +1075,7 @@
                                         <button type="button" onclick="setCompView(${c.slot}, 'original')" class="px-2 py-0.5 rounded-md text-amber-900 hover:text-brand-orange cursor-pointer transition-colors">Original</button>
                                     </div>
                                 </div>
-                                <div class="w-full mb-3">${renderImageSlot(activeModalKit.ciclo, c.sku, `SKU ${c.sku}`, isZero ? 'red' : 'orange', 'aspect-[4/3]', true)}</div>
+                                <div class="w-full mb-3">${renderImageSlot(activeModalKit.ciclo, c.sku, `SKU ${c.sku}`, isZero ? 'red' : 'orange', 'aspect-[4/3]')}</div>
                                 <button type="button" onclick="copyText('${c.sku}', 'SKU ${c.sku} copiado')" class="inline-flex items-center gap-1 text-[10px] font-bold ${skuColor} hover:underline uppercase tracking-widest mb-0.5 cursor-pointer">
                                     SKU: ${c.sku} <i data-lucide="copy" class="w-2.5 h-2.5"></i>
                                 </button>
@@ -1127,7 +1099,7 @@
                                         <button type="button" onclick="setCompView(${c.slot}, 'original')" class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 shadow-xs cursor-pointer">Original</button>
                                     </div>
                                 </div>
-                                <div class="w-full mb-3">${renderImageSlot(activeModalKit.ciclo, c.originalSku, `ORIG ${c.originalSku}`, 'dark', 'aspect-[4/3]', true)}</div>
+                                <div class="w-full mb-3">${renderImageSlot(activeModalKit.ciclo, c.originalSku, `ORIG ${c.originalSku}`, 'dark', 'aspect-[4/3]')}</div>
                                 <button type="button" onclick="copyText('${c.originalSku}', 'SKU ${c.originalSku} copiado')" class="inline-flex items-center gap-1 text-[10px] font-bold text-amber-400 hover:underline uppercase tracking-widest mb-0.5 cursor-pointer">
                                     SKU Original: ${c.originalSku} <i data-lucide="copy" class="w-2.5 h-2.5"></i>
                                 </button>
@@ -1151,7 +1123,7 @@
                                 </span>
                                 <span class="text-[10px] font-bold text-red-700 bg-red-100 px-2 py-0.5 rounded-md">Comp. ${c.slot}</span>
                             </div>
-                            <div class="w-full mb-3">${renderImageSlot(activeModalKit.ciclo, c.sku, `SKU ${c.sku}`, 'red', 'aspect-[4/3]', true)}</div>
+                            <div class="w-full mb-3">${renderImageSlot(activeModalKit.ciclo, c.sku, `SKU ${c.sku}`, 'red', 'aspect-[4/3]')}</div>
                             <button type="button" onclick="copyText('${c.sku}', 'SKU ${c.sku} copiado')" class="inline-flex items-center gap-1 text-[10px] font-bold text-red-600 hover:underline uppercase tracking-widest mb-0.5 cursor-pointer">
                                 SKU: ${c.sku} <i data-lucide="copy" class="w-2.5 h-2.5"></i>
                             </button>
@@ -1168,7 +1140,7 @@
                                 </span>
                                 <span class="text-[10px] font-bold text-amber-800 bg-amber-100/80 px-2 py-0.5 rounded-md">Comp. ${c.slot}</span>
                             </div>
-                            <div class="w-full mb-3">${renderImageSlot(activeModalKit.ciclo, c.sku, `SKU ${c.sku}`, 'orange', 'aspect-[4/3]', true)}</div>
+                            <div class="w-full mb-3">${renderImageSlot(activeModalKit.ciclo, c.sku, `SKU ${c.sku}`, 'orange', 'aspect-[4/3]')}</div>
                             <button type="button" onclick="copyText('${c.sku}', 'SKU ${c.sku} copiado')" class="inline-flex items-center gap-1 text-[10px] font-bold text-amber-700 hover:underline uppercase tracking-widest mb-0.5 cursor-pointer">
                                 SKU: ${c.sku} <i data-lucide="copy" class="w-2.5 h-2.5"></i>
                             </button>
@@ -1185,7 +1157,7 @@
                                 </span>
                                 <span class="text-[10px] font-bold text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-md">Comp. ${c.slot}</span>
                             </div>
-                            <div class="w-full mb-3">${renderImageSlot(activeModalKit.ciclo, c.sku, `SKU ${c.sku}`, 'green', 'aspect-[4/3]', true)}</div>
+                            <div class="w-full mb-3">${renderImageSlot(activeModalKit.ciclo, c.sku, `SKU ${c.sku}`, 'green', 'aspect-[4/3]')}</div>
                             <button type="button" onclick="copyText('${c.sku}', 'SKU ${c.sku} copiado')" class="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 hover:underline uppercase tracking-widest mb-0.5 cursor-pointer">
                                 SKU: ${c.sku} <i data-lucide="copy" class="w-2.5 h-2.5"></i>
                             </button>
