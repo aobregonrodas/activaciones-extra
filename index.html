@@ -235,7 +235,7 @@
                     Sin cambios (<span id="count-original">0</span>)
                 </button>
             </div>
-            <span class="text-[11px] text-text-mut font-medium">Seleccioná un kit para ver componentes y reemplazos</span>
+            <span class="text-[11px] text-text-mut font-medium">Seleccioná un kit para ver su composición</span>
         </div>
 
         <div id="loading" class="flex flex-col justify-center items-center py-20">
@@ -304,12 +304,23 @@
         let currentCycleAlerts = { zero: [], low: [] };
         let activeModalKit = null;
         let compViewState = {};
+        let singleCardViewState = {};
         let allShowingOriginal = false;
         let alertPanelOpen = false;
 
         const formatCicloLabel = c => { const d = String(c || '').replace(/\D/g, ''); return d ? `Ciclo ${parseInt(d.slice(-2), 10)}` : c; };
         const getCicloFolder = c => `C${parseInt(String(c || '').replace(/\D/g, '').slice(-2) || '0', 10)}`;
         const formatCicloSub = c => { const d = String(c || '').replace(/\D/g, ''); return d.length >= 6 ? `${d.slice(0, 4)} · C${d.slice(-2)}` : `Ciclo ${d}`; };
+
+        function isSingleSkuKit(kit) {
+            const code = String(kit.kitCode || '').trim().toUpperCase();
+            const comps = kit.components || [];
+            return comps.length === 1 && (code.startsWith('SIN-KIT') || code.startsWith('SIN-COD') || !/^\d+$/.test(code));
+        }
+
+        function getKitUid(kit) {
+            return `${kit.ciclo}-${kit.area}-${kit.kitCode}`;
+        }
 
         function getCompStockStatus(c) {
             if (c.stock === null || c.stock === undefined || c.stock === '') return 'unknown';
@@ -504,6 +515,26 @@
             window._toastTimer = setTimeout(() => { toast.classList.add('hidden'); toast.classList.remove('flex'); }, 1800);
         }
 
+        function focusOrOpenKit(kit) {
+            if (!kit) return;
+            if (isSingleSkuKit(kit)) {
+                const uid = getKitUid(kit);
+                let targetCard = document.querySelector(`[data-kit-uid="${uid}"]`);
+                if (!targetCard) {
+                    state.status = 'all';
+                    render();
+                    targetCard = document.querySelector(`[data-kit-uid="${uid}"]`);
+                }
+                if (targetCard) {
+                    targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    targetCard.classList.add('ring-4', 'ring-red-400');
+                    setTimeout(() => targetCard.classList.remove('ring-4', 'ring-red-400'), 1800);
+                }
+            } else {
+                openKitObject(kit);
+            }
+        }
+
         function buildAndRenderAlertCenter(baseKits) {
             const zeroItems = [];
             const lowItems = [];
@@ -535,7 +566,7 @@
             if (lowItems.length > 0) parts.push(`${lowItems.length} con stock bajo`);
 
             document.getElementById('alert-banner-title').textContent = `Alerta de Stock: ${parts.join(' · ')}`;
-            document.getElementById('alert-banner-subtitle').textContent = `Detectado en ${affectedKitsCount} ${affectedKitsCount === 1 ? 'kit activo' : 'kits activos'} de ${formatCicloLabel(state.ciclo)}${state.area ? ` (${state.area})` : ''}.`;
+            document.getElementById('alert-banner-subtitle').textContent = `Detectado en ${affectedKitsCount} ${affectedKitsCount === 1 ? 'ítem activo' : 'ítems activos'} de ${formatCicloLabel(state.ciclo)}${state.area ? ` (${state.area})` : ''}.`;
 
             const zeroSec = document.getElementById('alert-zero-section');
             const lowSec = document.getElementById('alert-low-section');
@@ -549,14 +580,15 @@
                 zeroSec.classList.remove('hidden');
                 zeroItems.forEach(({ kit, comp }) => {
                     const row = document.createElement('div');
-                    row.onclick = () => openKitObject(kit);
+                    row.onclick = () => focusOrOpenKit(kit);
                     row.className = 'p-2.5 rounded-xl bg-red-50/70 hover:bg-red-100/70 border border-red-200/80 flex items-center justify-between gap-3 cursor-pointer transition-colors';
+                    const originTag = isSingleSkuKit(kit) ? `Sin kit (${kit.area})` : `Kit ${kit.kitCode} (${kit.area})`;
                     row.innerHTML = `
                         <div class="min-w-0">
                             <div class="flex items-center gap-1.5 text-[10px] font-extrabold text-red-700">
                                 <span>SKU ${comp.sku}</span>
                                 ${comp.changed ? '<span class="px-1.5 py-0.2 rounded bg-brand-orange text-white text-[8px] uppercase">Reemplazo</span>' : ''}
-                                <span class="text-text-mut">· Kit ${kit.kitCode} (${kit.area})</span>
+                                <span class="text-text-mut">· ${originTag}</span>
                             </div>
                             <p class="text-xs font-bold text-text-main truncate">${comp.desc}</p>
                         </div>
@@ -571,14 +603,15 @@
                 lowSec.classList.remove('hidden');
                 lowItems.forEach(({ kit, comp }) => {
                     const row = document.createElement('div');
-                    row.onclick = () => openKitObject(kit);
+                    row.onclick = () => focusOrOpenKit(kit);
                     row.className = 'p-2.5 rounded-xl bg-amber-50/70 hover:bg-amber-100/70 border border-amber-200/80 flex items-center justify-between gap-3 cursor-pointer transition-colors';
+                    const originTag = isSingleSkuKit(kit) ? `Sin kit (${kit.area})` : `Kit ${kit.kitCode} (${kit.area})`;
                     row.innerHTML = `
                         <div class="min-w-0">
                             <div class="flex items-center gap-1.5 text-[10px] font-extrabold text-amber-800">
                                 <span>SKU ${comp.sku}</span>
                                 ${comp.changed ? '<span class="px-1.5 py-0.2 rounded bg-brand-orange text-white text-[8px] uppercase">Reemplazo</span>' : ''}
-                                <span class="text-text-mut">· Kit ${kit.kitCode} (${kit.area})</span>
+                                <span class="text-text-mut">· ${originTag}</span>
                             </div>
                             <p class="text-xs font-bold text-text-main truncate">${comp.desc}</p>
                         </div>
@@ -600,14 +633,16 @@
             if (zero.length) {
                 lines.push('🔴 *SIN STOCK (0 un.):*');
                 zero.forEach(({ kit, comp }) => {
-                    lines.push(`• *SKU ${comp.sku}* (${comp.desc}) → Kit ${kit.kitCode} [${kit.area}]`);
+                    const loc = isSingleSkuKit(kit) ? `SKU Individual [${kit.area}]` : `Kit ${kit.kitCode} [${kit.area}]`;
+                    lines.push(`• *SKU ${comp.sku}* (${comp.desc}) → ${loc}`);
                 });
                 lines.push('');
             }
             if (low.length) {
                 lines.push('🟡 *STOCK BAJO (debajo del mínimo):*');
                 low.forEach(({ kit, comp }) => {
-                    lines.push(`• *SKU ${comp.sku}* (${comp.desc}): *${Number(comp.stock).toLocaleString('es-AR')} un.* (mín. ${Number(comp.minStock || 2000).toLocaleString('es-AR')}) → Kit ${kit.kitCode} [${kit.area}]`);
+                    const loc = isSingleSkuKit(kit) ? `SKU Individual [${kit.area}]` : `Kit ${kit.kitCode} [${kit.area}]`;
+                    lines.push(`• *SKU ${comp.sku}* (${comp.desc}): *${Number(comp.stock).toLocaleString('es-AR')} un.* (mín. ${Number(comp.minStock || 2000).toLocaleString('es-AR')}) → ${loc}`);
                 });
             }
             copyText(lines.join('\n'), 'Reporte de alertas copiado');
@@ -657,6 +692,153 @@
             });
         }
 
+        function setSingleCardView(uid, mode) {
+            singleCardViewState[uid] = mode;
+            const kit = currentFilteredKits.find(k => getKitUid(k) === uid);
+            const cardEl = document.querySelector(`[data-kit-uid="${uid}"]`);
+            if (kit && cardEl) {
+                populateSingleSkuCard(cardEl, kit, true);
+                if (window.lucide) lucide.createIcons();
+            }
+        }
+
+        function populateSingleSkuCard(card, kit, animateSwap = false) {
+            const uid = getKitUid(kit);
+            const c = kit.components[0];
+            const st = getCompStockStatus(c);
+            const isZero = st === 'zero';
+            const isLow = st === 'low';
+            const mode = singleCardViewState[uid] || 'current';
+            const anim = animateSwap ? 'state-swap' : 'animate-fade-in';
+
+            card.dataset.kitUid = uid;
+            card.onclick = null; // No abre modal: toda la info se ve directamente desde afuera
+
+            if (c.changed && mode === 'original') {
+                // Vista del plan ORIGINAL en tarjeta SIN-KIT
+                card.className = `group ${anim} card-interactive bg-slate-900 text-white rounded-2xl border-2 border-slate-700 hover:border-amber-400 shadow-lg hover:shadow-lift p-5 flex flex-col`;
+                card.innerHTML = `
+                    <div class="relative mb-4">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <span class="bg-white/10 text-slate-200 text-[9px] font-extrabold px-2.5 py-1 rounded-lg uppercase tracking-wider truncate">${kit.area}</span>
+                                <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider shrink-0">Sin kit</span>
+                            </div>
+                            <div class="inline-flex bg-slate-800 p-0.5 rounded-lg border border-slate-700 text-[10px] font-bold shrink-0">
+                                <button type="button" onclick="setSingleCardView('${uid}', 'current')" class="px-2 py-0.5 rounded-md text-slate-300 hover:text-white cursor-pointer transition-colors">Actual</button>
+                                <button type="button" onclick="setSingleCardView('${uid}', 'original')" class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 shadow-xs cursor-pointer">Original</button>
+                            </div>
+                        </div>
+                        ${renderImageSlot(kit.ciclo, c.originalSku, `ORIG ${c.originalSku}`, 'dark')}
+                    </div>
+                    <div class="flex-1 flex flex-col">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider truncate mb-1" title="${kit.kitDesc}">${kit.kitDesc}</p>
+                        <div class="flex items-center justify-between text-[10px] text-amber-400 font-bold tracking-widest uppercase mb-1">
+                            <button type="button" onclick="copyText('${c.originalSku}', 'SKU ${c.originalSku} copiado', event)" title="Copiar SKU original" class="hover:underline inline-flex items-center gap-1 cursor-pointer">
+                                SKU Original: ${c.originalSku} <i data-lucide="copy" class="w-2.5 h-2.5"></i>
+                            </button>
+                            <span class="text-slate-400">1 prod.</span>
+                        </div>
+                        <h4 class="text-sm font-extrabold text-white leading-snug mb-4 flex-1">${c.originalDesc}</h4>
+                        <div class="pt-3 border-t border-slate-800 flex flex-col gap-2">
+                            <div class="flex items-center justify-between">${formatStock(c.originalStock, c.originalMinStock, c.originalStockStatus, true)}</div>
+                            <button type="button" onclick="setSingleCardView('${uid}', 'current')" class="w-full py-1.5 px-2.5 rounded-lg bg-white/10 hover:bg-white/15 text-[10px] font-semibold text-slate-200 flex items-center justify-between cursor-pointer transition-colors">
+                                <span>Vigente: <strong class="text-amber-300">SKU ${c.sku}</strong></span>
+                                <span class="text-amber-300 font-bold flex items-center gap-0.5">Volver <i data-lucide="corner-up-left" class="w-3 h-3"></i></span>
+                            </button>
+                        </div>
+                    </div>`;
+                return;
+            }
+
+            if (c.changed) {
+                // Vista del plan IMPLEMENTADO (Actual) en tarjeta SIN-KIT
+                const cardClass = isZero
+                    ? 'card-zero-stock border-2 border-red-500 hover:border-red-600 bg-gradient-to-b from-red-50/90 via-white to-white shadow-md shadow-red-500/10'
+                    : 'card-interactive border-2 border-orange-200 hover:border-brand-orange bg-white hover:bg-gradient-to-b hover:from-orange-50/75 hover:via-white hover:to-white shadow-soft';
+                const skuColor = isZero ? 'text-red-600' : 'text-brand-orange';
+
+                card.className = `group ${anim} ${cardClass} rounded-2xl hover:shadow-lift p-5 flex flex-col`;
+                card.innerHTML = `
+                    <div class="relative mb-4">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <span class="bg-gray-100 text-text-main text-[9px] font-extrabold px-2.5 py-1 rounded-lg uppercase tracking-wider truncate">${kit.area}</span>
+                                ${isZero ? `<span class="bg-red-600 text-white text-[9px] font-extrabold px-2 py-0.5 rounded-md uppercase tracking-wider shrink-0">Sin stock</span>` : ''}
+                            </div>
+                            <div class="inline-flex bg-amber-100/90 p-0.5 rounded-lg border border-amber-200/80 text-[10px] font-bold shrink-0">
+                                <button type="button" onclick="setSingleCardView('${uid}', 'current')" class="px-2 py-0.5 rounded-md bg-brand-orange text-white shadow-xs cursor-pointer">Actual</button>
+                                <button type="button" onclick="setSingleCardView('${uid}', 'original')" class="px-2 py-0.5 rounded-md text-amber-900 hover:text-brand-orange cursor-pointer transition-colors">Original</button>
+                            </div>
+                        </div>
+                        ${renderImageSlot(kit.ciclo, c.sku, `SKU ${c.sku}`, isZero ? 'red' : 'orange')}
+                    </div>
+                    <div class="flex-1 flex flex-col">
+                        <p class="text-[10px] font-bold text-text-sec uppercase tracking-wider truncate mb-1" title="${kit.kitDesc}">${kit.kitDesc}</p>
+                        <div class="flex items-center justify-between text-[10px] ${skuColor} font-bold tracking-widest uppercase mb-1">
+                            <button type="button" onclick="copyText('${c.sku}', 'SKU ${c.sku} copiado', event)" title="Copiar SKU" class="hover:underline inline-flex items-center gap-1 cursor-pointer">
+                                SKU: ${c.sku} <i data-lucide="copy" class="w-2.5 h-2.5"></i>
+                            </button>
+                            <span class="text-text-mut">Sin kit</span>
+                        </div>
+                        <h4 class="text-sm font-extrabold text-text-main leading-snug mb-4 flex-1">${c.desc}</h4>
+                        <div class="pt-3 border-t ${isZero ? 'border-red-200/80' : 'border-orange-100'} flex flex-col gap-2">
+                            <div class="flex items-center justify-between">${formatStock(c.stock, c.minStock, st)}</div>
+                            <button type="button" onclick="setSingleCardView('${uid}', 'original')" class="w-full py-1.5 px-2.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200/70 text-[10px] font-semibold text-amber-950 flex items-center justify-between cursor-pointer transition-colors">
+                                <span>Reemplazó a <strong>SKU ${c.originalSku}</strong></span>
+                                <span class="text-brand-orange font-bold flex items-center gap-0.5">Ver <i data-lucide="arrow-up-right" class="w-3 h-3"></i></span>
+                            </button>
+                        </div>
+                    </div>`;
+                return;
+            }
+
+            // Vista ORIGINAL sin cambios en tarjeta SIN-KIT
+            let cardClass = 'card-interactive border-2 border-emerald-200/90 hover:border-emerald-500 bg-white hover:bg-gradient-to-b hover:from-emerald-50/75 hover:via-white hover:to-white shadow-soft';
+            let statusBadge = `<span class="bg-emerald-600 text-white text-[9px] font-bold px-2.5 py-1 rounded-lg uppercase tracking-wider shadow-xs">Original</span>`;
+            let skuColor = 'text-emerald-700';
+            let imgTheme = 'green';
+            let footerBorder = 'border-emerald-100';
+
+            if (isZero) {
+                cardClass = 'card-zero-stock border-2 border-red-500 hover:border-red-600 bg-gradient-to-b from-red-50/90 via-white to-white shadow-md shadow-red-500/10';
+                statusBadge = `<span class="bg-red-600 text-white text-[9px] font-extrabold px-2.5 py-1 rounded-lg uppercase tracking-wider shadow-xs flex items-center gap-1"><i data-lucide="x-circle" class="w-3 h-3"></i> Sin stock</span>`;
+                skuColor = 'text-red-600';
+                imgTheme = 'red';
+                footerBorder = 'border-red-200/80';
+            } else if (isLow) {
+                cardClass = 'card-interactive border-2 border-amber-200 hover:border-amber-500 bg-white hover:bg-gradient-to-b hover:from-amber-50/75 hover:via-white hover:to-white shadow-soft';
+                statusBadge = `<span class="bg-amber-500 text-white text-[9px] font-extrabold px-2.5 py-1 rounded-lg uppercase tracking-wider shadow-xs flex items-center gap-1"><i data-lucide="alert-triangle" class="w-3 h-3"></i> Stock bajo</span>`;
+                skuColor = 'text-amber-700';
+                imgTheme = 'orange';
+                footerBorder = 'border-amber-100';
+            }
+
+            card.className = `group ${anim} ${cardClass} rounded-2xl hover:shadow-lift p-5 flex flex-col`;
+            card.innerHTML = `
+                <div class="relative mb-4">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="bg-gray-100 text-text-main text-[9px] font-extrabold px-2.5 py-1 rounded-lg uppercase tracking-wider truncate">${kit.area}</span>
+                        ${statusBadge}
+                    </div>
+                    ${renderImageSlot(kit.ciclo, c.sku, `SKU ${c.sku}`, imgTheme)}
+                </div>
+                <div class="flex-1 flex flex-col">
+                    <p class="text-[10px] font-bold text-text-sec uppercase tracking-wider truncate mb-1" title="${kit.kitDesc}">${kit.kitDesc}</p>
+                    <div class="flex items-center justify-between text-[10px] ${skuColor} font-bold tracking-widest uppercase mb-1">
+                        <button type="button" onclick="copyText('${c.sku}', 'SKU ${c.sku} copiado', event)" title="Copiar SKU" class="hover:underline inline-flex items-center gap-1 cursor-pointer">
+                            SKU: ${c.sku} <i data-lucide="copy" class="w-2.5 h-2.5"></i>
+                        </button>
+                        <span class="text-text-mut">Sin kit</span>
+                    </div>
+                    <h4 class="text-sm font-extrabold text-text-main leading-snug mb-4 flex-1">${c.desc}</h4>
+                    <div class="pt-3.5 border-t ${footerBorder} flex items-center justify-between">
+                        ${formatStock(c.stock, c.minStock, st)}
+                        <span class="text-[10px] font-semibold text-text-mut uppercase tracking-wider">SKU único</span>
+                    </div>
+                </div>`;
+        }
+
         function render() {
             const grid = document.getElementById('kit-grid'), empty = document.getElementById('empty-state'), pillsBar = document.getElementById('status-pills-bar');
             grid.innerHTML = '';
@@ -694,6 +876,15 @@
                 empty.classList.add('hidden'); empty.classList.remove('flex');
 
                 currentFilteredKits.forEach((kit, idx) => {
+                    const card = document.createElement('div');
+
+                    // Si NO tiene kit (SIN-KIT / SKU único), se muestra completo desde afuera sin modal
+                    if (isSingleSkuKit(kit)) {
+                        populateSingleSkuCard(card, kit, false);
+                        grid.appendChild(card);
+                        return;
+                    }
+
                     const hasChanges = kit.changesCount > 0, total = (kit.components || []).length;
                     const hasZero = (kit.components || []).some(c => getCompStockStatus(c) === 'zero');
                     const hasLow = (kit.components || []).some(c => getCompStockStatus(c) === 'low');
@@ -716,7 +907,7 @@
                         }
                     }
 
-                    const card = document.createElement('div');
+                    card.dataset.kitUid = getKitUid(kit);
                     card.onclick = () => openKitModal(idx);
                     card.className = `group cursor-pointer animate-fade-in ${cardClass} rounded-2xl shadow-soft hover:shadow-lift p-5 flex flex-col`;
                     card.innerHTML = `
@@ -773,7 +964,7 @@
         }
 
         function openKitObject(kit) {
-            if (!kit) return;
+            if (!kit || isSingleSkuKit(kit)) return;
             activeModalKit = kit;
             compViewState = {};
             allShowingOriginal = false;
@@ -845,7 +1036,6 @@
                 if (c.changed) {
                     const isOrig = compViewState[c.slot] === 'original';
                     if (!isOrig) {
-                        // Si el implementado tiene 0 stock, se resalta SIEMPRE en ROJO VIVO; si no, interactivo NARANJA
                         const cardColor = isZero
                             ? 'card-zero-stock bg-gradient-to-b from-red-50 via-white to-white border-2 border-red-500 hover:border-red-600 shadow-md shadow-red-500/10'
                             : 'card-interactive bg-white hover:bg-gradient-to-b hover:from-orange-50/85 hover:via-white hover:to-white border-2 border-orange-200 hover:border-brand-orange shadow-soft';
@@ -903,7 +1093,6 @@
                             </div>`;
                     }
                 } else if (isZero) {
-                    // ORIGINAL SIN STOCK -> SIEMPRE EN ROJO VIVO
                     card.className = 'card-zero-stock bg-gradient-to-b from-red-50 via-white to-white rounded-2xl border-2 border-red-500 hover:border-red-600 shadow-md shadow-red-500/10 hover:shadow-lift p-4 flex flex-col justify-between';
                     card.innerHTML = `
                         <div>
@@ -921,7 +1110,6 @@
                         </div>
                         <div class="pt-2.5 border-t border-red-200/80 flex items-center justify-between">${formatStock(c.stock, c.minStock, st)}</div>`;
                 } else if (isLow) {
-                    // ORIGINAL CON STOCK BAJO -> INTERACTIVO ÁMBAR
                     card.className = 'card-interactive bg-white hover:bg-gradient-to-b hover:from-amber-50/85 hover:via-white hover:to-white rounded-2xl border-2 border-amber-200 hover:border-amber-500 shadow-soft hover:shadow-lift p-4 flex flex-col justify-between';
                     card.innerHTML = `
                         <div>
@@ -939,7 +1127,6 @@
                         </div>
                         <div class="pt-2.5 border-t border-amber-100 flex items-center justify-between">${formatStock(c.stock, c.minStock, st)}</div>`;
                 } else {
-                    // ORIGINAL CON STOCK OK -> INTERACTIVO VERDE
                     card.className = 'card-interactive bg-white hover:bg-gradient-to-b hover:from-emerald-50/85 hover:via-white hover:to-white rounded-2xl border-2 border-emerald-200/90 hover:border-emerald-500 shadow-soft hover:shadow-lift p-4 flex flex-col justify-between';
                     card.innerHTML = `
                         <div>
