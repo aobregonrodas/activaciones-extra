@@ -286,7 +286,6 @@
         const getCicloFolder = c => `C${parseInt(String(c || '').replace(/\D/g, '').slice(-2) || '0', 10)}`;
         const formatCicloSub = c => { const d = String(c || '').replace(/\D/g, ''); return d.length >= 6 ? `${d.slice(0, 4)} · C${d.slice(-2)}` : `Ciclo ${d}`; };
 
-        // Clasifica ÚNICAMENTE el producto implementado (c.stock y c.minStock)
         function getCompStockStatus(c) {
             if (c.stock === null || c.stock === undefined || c.stock === '') return 'unknown';
             const n = Number(c.stock);
@@ -428,6 +427,7 @@
             else { document.getElementById('loading').classList.add('hidden'); render(); }
         }
 
+        // Busca en ./Imagenes/<cod>, ./<cod> (raíz) y ./Imagenes/<ciclo>/<cod>
         function renderImageSlot(ciclo, code, labelText, dark = false) {
             const folder = getCicloFolder(ciclo), cod = String(code || '').trim();
             const bg = dark ? 'bg-slate-800/80 border-slate-700' : 'img-frame-bg border-gray-200/90';
@@ -438,14 +438,25 @@
                     <span class="text-[10px] font-extrabold uppercase tracking-widest ${dark ? 'text-slate-300' : 'text-gray-400'}">${labelText}</span>
                     <span class="text-[9px] ${dark ? 'text-slate-500' : 'text-gray-400'} mt-0.5">Espacio para imagen</span>
                 </div>
-                <img src="./Imagenes/${folder}/${cod}.jpg" alt="${cod}" onload="this.classList.remove('hidden');this.previousElementSibling.classList.add('hidden')" onerror="handleImgFallback(this,'${folder}','${cod}')" class="hidden max-w-full max-h-full object-contain ${dark ? '' : 'mix-blend-multiply'}" />
+                <img src="./Imagenes/${cod}.jpg" alt="${cod}" onload="this.classList.remove('hidden');this.previousElementSibling.classList.add('hidden')" onerror="handleImgFallback(this,'${folder}','${cod}')" class="hidden max-w-full max-h-full object-contain ${dark ? '' : 'mix-blend-multiply'}" />
             </div>`;
         }
 
         function handleImgFallback(img, folder, cod) {
-            if (!img.dataset.triedPng) {
-                img.dataset.triedPng = '1';
-                img.src = `./Imagenes/${folder}/${cod}.png`;
+            const step = parseInt(img.dataset.tryStep || '1', 10);
+            const candidates = [
+                `./Imagenes/${cod}.png`,
+                `./Imagenes/${cod}.webp`,
+                `./${cod}.jpg`,
+                `./${cod}.png`,
+                `./Imagenes/${folder}/${cod}.jpg`,
+                `./Imagenes/${folder}/${cod}.png`,
+                `./imagenes/${cod}.jpg`,
+                `./imagenes/${cod}.png`
+            ];
+            if (step <= candidates.length) {
+                img.dataset.tryStep = String(step + 1);
+                img.src = candidates[step - 1];
             } else {
                 img.onerror = null;
                 img.remove();
@@ -813,77 +824,4 @@
                                 </button>
                             </div>`;
                     } else {
-                        card.className = `${anim} bg-slate-900 text-white rounded-2xl border-2 border-slate-700 shadow-lg p-4 flex flex-col justify-between transition-all`;
-                        card.innerHTML = `
-                            <div>
-                                <div class="flex items-center justify-between gap-2 mb-3">
-                                    <span class="bg-white/10 text-amber-300 text-[9px] font-extrabold px-2.5 py-1 rounded-lg uppercase tracking-wider">Original</span>
-                                    <div class="inline-flex bg-slate-800 p-0.5 rounded-lg border border-slate-700 text-[10px] font-bold">
-                                        <button type="button" onclick="setCompView(${c.slot}, 'current')" class="px-2 py-0.5 rounded-md text-slate-300 hover:text-white cursor-pointer transition-colors">Actual</button>
-                                        <button type="button" onclick="setCompView(${c.slot}, 'original')" class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 shadow-xs cursor-pointer">Original</button>
-                                    </div>
-                                </div>
-                                <div class="w-32 mx-auto mb-3">${renderImageSlot(activeModalKit.ciclo, c.originalSku, `ORIG ${c.originalSku}`, true)}</div>
-                                <button type="button" onclick="copyText('${c.originalSku}', 'SKU ${c.originalSku} copiado')" class="inline-flex items-center gap-1 text-[10px] font-bold text-amber-400 hover:underline uppercase tracking-widest mb-0.5 cursor-pointer">
-                                    SKU Original: ${c.originalSku} <i data-lucide="copy" class="w-2.5 h-2.5"></i>
-                                </button>
-                                <h5 class="text-xs font-extrabold text-white leading-snug line-clamp-2 mb-3">${c.originalDesc}</h5>
-                            </div>
-                            <div class="pt-2.5 border-t border-slate-800 flex flex-col gap-1.5">
-                                <div class="flex items-center justify-between gap-2">${formatStock(c.originalStock, c.originalMinStock, c.originalStockStatus, true)}<span class="text-[9px] font-bold text-slate-400 uppercase shrink-0">Comp. ${c.slot}</span></div>
-                                <button type="button" onclick="setCompView(${c.slot}, 'current')" class="w-full py-1.5 px-2.5 rounded-lg bg-white/10 hover:bg-white/15 text-[10px] font-semibold text-slate-200 flex items-center justify-between cursor-pointer transition-colors">
-                                    <span>Vigente: <strong class="text-amber-300">SKU ${c.sku}</strong></span>
-                                    <span class="text-amber-300 font-bold flex items-center gap-0.5">Volver <i data-lucide="corner-up-left" class="w-3 h-3"></i></span>
-                                </button>
-                            </div>`;
-                    }
-                } else {
-                    card.className = 'bg-white rounded-2xl border border-gray-200/80 shadow-soft p-4 flex flex-col justify-between';
-                    card.innerHTML = `
-                        <div>
-                            <div class="flex items-center justify-between mb-3"><span class="bg-gray-100 text-text-sec text-[9px] font-bold px-2.5 py-1 rounded-lg uppercase tracking-wider">Componente ${c.slot}</span><span class="text-[10px] font-semibold text-emerald-600">Original</span></div>
-                            <div class="w-32 mx-auto mb-3">${renderImageSlot(activeModalKit.ciclo, c.sku, `SKU ${c.sku}`)}</div>
-                            <button type="button" onclick="copyText('${c.sku}', 'SKU ${c.sku} copiado')" class="inline-flex items-center gap-1 text-[10px] font-bold text-text-mut hover:text-brand-orange uppercase tracking-widest mb-0.5 cursor-pointer transition-colors">
-                                SKU: ${c.sku} <i data-lucide="copy" class="w-2.5 h-2.5"></i>
-                            </button>
-                            <h5 class="text-xs font-extrabold text-text-main leading-snug line-clamp-2 mb-3">${c.desc}</h5>
-                        </div>
-                        <div class="pt-2.5 border-t border-gray-100 flex items-center justify-between">${formatStock(c.stock, c.minStock, st)}</div>`;
-                }
-                grid.appendChild(card);
-            });
-            if (window.lucide) lucide.createIcons();
-        }
-
-        function closeKitModal() {
-            const modal = document.getElementById('kit-detail-modal');
-            modal.classList.add('hidden'); modal.classList.remove('flex');
-            document.body.classList.remove('modal-open');
-        }
-
-        function exportToExcel() {
-            if (!currentFilteredKits.length) return;
-            const statusLabels = { zero: 'Sin stock', low: 'Stock bajo', ok: 'Stock OK', unknown: 'Sin datos' };
-            const rows = [];
-            currentFilteredKits.forEach(k => (k.components || []).forEach(c => rows.push({
-                'Ciclo': formatCicloLabel(k.ciclo), 'Área': k.area, 'Responsable': k.encargado || '-',
-                'Código Kit': k.kitCode, 'Descripción Kit': k.kitDesc, 'Componente #': c.slot,
-                'SKU Implementado': c.sku, 'Descripción Implementada': c.desc,
-                'Stock Implementado': c.stock !== null ? c.stock : 'Sin datos',
-                'Stock Mínimo': c.minStock !== undefined ? c.minStock : 2000,
-                'Estado Stock': statusLabels[getCompStockStatus(c)] || 'Sin datos',
-                'Cambio': c.changed ? 'Cambiado' : 'Original',
-                'SKU Original': c.originalSku || '-',
-                'Descripción Original': c.originalDesc || '-',
-                'Stock Original': c.changed ? (c.originalStock !== null ? c.originalStock : 'Sin datos') : '-'
-            })));
-            const ws = XLSX.utils.json_to_sheet(rows);
-            const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, 'Activaciones_Extra');
-            XLSX.writeFile(wb, `Activaciones_Extra_${formatCicloLabel(state.ciclo).replace(/\s+/g, '')}_${new Date().toISOString().slice(0, 10)}.xlsx`);
-        }
-
-        window.onload = init;
-    </script>
-</body>
-</html>
+                        card.class
