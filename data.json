@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T01:48:53.504Z",
+  "updatedAt": "2026-12-03T01:55:38.045Z",
   "ciclos": [
     "202618",
     "202617"
@@ -38,7 +38,8 @@
           "stock": 296536,
           "changed": true,
           "originalSku": "189452",
-          "originalDesc": "TODODIA DES ROLLON SEM PERFUME 70ML ARG"
+          "originalDesc": "TODODIA DES ROLLON SEM PERFUME 70ML ARG",
+          "originalStock": 547265
         },
         {
           "slot": 2,
@@ -47,7 +48,8 @@
           "stock": 44643,
           "changed": false,
           "originalSku": "",
-          "originalDesc": ""
+          "originalDesc": "",
+          "originalStock": null
         },
         {
           "slot": 3,
@@ -56,7 +58,8 @@
           "stock": 190471,
           "changed": false,
           "originalSku": "",
-          "originalDesc": ""
+          "originalDesc": "",
+          "originalStock": null
         }
       ]
     },
@@ -75,7 +78,8 @@
           "stock": 9215,
           "changed": false,
           "originalSku": "",
-          "originalDesc": ""
+          "originalDesc": "",
+          "originalStock": null
         },
         {
           "slot": 2,
@@ -84,7 +88,8 @@
           "stock": 2346,
           "changed": false,
           "originalSku": "",
-          "originalDesc": ""
+          "originalDesc": "",
+          "originalStock": null
         },
         {
           "slot": 3,
@@ -93,7 +98,8 @@
           "stock": 18252,
           "changed": false,
           "originalSku": "",
-          "originalDesc": ""
+          "originalDesc": "",
+          "originalStock": null
         }
       ]
     },
@@ -112,7 +118,8 @@
           "stock": 1025999,
           "changed": false,
           "originalSku": "",
-          "originalDesc": ""
+          "originalDesc": "",
+          "originalStock": null
         }
       ]
     },
@@ -131,7 +138,8 @@
           "stock": 1025999,
           "changed": false,
           "originalSku": "",
-          "originalDesc": ""
+          "originalDesc": "",
+          "originalStock": null
         }
       ]
     },
@@ -150,7 +158,8 @@
           "stock": 8306,
           "changed": false,
           "originalSku": "",
-          "originalDesc": ""
+          "originalDesc": "",
+          "originalStock": null
         },
         {
           "slot": 2,
@@ -159,7 +168,8 @@
           "stock": 101053,
           "changed": false,
           "originalSku": "",
-          "originalDesc": ""
+          "originalDesc": "",
+          "originalStock": null
         },
         {
           "slot": 3,
@@ -168,7 +178,8 @@
           "stock": 7463,
           "changed": false,
           "originalSku": "",
-          "originalDesc": ""
+          "originalDesc": "",
+          "originalStock": null
         },
         {
           "slot": 4,
@@ -177,7 +188,8 @@
           "stock": 44643,
           "changed": false,
           "originalSku": "",
-          "originalDesc": ""
+          "originalDesc": "",
+          "originalStock": null
         }
       ]
     },
@@ -196,7 +208,8 @@
           "stock": 296536,
           "changed": false,
           "originalSku": "",
-          "originalDesc": ""
+          "originalDesc": "",
+          "originalStock": null
         },
         {
           "slot": 2,
@@ -205,7 +218,8 @@
           "stock": 44643,
           "changed": false,
           "originalSku": "",
-          "originalDesc": ""
+          "originalDesc": "",
+          "originalStock": null
         },
         {
           "slot": 3,
@@ -214,7 +228,8 @@
           "stock": 8306,
           "changed": false,
           "originalSku": "",
-          "originalDesc": ""
+          "originalDesc": "",
+          "originalStock": null
         },
         {
           "slot": 4,
@@ -223,7 +238,8 @@
           "stock": 101053,
           "changed": false,
           "originalSku": "",
-          "originalDesc": ""
+          "originalDesc": "",
+          "originalStock": null
         },
         {
           "slot": 5,
@@ -232,7 +248,8 @@
           "stock": 7463,
           "changed": false,
           "originalSku": "",
-          "originalDesc": ""
+          "originalDesc": "",
+          "originalStock": null
         }
       ]
     }
