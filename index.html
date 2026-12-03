@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activaciones Extra | Natura</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- SheetJS (Generador de Excel) -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+    <!-- Fuentes de Marca -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#FF6B00',
+                            orangeHover: '#E66000',
+                            light: '#FFF5F0',
+                            gray: '#F4F4F4',
+                        },
+                        text: {
+                            main: '#1F2937',
+                            sec: '#64748B',
+                            mut: '#9CA3AF'
+                        },
+                        ui: {
+                            app: '#F8FAFC',
+                            card: '#FFFFFF'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['NaturaAndCo', 'Montserrat', 'Inter', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'soft': '0 2px 4px 0 rgba(0, 0, 0, 0.03), 0 1px 2px -1px rgba(0, 0, 0, 0.02)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @font-face {
+            font-family: 'NaturaAndCo';
+            src: local('NaturaAndCo'), local('Montserrat');
+            font-display: swap;
+        }
+
+        body.modal-open {
+            overflow: hidden !important;
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-in-out both;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Flip 3D para componentes modificados */
+        .flip-perspective {
+            perspective: 1100px;
+        }
+        .flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.is-flipped .flip-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-face {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .flip-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+
+<body class="bg-ui-app text-text-main font-sans antialiased min-h-screen flex flex-col modal-open pb-16">
+
+    <!-- PANTALLA BIENVENIDA MODAL -->
+    <div id="cycle-modal" class="fixed inset-0 z-[100] bg-cover bg-center p-2 transition-all duration-500 flex justify-center items-center" style="background-image: url('https://i.ytimg.com/vi/nB0ozLVYQUI/maxresdefault.jpg');">
+        <div class="absolute inset-0 bg-stone-900/50 backdrop-blur-sm"></div>
+        <div class="relative bg-white/95 backdrop-blur-md p-6 rounded-[1.5rem] shadow-xl border border-white/20 max-w-xs w-full text-center animate-fade-in z-10">
+            <h2 class="text-xl font-bold text-text-main mb-0.5 tracking-tight">¡Hola!</h2>
+            <p class="text-text-sec text-[11px] mb-4 leading-relaxed">¿En qué ciclo comercial te encontrás?</p>
+            <div id="welcome-ciclos-container" class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="selectInitialCiclo('202617')" class="py-2.5 bg-gray-800 hover:bg-gray-900 text-white font-bold rounded-lg transition-all shadow-sm active:scale-95 cursor-pointer text-[11px] uppercase tracking-wider">
+                    Ciclo 17
+                </button>
+                <button type="button" onclick="selectInitialCiclo('202618')" class="py-2.5 bg-brand-orange hover:bg-brand-orangeHover text-white font-bold rounded-lg transition-all shadow-sm active:scale-95 cursor-pointer text-[11px] uppercase tracking-wider">
+                    Ciclo 18
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header & Filtros -->
+    <header id="main-header" class="bg-white border-b border-gray-100 shadow-soft z-40 invisible">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-5">
+            <div class="flex-1 w-full">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl font-bold tracking-tight text-brand-orange">Natura</span>
+                    <div class="h-6 w-px bg-gray-200"></div>
+                    <h1 class="text-xl font-medium text-text-sec">Activaciones Extra</h1>
+                </div>
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1.5">
+                    <p class="text-text-sec text-[11px] flex items-center gap-1.5 font-medium tracking-wider uppercase">
+                        <i data-lucide="clock" class="w-3.5 h-3.5 stroke-[2.5]"></i> Actualizado: <span id="last-update" class="text-text-mut whitespace-nowrap">Calculando...</span>
+                    </p>
+                    <span id="area-responsable-badge" class="hidden text-[11px] font-semibold text-brand-orange bg-brand-light px-2.5 py-0.5 rounded-full"></span>
+                </div>
+            </div>
+
+            <div class="w-full lg:w-auto flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
+                <div class="w-full sm:w-56">
+                    <label for="search-input" class="block text-[10px] font-bold uppercase tracking-widest text-text-sec mb-1.5 pl-1">
+                        Buscar Kit o SKU
+                    </label>
+                    <div class="relative">
+                        <input type="text" id="search-input" placeholder="Ej: 280064 o KMPP..." class="w-full bg-brand-gray border border-gray-200 rounded-xl pl-4 pr-9 py-2.5 text-sm font-semibold text-text-main focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-colors" />
+                        <i data-lucide="search" class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-mut pointer-events-none"></i>
+                    </div>
+                </div>
+
+                <div class="w-full sm:w-36">
+                    <label for="ciclo-select" class="block text-[10px] font-bold uppercase tracking-widest text-text-sec mb-1.5 pl-1">
+                        Ciclo
+                    </label>
+                    <div class="relative">
+                        <select id="ciclo-select" class="w-full appearance-none bg-brand-gray border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-semibold text-text-main focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-colors cursor-pointer">
+                            <option value="202618">Ciclo 18</option>
+                            <option value="202617">Ciclo 17</option>
+                        </select>
+                        <i data-lucide="chevron-down" class="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-sec pointer-events-none stroke-[2.5]"></i>
+                    </div>
+                </div>
+
+                <div class="w-full sm:w-52">
+                    <label for="area-select" class="block text-[10px] font-bold uppercase tracking-widest text-text-sec mb-1.5 pl-1">
+                        Área
+                    </label>
+                    <div class="relative">
+                        <select id="area-select" class="w-full appearance-none bg-brand-gray border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-semibold text-text-main focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-colors cursor-pointer">
+                            <option value="">Todas las Áreas</option>
+                        </select>
+                        <i data-lucide="chevron-down" class="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-sec pointer-events-none stroke-[2.5]"></i>
+                    </div>
+                </div>
+
+                <button type="button" onclick="exportToExcel()" class="py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition-all shadow-sm active:scale-95 flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap h-[42px]">
+                    <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                    <span>Excel</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- App Main -->
+    <main id="main-content" class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 invisible">
+
+        <!-- Resumen rápido de resultados -->
+        <div id="results-bar" class="hidden mb-6 flex flex-wrap items-center justify-between gap-2 text-xs text-text-sec">
+            <span id="results-count" class="font-semibold"></span>
+            <span class="text-[11px] text-text-mut">Hacé clic en un kit para ver sus componentes y cambios</span>
+        </div>
+
+        <div id="loading" class="flex flex-col justify-center items-center py-20">
+            <div class="animate-spin rounded-full h-12 w-12 border-[3px] border-brand-gray border-t-brand-orange"></div>
+            <p class="mt-5 text-brand-orange font-bold tracking-widest text-[10px] uppercase animate-pulse">Sincronizando Activaciones...</p>
+        </div>
+
+        <div id="empty-state" class="hidden flex-col justify-center items-center py-24 text-center">
+            <div class="bg-white p-6 rounded-3xl shadow-soft border border-gray-100 mb-5">
+                <i data-lucide="search-x" class="w-12 h-12 text-text-mut stroke-[1.5]"></i>
+            </div>
+            <h3 class="text-xl font-bold text-text-main mb-2 tracking-tight">Sin resultados</h3>
+            <p class="text-text-sec text-sm leading-relaxed max-w-md">No encontramos kits o productos para esta combinación. Probá cambiando el ciclo, el área o el código buscado.</p>
+        </div>
+
+        <div id="kit-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 hidden"></div>
+    </main>
+
+    <!-- MODAL DETALLE DE KIT + COMPONENTES GIRATORIOS (FLIP 3D) -->
+    <div id="kit-detail-modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-3 sm:p-6">
+        <div onclick="closeKitModal()" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm transition-opacity"></div>
+
+        <div class="relative bg-white rounded-3xl shadow-2xl border border-gray-100 w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden z-10 animate-fade-in">
+            <!-- Modal Header -->
+            <div class="px-6 py-5 border-b border-gray-100 flex items-start justify-between gap-4 bg-white">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                        <span id="modal-kit-area" class="bg-brand-light text-brand-orange text-[10px] font-extrabold px-2.5 py-1 rounded-lg uppercase tracking-wider"></span>
+                        <span id="modal-kit-code" class="text-xs font-bold text-text-mut uppercase tracking-wider"></span>
+                        <span id="modal-kit-encargado" class="text-[11px] text-text-sec font-medium"></span>
+                    </div>
+                    <h2 id="modal-kit-title" class="text-lg sm:text-xl font-bold text-text-main leading-snug"></h2>
+                </div>
+                <button type="button" onclick="closeKitModal()" class="p-2 rounded-full bg-gray-100 hover:bg-gray-200 text-text-main transition-colors cursor-pointer shrink-0">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Aviso interactivo si hay cambios -->
+            <div id="modal-flip-banner" class="hidden px-6 py-2.5 bg-amber-50 border-b border-amber-200/70 flex items-center gap-2 text-xs text-amber-900 font-medium">
+                <i data-lucide="refresh-cw" class="w-4 h-4 text-brand-orange shrink-0"></i>
+                <span>Los productos resaltados en naranja sufrieron modificaciones. <strong>Tocá o hacé clic sobre ellos para darlos vuelta</strong> y ver el producto original.</span>
+            </div>
+
+            <!-- Grid de Componentes -->
+            <div class="p-6 overflow-y-auto bg-ui-app flex-1">
+                <div id="modal-components-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer id="main-footer" class="bg-white border-t border-gray-100 py-8 text-center px-4 invisible">
+        <p class="text-[10px] font-bold uppercase tracking-[0.3em] text-text-mut">
+            &copy; <span id="year"></span> Natura &Co <span class="mx-2 opacity-30">|</span> Bien Estar Bien
+        </p>
+    </footer>
+
+    <script>
+        let db = { kits: [], areas: [], ciclos: [] };
+        let state = { ciclo: '', area: '', search: '' };
+        let currentFilteredKits = [];
+
+        function formatCicloLabel(c) {
+            const digits = String(c || '').replace(/\D/g, '');
+            if (!digits) return c;
+            const shortNum = digits.length > 2 ? digits.slice(-2) : digits;
+            return `Ciclo ${parseInt(shortNum, 10)}`;
+        }
+
+        function getCicloFolder(c) {
+            const digits = String(c || '').replace(/\D/g, '');
+            const shortNum = digits.length > 2 ? digits.slice(-2) : digits;
+            return `C${parseInt(shortNum, 10)}`;
+        }
+
+        async function init() {
+            if (window.lucide) lucide.createIcons();
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            document.getElementById('ciclo-select').onchange = e => {
+                state.ciclo = e.target.value;
+                render();
+            };
+
+            document.getElementById('area-select').onchange = e => {
+                state.area = e.target.value;
+                updateAreaResponsableBadge();
+                render();
+            };
+
+            document.getElementById('search-input').oninput = e => {
+                state.search = e.target.value.trim().toLowerCase();
+                render();
+            };
+
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape') closeKitModal();
+            });
+
+            // Precarga silenciosa para armar los botones exactos de ciclos en la bienvenida
+            await fetchJsonData(true);
+        }
+
+        async function fetchJsonData(onlyWelcome = false) {
+            try {
+                const res = await fetch(`./data.json?v=${Date.now()}`);
+                if (!res.ok) throw new Error('No se encontró data.json');
+                const data = await res.json();
+
+                db.kits = data.kits || [];
+                db.areas = data.areas || [];
+                db.ciclos = data.ciclos && data.ciclos.length > 0
+                    ? data.ciclos
+                    : [...new Set(db.kits.map(k => String(k.ciclo)))].sort((a, b) => b.localeCompare(a));
+
+                updateLastUpdate(data.updatedAt);
+                populateCiclos();
+                populateAreas();
+
+                if (!onlyWelcome) {
+                    document.getElementById('loading').classList.add('hidden');
+                    render();
+                }
+            } catch (err) {
+                console.error(err);
+                if (!onlyWelcome) {
+                    document.getElementById('loading').classList.add('hidden');
+                    Swal.fire({
+                        title: 'Sin datos sincronizados',
+                        text: 'Ejecutá "Actualizar Web ahora" desde el menú ⚡ Automatización en tu Google Sheet.',
+                        icon: 'info',
+                        confirmButtonColor: '#FF6B00',
+                        customClass: { popup: 'rounded-3xl' }
+                    });
+                }
+            }
+        }
+
+        function populateCiclos() {
+            if (db.ciclos.length === 0) return;
+
+            const welcomeBox = document.getElementById('welcome-ciclos-container');
+            const selectEl = document.getElementById('ciclo-select');
+
+            welcomeBox.innerHTML = '';
+            selectEl.innerHTML = '';
+
+            db.ciclos.forEach((c, idx) => {
+                const label = formatCicloLabel(c);
+
+                // Botón pantalla bienvenida
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectInitialCiclo(c);
+                btn.className = idx === 0
+                    ? 'py-2.5 bg-brand-orange hover:bg-brand-orangeHover text-white font-bold rounded-lg transition-all shadow-sm active:scale-95 cursor-pointer text-[11px] uppercase tracking-wider'
+                    : 'py-2.5 bg-gray-800 hover:bg-gray-900 text-white font-bold rounded-lg transition-all shadow-sm active:scale-95 cursor-pointer text-[11px] uppercase tracking-wider';
+                btn.textContent = label;
+                welcomeBox.appendChild(btn);
+
+                // Opción en select del header
+                const opt = document.createElement('option');
+                opt.value = c;
+                opt.textContent = label;
+                selectEl.appendChild(opt);
+            });
+        }
+
+        function populateAreas() {
+            const sel = document.getElementById('area-select');
+            const current = state.area;
+            sel.innerHTML = '<option value="">Todas las Áreas</option>';
+
+            db.areas
+                .slice()
+                .sort((a, b) => a.name.localeCompare(b.name))
+                .forEach(a => {
+                    const opt = document.createElement('option');
+                    opt.value = a.name;
+                    opt.textContent = a.name;
+                    if (a.name === current) opt.selected = true;
+                    sel.appendChild(opt);
+                });
+        }
+
+        function updateAreaResponsableBadge() {
+            const badge = document.getElementById('area-responsable-badge');
+            if (!state.area) {
+                badge.classList.add('hidden');
+                return;
+            }
+            const found = db.areas.find(a => a.name.toLowerCase() === state.area.toLowerCase());
+            if (found && found.encargado) {
+                badge.textContent = `Responsable: ${found.encargado}`;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        async function selectInitialCiclo(cicloVal) {
+            if (db.ciclos.length > 0 && !db.ciclos.includes(cicloVal)) {
+                const digits = String(cicloVal).replace(/\D/g, '').slice(-2);
+                const matched = db.ciclos.find(c => String(c).endsWith(digits));
+                if (matched) cicloVal = matched;
+            }
+
+            state.ciclo = cicloVal;
+            const selectEl = document.getElementById('ciclo-select');
+            if (selectEl) selectEl.value = cicloVal;
+
+            const modal = document.getElementById('cycle-modal');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => { modal.style.display = 'none'; }, 400);
+
+            document.body.classList.remove('modal-open');
+            document.getElementById('main-header').classList.remove('invisible');
+            document.getElementById('main-content').classList.remove('invisible');
+            document.getElementById('main-footer').classList.remove('invisible');
+
+            if (db.kits.length === 0) {
+                await fetchJsonData(false);
+            } else {
+                document.getElementById('loading').classList.add('hidden');
+                render();
+            }
+        }
+
+        /**
+         * Genera el hueco limpio para imagen y prueba cargar ./Imagenes/{C18}/{cod}.jpg
+         * Si aún no hay imágenes cargadas en el repo, mantiene el contenedor limpio sin icono roto.
+         */
+        function renderImageSlot(ciclo, code, labelText) {
+            const folder = getCicloFolder(ciclo);
+            const cleanCod = String(code || '').trim();
+            const imgPath = `./Imagenes/${folder}/${cleanCod}.jpg`;
+
+            return `
+                <div class="relative aspect-square bg-brand-gray rounded-xl border border-dashed border-gray-200 flex flex-col items-center justify-center p-4 overflow-hidden select-none">
+                    <div class="img-placeholder flex flex-col items-center justify-center text-center text-text-mut">
+                        <div class="w-11 h-11 rounded-2xl bg-white shadow-soft flex items-center justify-center mb-2 text-gray-300">
+                            <i data-lucide="image" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400">${labelText}</span>
+                        <span class="text-[9px] text-gray-400 mt-0.5">Espacio para imagen</span>
+                    </div>
+                    <img
+                        src="${imgPath}"
+                        alt="${cleanCod}"
+                        onload="this.classList.remove('hidden'); this.previousElementSibling.classList.add('hidden');"
+                        onerror="handleSlotImgError(this, '${folder}', '${cleanCod}')"
+                        class="hidden max-w-full max-h-full object-contain mix-blend-multiply"
+                    />
+                </div>
+            `;
+        }
+
+        function handleSlotImgError(img, folder, cod) {
+            const step = parseInt(img.dataset.tryStep || '1', 10);
+            const fallbacks = [
+                `./Imagenes/${folder}/${cod}.png`,
+                `./Imagenes/${cod}.jpg`,
+                `./Imagenes/${cod}.png`
+            ];
+            if (step <= fallbacks.length) {
+                img.dataset.tryStep = String(step + 1);
+                img.src = fallbacks[step - 1];
+            } else {
+                img.onerror = null;
+                img.remove();
+            }
+        }
+
+        function render() {
+            const grid = document.getElementById('kit-grid');
+            const empty = document.getElementById('empty-state');
+            const resultsBar = document.getElementById('results-bar');
+            const resultsCount = document.getElementById('results-count');
+
+            grid.innerHTML = '';
+
+            const selectedDigits = String(state.ciclo || '').replace(/\D/g, '');
+
+            currentFilteredKits = db.kits.filter(kit => {
+                if (selectedDigits) {
+                    const kitDigits = String(kit.ciclo || '').replace(/\D/g, '');
+                    if (!kitDigits.endsWith(selectedDigits) && kitDigits !== selectedDigits) return false;
+                }
+
+                if (state.area && kit.area.toLowerCase() !== state.area.toLowerCase()) {
+                    return false;
+                }
+
+                if (state.search) {
+                    const q = state.search;
+                    const matchKit =
+                        String(kit.kitCode).toLowerCase().includes(q) ||
+                        String(kit.kitDesc).toLowerCase().includes(q) ||
+                        String(kit.area).toLowerCase().includes(q);
+
+                    const matchComp = (kit.components || []).some(c =>
+                        String(c.sku).toLowerCase().includes(q) ||
+                        String(c.desc).toLowerCase().includes(q) ||
+                        String(c.originalSku || '').toLowerCase().includes(q) ||
+                        String(c.originalDesc || '').toLowerCase().includes(q
