@@ -483,9 +483,8 @@
         function handleImgLoad(img) {
             img.classList.remove('hidden');
             if (img.previousElementSibling) img.previousElementSibling.classList.add('hidden');
-            // Si levantó el logo genérico sin-imagen, le da un aire más sutil sobre el blanco
-            if (img.src.toLowerCase().includes('sin-imagen')) {
-                img.classList.add('p-4', 'opacity-80');
+            if (img.src.toLowerCase().includes('sin-imagen') || img.src.toLowerCase().includes('sin%20imagen')) {
+                img.classList.add('p-4', 'opacity-85');
             }
         }
 
@@ -493,17 +492,26 @@
             const step = parseInt(img.dataset.tryStep || '1', 10);
             const candidates = [
                 `./Imagenes/${cod}.png`,
+                `./Imagenes/${cod}.jpeg`,
+                `./Imagenes/${cod}.JPG`,
+                `./Imagenes/${cod}.PNG`,
                 `./Imagenes/${cod}.webp`,
                 `./${cod}.jpg`,
                 `./${cod}.png`,
                 `./Imagenes/${folder}/${cod}.jpg`,
                 `./Imagenes/${folder}/${cod}.png`,
-                `./imagenes/${cod}.jpg`,
-                `./imagenes/${cod}.png`,
                 `./Imagenes/sin-imagen.png`,
                 `./Imagenes/sin-imagen.jpg`,
+                `./Imagenes/sin-imagen.jpeg`,
+                `./Imagenes/sin-imagen.PNG`,
+                `./Imagenes/sin-imagen.JPG`,
+                `./Imagenes/Sin-imagen.png`,
+                `./Imagenes/Sin-imagen.jpg`,
                 `./sin-imagen.png`,
-                `./sin-imagen.jpg`
+                `./sin-imagen.jpg`,
+                `./sin-imagen.jpeg`,
+                `./sin-imagen.PNG`,
+                `./sin-imagen.JPG`
             ];
             if (step <= candidates.length) {
                 img.dataset.tryStep = String(step + 1);
