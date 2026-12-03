@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T14:05:52Z",
+  "updatedAt": "2026-12-03T14:15:04Z",
   "ciclos": [
     "202618",
     "202617"
@@ -605,21 +605,21 @@
       "encargado": "Melina Domengue",
       "kitCode": "228815",
       "kitDesc": "KMPP C18",
-      "changesCount": 5,
+      "changesCount": 3,
       "components": [
         {
           "slot": 1,
-          "sku": "135847",
-          "desc": "300 KMH EDT SURFER 100ML",
-          "stock": 0,
+          "sku": "135849",
+          "desc": "300 KMH TURBO DES COLONIA 100ML",
+          "stock": 22434,
           "minStock": 1000,
-          "stockStatus": "zero",
-          "changed": true,
-          "originalSku": "135849",
-          "originalDesc": "300 KMH TURBO DES COLONIA 100ML",
-          "originalStock": 22434,
-          "originalMinStock": 1000,
-          "originalStockStatus": "ok"
+          "stockStatus": "ok",
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null,
+          "originalMinStock": null,
+          "originalStockStatus": "unknown"
         },
         {
           "slot": 2,
@@ -651,9 +651,9 @@
         },
         {
           "slot": 4,
-          "sku": "235677",
-          "desc": "BOLSO KIT 4 MIS PRIMEROS PASOS",
-          "stock": 17948,
+          "sku": "207585",
+          "desc": "AVON CRUSHED CRYSTALS ESMALTE RUBY",
+          "stock": 16736,
           "minStock": 1000,
           "stockStatus": "ok",
           "changed": true,
@@ -665,17 +665,17 @@
         },
         {
           "slot": 5,
-          "sku": "207585",
-          "desc": "AVON CRUSHED CRYSTALS ESMALTE RUBY",
-          "stock": 16736,
+          "sku": "235677",
+          "desc": "BOLSO KIT 4 MIS PRIMEROS PASOS",
+          "stock": 17948,
           "minStock": 1000,
           "stockStatus": "ok",
-          "changed": true,
-          "originalSku": "235677",
-          "originalDesc": "BOLSO KIT 4 MIS PRIMEROS PASOS",
-          "originalStock": 17948,
-          "originalMinStock": 1000,
-          "originalStockStatus": "ok"
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null,
+          "originalMinStock": null,
+          "originalStockStatus": "unknown"
         }
       ]
     },
@@ -3091,12 +3091,12 @@
       "encargado": "Melina Domengue",
       "kitCode": "228815",
       "kitDesc": "KMPP C17",
-      "changesCount": 1,
+      "changesCount": 3,
       "components": [
         {
           "slot": 1,
           "sku": "135849",
-          "desc": "301 KMH TURBO DES COLONIA 100ML",
+          "desc": "300 KMH TURBO DES COLONIA 100ML",
           "stock": 22434,
           "minStock": 1000,
           "stockStatus": "ok",
@@ -3128,32 +3128,32 @@
           "stock": 2459,
           "minStock": 1000,
           "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
+          "changed": true,
+          "originalSku": "207623",
+          "originalDesc": "ANEW VITAMINA C SÉRUM FAC ANTIOXIDA 30ML",
+          "originalStock": -52,
+          "originalMinStock": 1000,
+          "originalStockStatus": "zero"
         },
         {
           "slot": 4,
-          "sku": "235677",
-          "desc": "BOLSO KIT 4 MIS PRIMEROS PASOS",
-          "stock": 17948,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 5,
           "sku": "207585",
           "desc": "AVON CRUSHED CRYSTALS ESMALTE RUBY",
           "stock": 16736,
+          "minStock": 1000,
+          "stockStatus": "ok",
+          "changed": true,
+          "originalSku": "207501",
+          "originalDesc": "AVON ULTRA ESMALTE UÑAS NUDE SECRET",
+          "originalStock": 5817,
+          "originalMinStock": 1000,
+          "originalStockStatus": "ok"
+        },
+        {
+          "slot": 5,
+          "sku": "235677",
+          "desc": "BOLSO KIT 4 MIS PRIMEROS PASOS",
+          "stock": 17948,
           "minStock": 1000,
           "stockStatus": "ok",
           "changed": false,
