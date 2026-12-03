@@ -40,20 +40,29 @@
             background-image: radial-gradient(#E4E4E7 1px, transparent 1px);
             background-size: 14px 14px;
         }
-        /* Efecto medio grisado en reposo y color vibrante al deslizar por encima */
+        /* Tarjetas con stock: suaves en reposo y vibrantes al pasar por encima */
         .card-interactive {
-            filter: saturate(0.40) grayscale(0.24);
-            opacity: 0.90;
-            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-                        box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-                        filter 0.28s ease,
-                        opacity 0.28s ease,
-                        border-color 0.28s ease;
+            opacity: 0.92;
+            transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+                        opacity 0.26s ease,
+                        border-color 0.26s ease,
+                        background 0.26s ease;
         }
         .card-interactive:hover,
         .card-interactive:focus-within {
-            filter: saturate(1.10) grayscale(0);
             opacity: 1;
+            transform: translateY(-4px);
+        }
+        /* Tarjetas SIN STOCK: siempre encendidas en rojo vivo para máxima visibilidad */
+        .card-zero-stock {
+            opacity: 1 !important;
+            filter: none !important;
+            transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.26s ease;
+        }
+        .card-zero-stock:hover {
             transform: translateY(-4px);
         }
     </style>
@@ -226,7 +235,7 @@
                     Sin cambios (<span id="count-original">0</span>)
                 </button>
             </div>
-            <span class="text-[11px] text-text-mut font-medium">Deslizá sobre las tarjetas para ver cada estado en detalle</span>
+            <span class="text-[11px] text-text-mut font-medium">Seleccioná un kit para ver componentes y reemplazos</span>
         </div>
 
         <div id="loading" class="flex flex-col justify-center items-center py-20">
@@ -447,9 +456,9 @@
             const folder = getCicloFolder(ciclo), cod = String(code || '').trim();
             const styles = {
                 dark: { bg: 'bg-slate-800/80 border-slate-700', iconBox: 'bg-slate-700 text-slate-400', label: 'text-slate-300', sub: 'text-slate-500', blend: '' },
-                red: { bg: 'bg-red-50/60 border-red-200', iconBox: 'bg-white text-red-300 shadow-soft', label: 'text-red-400', sub: 'text-red-300', blend: 'mix-blend-multiply' },
-                green: { bg: 'bg-emerald-50/50 border-emerald-200/80', iconBox: 'bg-white text-emerald-300 shadow-soft', label: 'text-emerald-500', sub: 'text-emerald-400/80', blend: 'mix-blend-multiply' },
-                orange: { bg: 'bg-amber-50/60 border-amber-200/80', iconBox: 'bg-white text-amber-300 shadow-soft', label: 'text-amber-500', sub: 'text-amber-400/80', blend: 'mix-blend-multiply' },
+                red: { bg: 'bg-red-50/75 border-red-300', iconBox: 'bg-white text-red-400 shadow-soft', label: 'text-red-500', sub: 'text-red-400', blend: 'mix-blend-multiply' },
+                green: { bg: 'bg-emerald-50/60 border-emerald-200/80', iconBox: 'bg-white text-emerald-400 shadow-soft', label: 'text-emerald-600', sub: 'text-emerald-500/80', blend: 'mix-blend-multiply' },
+                orange: { bg: 'bg-orange-50/65 border-orange-200/80', iconBox: 'bg-white text-orange-400 shadow-soft', label: 'text-orange-500', sub: 'text-orange-400/80', blend: 'mix-blend-multiply' },
                 default: { bg: 'img-frame-bg border-gray-200/90', iconBox: 'bg-white text-gray-300 shadow-soft', label: 'text-gray-400', sub: 'text-gray-400', blend: 'mix-blend-multiply' }
             };
             const s = styles[theme] || styles.default;
@@ -690,26 +699,26 @@
                     const hasLow = (kit.components || []).some(c => getCompStockStatus(c) === 'low');
 
                     let stockBadgeHtml = `<span class="text-[10px] font-bold text-emerald-600 flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Stock OK</span>`;
-                    let cardBorderTheme = hasChanges
-                        ? 'border-brand-orange/45 hover:border-brand-orange bg-gradient-to-b from-amber-50/35 via-white to-white'
-                        : 'border-emerald-400/50 hover:border-emerald-500 bg-gradient-to-b from-emerald-50/35 via-white to-white';
+                    let cardClass = hasChanges
+                        ? 'card-interactive border-2 border-orange-200 hover:border-brand-orange bg-white hover:bg-gradient-to-b hover:from-orange-50/70 hover:via-white hover:to-white'
+                        : 'card-interactive border-2 border-emerald-200/90 hover:border-emerald-500 bg-white hover:bg-gradient-to-b hover:from-emerald-50/70 hover:via-white hover:to-white';
                     let imgTheme = hasChanges ? 'orange' : 'green';
 
                     if (hasZero) {
-                        stockBadgeHtml = `<span class="text-[10px] font-extrabold text-red-600 flex items-center gap-1"><i data-lucide="x-circle" class="w-3.5 h-3.5"></i> Sin stock</span>`;
-                        cardBorderTheme = 'border-red-400/75 hover:border-red-500 bg-gradient-to-b from-red-50/45 via-white to-white';
+                        stockBadgeHtml = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-red-100 border border-red-300 text-[10px] font-extrabold text-red-700"><i data-lucide="x-circle" class="w-3 h-3 text-red-600"></i> Sin stock</span>`;
+                        cardClass = 'card-zero-stock border-2 border-red-500 hover:border-red-600 bg-gradient-to-b from-red-50/90 via-white to-white shadow-md shadow-red-500/10';
                         imgTheme = 'red';
                     } else if (hasLow) {
                         stockBadgeHtml = `<span class="text-[10px] font-bold text-amber-600 flex items-center gap-1"><i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> Stock bajo</span>`;
                         if (!hasChanges) {
-                            cardBorderTheme = 'border-amber-400/60 hover:border-amber-500 bg-gradient-to-b from-amber-50/40 via-white to-white';
+                            cardClass = 'card-interactive border-2 border-amber-200 hover:border-amber-500 bg-white hover:bg-gradient-to-b hover:from-amber-50/70 hover:via-white hover:to-white';
                             imgTheme = 'orange';
                         }
                     }
 
                     const card = document.createElement('div');
                     card.onclick = () => openKitModal(idx);
-                    card.className = `group cursor-pointer animate-fade-in card-interactive rounded-2xl border-2 ${cardBorderTheme} shadow-soft hover:shadow-lift p-5 flex flex-col`;
+                    card.className = `group cursor-pointer animate-fade-in ${cardClass} rounded-2xl shadow-soft hover:shadow-lift p-5 flex flex-col`;
                     card.innerHTML = `
                         <div class="relative mb-4">
                             <div class="flex items-center justify-between gap-2 mb-3">
@@ -728,7 +737,7 @@
                                 <span>${total} ${total === 1 ? 'prod.' : 'prods.'}</span>
                             </div>
                             <h4 class="text-sm font-extrabold text-text-main leading-snug mb-4 flex-1 group-hover:text-brand-orange transition-colors">${kit.kitDesc}</h4>
-                            <div class="pt-3.5 border-t border-gray-100 flex items-center justify-between">
+                            <div class="pt-3.5 border-t ${hasZero ? 'border-red-200/80' : 'border-gray-100'} flex items-center justify-between">
                                 ${stockBadgeHtml}
                                 <span class="text-[11px] font-bold text-brand-orange uppercase tracking-wider flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">Ver detalle <i data-lucide="chevron-right" class="w-3.5 h-3.5 stroke-[2.5]"></i></span>
                             </div>
@@ -748,7 +757,10 @@
             const st = statusVal || (n <= 0 ? 'zero' : (n < min ? 'low' : 'ok'));
 
             if (st === 'zero') {
-                return `<span class="text-[10px] font-extrabold ${dark ? 'text-red-400' : 'text-red-600'}">Sin stock (${n.toLocaleString('es-AR')} un.)</span>`;
+                if (dark) {
+                    return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-red-500/20 border border-red-400/40 text-[10px] font-extrabold text-red-300">Sin stock (${n.toLocaleString('es-AR')} un.)</span>`;
+                }
+                return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-red-100 border border-red-300 text-[10px] font-extrabold text-red-700 shadow-2xs">Sin stock (${n.toLocaleString('es-AR')} un.)</span>`;
             }
             if (st === 'low') {
                 return `<span class="text-[10px] font-bold ${dark ? 'text-amber-400' : 'text-amber-600'}">Stock bajo: ${n.toLocaleString('es-AR')} un. <span class="opacity-75 font-semibold">(mín. ${min.toLocaleString('es-AR')})</span></span>`;
@@ -833,16 +845,16 @@
                 if (c.changed) {
                     const isOrig = compViewState[c.slot] === 'original';
                     if (!isOrig) {
-                        // Si el implementado tiene 0 stock, se resalta en ROJO; si no, en NARANJA
+                        // Si el implementado tiene 0 stock, se resalta SIEMPRE en ROJO VIVO; si no, interactivo NARANJA
                         const cardColor = isZero
-                            ? 'bg-gradient-to-b from-red-50/95 via-white to-white border-2 border-red-500 hover:border-red-600'
-                            : 'bg-gradient-to-b from-amber-50/90 via-white to-white border-2 border-brand-orange hover:border-brand-orange';
+                            ? 'card-zero-stock bg-gradient-to-b from-red-50 via-white to-white border-2 border-red-500 hover:border-red-600 shadow-md shadow-red-500/10'
+                            : 'card-interactive bg-white hover:bg-gradient-to-b hover:from-orange-50/85 hover:via-white hover:to-white border-2 border-orange-200 hover:border-brand-orange shadow-soft';
                         const badgeHtml = isZero
                             ? `<span class="bg-red-600 text-white text-[9px] font-extrabold px-2.5 py-1 rounded-lg uppercase tracking-wider flex items-center gap-1 shadow-xs"><i data-lucide="alert-octagon" class="w-3 h-3"></i> Sin stock</span>`
                             : `<span class="bg-brand-orange text-white text-[9px] font-extrabold px-2.5 py-1 rounded-lg uppercase tracking-wider flex items-center gap-1 shadow-xs"><i data-lucide="sparkles" class="w-3 h-3"></i> Implementado</span>`;
                         const skuColor = isZero ? 'text-red-600' : 'text-brand-orange';
 
-                        card.className = `${anim} card-interactive ${cardColor} rounded-2xl shadow-soft hover:shadow-lift p-4 flex flex-col justify-between`;
+                        card.className = `${anim} ${cardColor} rounded-2xl hover:shadow-lift p-4 flex flex-col justify-between`;
                         card.innerHTML = `
                             <div>
                                 <div class="flex items-center justify-between gap-2 mb-3">
@@ -858,9 +870,9 @@
                                 </button>
                                 <h5 class="text-xs font-extrabold text-text-main leading-snug line-clamp-2 mb-3">${c.desc}</h5>
                             </div>
-                            <div class="pt-2.5 border-t ${isZero ? 'border-red-200/70' : 'border-amber-200/60'} flex flex-col gap-1.5">
+                            <div class="pt-2.5 border-t ${isZero ? 'border-red-200/80' : 'border-orange-100'} flex flex-col gap-1.5">
                                 <div class="flex items-center justify-between gap-2">${formatStock(c.stock, c.minStock, st)}<span class="text-[9px] font-bold text-text-mut uppercase shrink-0">Comp. ${c.slot}</span></div>
-                                <button type="button" onclick="setCompView(${c.slot}, 'original')" class="w-full py-1.5 px-2.5 rounded-lg bg-amber-100/75 hover:bg-amber-100 text-[10px] font-semibold text-amber-950 flex items-center justify-between cursor-pointer transition-colors">
+                                <button type="button" onclick="setCompView(${c.slot}, 'original')" class="w-full py-1.5 px-2.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200/70 text-[10px] font-semibold text-amber-950 flex items-center justify-between cursor-pointer transition-colors">
                                     <span>Reemplazó a <strong>SKU ${c.originalSku}</strong></span>
                                     <span class="text-brand-orange font-bold flex items-center gap-0.5">Ver <i data-lucide="arrow-up-right" class="w-3 h-3"></i></span>
                                 </button>
@@ -891,15 +903,15 @@
                             </div>`;
                     }
                 } else if (isZero) {
-                    // ORIGINAL SIN STOCK -> TARJETA RESALTADA EN ROJO
-                    card.className = 'card-interactive bg-gradient-to-b from-red-50/95 via-white to-white rounded-2xl border-2 border-red-500 hover:border-red-600 shadow-soft hover:shadow-lift p-4 flex flex-col justify-between';
+                    // ORIGINAL SIN STOCK -> SIEMPRE EN ROJO VIVO
+                    card.className = 'card-zero-stock bg-gradient-to-b from-red-50 via-white to-white rounded-2xl border-2 border-red-500 hover:border-red-600 shadow-md shadow-red-500/10 hover:shadow-lift p-4 flex flex-col justify-between';
                     card.innerHTML = `
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-3">
                                 <span class="bg-red-600 text-white text-[9px] font-extrabold px-2.5 py-1 rounded-lg uppercase tracking-wider flex items-center gap-1 shadow-xs">
                                     <i data-lucide="x-circle" class="w-3 h-3"></i> Sin stock
                                 </span>
-                                <span class="text-[10px] font-bold text-red-700 bg-red-100/80 px-2 py-0.5 rounded-md">Comp. ${c.slot}</span>
+                                <span class="text-[10px] font-bold text-red-700 bg-red-100 px-2 py-0.5 rounded-md">Comp. ${c.slot}</span>
                             </div>
                             <div class="w-32 mx-auto mb-3">${renderImageSlot(activeModalKit.ciclo, c.sku, `SKU ${c.sku}`, 'red')}</div>
                             <button type="button" onclick="copyText('${c.sku}', 'SKU ${c.sku} copiado')" class="inline-flex items-center gap-1 text-[10px] font-bold text-red-600 hover:underline uppercase tracking-widest mb-0.5 cursor-pointer">
@@ -907,10 +919,10 @@
                             </button>
                             <h5 class="text-xs font-extrabold text-text-main leading-snug line-clamp-2 mb-3">${c.desc}</h5>
                         </div>
-                        <div class="pt-2.5 border-t border-red-200/70 flex items-center justify-between">${formatStock(c.stock, c.minStock, st)}</div>`;
+                        <div class="pt-2.5 border-t border-red-200/80 flex items-center justify-between">${formatStock(c.stock, c.minStock, st)}</div>`;
                 } else if (isLow) {
-                    // ORIGINAL CON STOCK BAJO -> TARJETA RESALTADA EN ÁMBAR
-                    card.className = 'card-interactive bg-gradient-to-b from-amber-50/80 via-white to-white rounded-2xl border-2 border-amber-400 hover:border-amber-500 shadow-soft hover:shadow-lift p-4 flex flex-col justify-between';
+                    // ORIGINAL CON STOCK BAJO -> INTERACTIVO ÁMBAR
+                    card.className = 'card-interactive bg-white hover:bg-gradient-to-b hover:from-amber-50/85 hover:via-white hover:to-white rounded-2xl border-2 border-amber-200 hover:border-amber-500 shadow-soft hover:shadow-lift p-4 flex flex-col justify-between';
                     card.innerHTML = `
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-3">
@@ -925,10 +937,10 @@
                             </button>
                             <h5 class="text-xs font-extrabold text-text-main leading-snug line-clamp-2 mb-3">${c.desc}</h5>
                         </div>
-                        <div class="pt-2.5 border-t border-amber-200/60 flex items-center justify-between">${formatStock(c.stock, c.minStock, st)}</div>`;
+                        <div class="pt-2.5 border-t border-amber-100 flex items-center justify-between">${formatStock(c.stock, c.minStock, st)}</div>`;
                 } else {
-                    // ORIGINAL CON STOCK OK -> TARJETA RESALTADA EN VERDE
-                    card.className = 'card-interactive bg-gradient-to-b from-emerald-50/85 via-white to-white rounded-2xl border-2 border-emerald-500 hover:border-emerald-600 shadow-soft hover:shadow-lift p-4 flex flex-col justify-between';
+                    // ORIGINAL CON STOCK OK -> INTERACTIVO VERDE
+                    card.className = 'card-interactive bg-white hover:bg-gradient-to-b hover:from-emerald-50/85 hover:via-white hover:to-white rounded-2xl border-2 border-emerald-200/90 hover:border-emerald-500 shadow-soft hover:shadow-lift p-4 flex flex-col justify-between';
                     card.innerHTML = `
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-3">
@@ -943,7 +955,7 @@
                             </button>
                             <h5 class="text-xs font-extrabold text-text-main leading-snug line-clamp-2 mb-3">${c.desc}</h5>
                         </div>
-                        <div class="pt-2.5 border-t border-emerald-200/60 flex items-center justify-between">${formatStock(c.stock, c.minStock, st)}</div>`;
+                        <div class="pt-2.5 border-t border-emerald-100 flex items-center justify-between">${formatStock(c.stock, c.minStock, st)}</div>`;
                 }
                 grid.appendChild(card);
             });
