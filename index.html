@@ -28,23 +28,53 @@
     </script>
     <style>
         body.modal-open { overflow: hidden !important; }
-        .animate-fade-in { animation: fadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .animate-fade-in { animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
         .state-swap { animation: swapIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both; }
         @keyframes swapIn { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
     </style>
 </head>
 <body class="bg-ui-app text-text-main font-sans antialiased min-h-screen flex flex-col modal-open pb-16">
 
-    <!-- BIENVENIDA -->
-    <div id="cycle-modal" class="fixed inset-0 z-[100] bg-cover bg-center p-2 transition-all duration-500 flex justify-center items-center" style="background-image: url('https://i.ytimg.com/vi/nB0ozLVYQUI/maxresdefault.jpg');">
-        <div class="absolute inset-0 bg-stone-900/50 backdrop-blur-sm"></div>
-        <div class="relative bg-white/95 backdrop-blur-md p-6 rounded-[1.5rem] shadow-xl border border-white/20 max-w-xs w-full text-center animate-fade-in z-10">
-            <h2 class="text-xl font-bold text-text-main mb-0.5 tracking-tight">¡Hola!</h2>
-            <p class="text-text-sec text-[11px] mb-4 leading-relaxed">¿En qué ciclo comercial te encontrás?</p>
-            <div id="welcome-ciclos-container" class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="selectInitialCiclo('202617')" class="py-2.5 bg-gray-800 hover:bg-gray-900 text-white font-bold rounded-lg transition-all shadow-sm active:scale-95 cursor-pointer text-[11px] uppercase tracking-wider">Ciclo 17</button>
-                <button type="button" onclick="selectInitialCiclo('202618')" class="py-2.5 bg-brand-orange hover:bg-brand-orangeHover text-white font-bold rounded-lg transition-all shadow-sm active:scale-95 cursor-pointer text-[11px] uppercase tracking-wider">Ciclo 18</button>
+    <!-- BIENVENIDA MODERNA -->
+    <div id="cycle-modal" class="fixed inset-0 z-[100] bg-cover bg-center p-4 transition-all duration-500 flex justify-center items-center" style="background-image: url('https://i.ytimg.com/vi/nB0ozLVYQUI/maxresdefault.jpg');">
+        <div class="absolute inset-0 bg-gradient-to-br from-stone-950/75 via-stone-900/60 to-orange-950/50 backdrop-blur-md"></div>
+
+        <div class="relative bg-white/95 backdrop-blur-xl p-7 sm:p-8 rounded-3xl shadow-2xl border border-white/40 max-w-md w-full animate-fade-in z-10">
+            <div class="flex items-center justify-center mb-4">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-light border border-brand-orange/20 text-[10px] font-extrabold uppercase tracking-[0.18em] text-brand-orange">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-orange animate-pulse"></span>
+                    Natura · Portal Comercial
+                </span>
+            </div>
+
+            <div class="text-center mb-6">
+                <h2 class="text-2xl sm:text-[26px] font-extrabold text-text-main tracking-tight mb-1.5">Activaciones Extra</h2>
+                <p class="text-text-sec text-xs sm:text-[13px] leading-relaxed max-w-xs mx-auto">
+                    Seleccioná el ciclo comercial para consultar kits vigentes, componentes y reemplazos.
+                </p>
+            </div>
+
+            <div id="welcome-ciclos-container" class="grid grid-cols-2 gap-3 mb-6">
+                <button type="button" onclick="selectInitialCiclo('202617')" class="group text-left p-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white transition-all shadow-md hover:-translate-y-0.5 active:scale-95 cursor-pointer border border-slate-800">
+                    <span class="block text-[9px] font-bold uppercase tracking-widest text-slate-400 mb-0.5">2026 · C17</span>
+                    <span class="flex items-center justify-between text-sm font-extrabold tracking-tight">
+                        Ciclo 17
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 group-hover:text-white group-hover:translate-x-0.5 transition-all"></i>
+                    </span>
+                </button>
+                <button type="button" onclick="selectInitialCiclo('202618')" class="group text-left p-3.5 rounded-2xl bg-gradient-to-br from-brand-orange to-orange-500 hover:from-brand-orangeHover hover:to-brand-orange text-white transition-all shadow-lg shadow-brand-orange/25 hover:-translate-y-0.5 active:scale-95 cursor-pointer">
+                    <span class="block text-[9px] font-bold uppercase tracking-widest text-orange-100 mb-0.5">2026 · C18</span>
+                    <span class="flex items-center justify-between text-sm font-extrabold tracking-tight">
+                        Ciclo 18
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-white group-hover:translate-x-0.5 transition-all"></i>
+                    </span>
+                </button>
+            </div>
+
+            <div class="pt-4 border-t border-gray-100 flex items-center justify-between text-[10px] text-text-mut font-medium">
+                <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i> Base sincronizada</span>
+                <span id="welcome-sync-time">Listo para consultar</span>
             </div>
         </div>
     </div>
@@ -77,8 +107,8 @@
                     <label for="ciclo-select" class="block text-[10px] font-bold uppercase tracking-widest text-text-sec mb-1 pl-1">Ciclo</label>
                     <div class="relative">
                         <select id="ciclo-select" class="w-full appearance-none bg-brand-gray border border-gray-200/80 rounded-xl px-4 py-2.5 text-sm font-semibold text-text-main focus:bg-white focus:outline-none focus:border-brand-orange cursor-pointer transition-all">
-                            <option value="202618">Ciclo 18</option>
                             <option value="202617">Ciclo 17</option>
+                            <option value="202618">Ciclo 18</option>
                         </select>
                         <i data-lucide="chevron-down" class="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-sec pointer-events-none stroke-[2.5]"></i>
                     </div>
@@ -158,6 +188,7 @@
 
         const formatCicloLabel = c => { const d = String(c || '').replace(/\D/g, ''); return d ? `Ciclo ${parseInt(d.slice(-2), 10)}` : c; };
         const getCicloFolder = c => `C${parseInt(String(c || '').replace(/\D/g, '').slice(-2) || '0', 10)}`;
+        const formatCicloSub = c => { const d = String(c || '').replace(/\D/g, ''); return d.length >= 6 ? `${d.slice(0, 4)} · C${d.slice(-2)}` : `Ciclo ${d}`; };
 
         async function init() {
             if (window.lucide) lucide.createIcons();
@@ -176,9 +207,15 @@
                 const data = await res.json();
                 db.kits = data.kits || [];
                 db.areas = data.areas || [];
-                db.ciclos = data.ciclos?.length ? data.ciclos : [...new Set(db.kits.map(k => String(k.ciclo)))].sort((a, b) => b.localeCompare(a));
+                const rawCiclos = data.ciclos?.length ? data.ciclos : [...new Set(db.kits.map(k => String(k.ciclo)))];
+                db.ciclos = [...rawCiclos].sort((a, b) => String(a).localeCompare(String(b), undefined, { numeric: true }));
+
                 const d = data.updatedAt ? new Date(data.updatedAt) : new Date();
-                document.getElementById('last-update').textContent = `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+                const formattedTime = `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+                document.getElementById('last-update').textContent = formattedTime;
+                const welcomeTime = document.getElementById('welcome-sync-time');
+                if (welcomeTime) welcomeTime.textContent = `Act. ${formattedTime}`;
+
                 populateCiclos();
                 populateAreas();
                 if (!onlyWelcome) { document.getElementById('loading').classList.add('hidden'); render(); }
@@ -197,15 +234,25 @@
             box.innerHTML = ''; sel.innerHTML = '';
             db.ciclos.forEach((c, i) => {
                 const label = formatCicloLabel(c);
+                const isLatest = i === db.ciclos.length - 1;
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.onclick = () => selectInitialCiclo(c);
-                btn.className = `${i === 0 ? 'bg-brand-orange hover:bg-brand-orangeHover' : 'bg-gray-800 hover:bg-gray-900'} py-2.5 text-white font-bold rounded-lg transition-all shadow-sm active:scale-95 cursor-pointer text-[11px] uppercase tracking-wider`;
-                btn.textContent = label;
+                btn.className = isLatest
+                    ? 'group text-left p-3.5 rounded-2xl bg-gradient-to-br from-brand-orange to-orange-500 hover:from-brand-orangeHover hover:to-brand-orange text-white transition-all shadow-lg shadow-brand-orange/25 hover:-translate-y-0.5 active:scale-95 cursor-pointer'
+                    : 'group text-left p-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white transition-all shadow-md hover:-translate-y-0.5 active:scale-95 cursor-pointer border border-slate-800';
+                btn.innerHTML = `
+                    <span class="block text-[9px] font-bold uppercase tracking-widest ${isLatest ? 'text-orange-100' : 'text-slate-400'} mb-0.5">${formatCicloSub(c)}</span>
+                    <span class="flex items-center justify-between text-sm font-extrabold tracking-tight">
+                        ${label}
+                        <i data-lucide="arrow-right" class="w-4 h-4 ${isLatest ? 'text-white' : 'text-slate-400 group-hover:text-white'} group-hover:translate-x-0.5 transition-all"></i>
+                    </span>`;
                 box.appendChild(btn);
+
                 const opt = document.createElement('option');
                 opt.value = c; opt.textContent = label; sel.appendChild(opt);
             });
+            if (window.lucide) lucide.createIcons();
         }
 
         function populateAreas() {
