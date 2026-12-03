@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T01:48:33.274Z",
+  "updatedAt": "2026-12-03T01:48:53.504Z",
   "ciclos": [
     "202618",
     "202617"
@@ -29,16 +29,16 @@
       "encargado": "Contanza Natalini",
       "kitCode": "280064",
       "kitDesc": "Accion Recuperos",
-      "changesCount": 0,
+      "changesCount": 1,
       "components": [
         {
           "slot": 1,
-          "sku": "189452",
-          "desc": "TODODIA DES ROLLON SEM PERFUME 70ML ARG",
-          "stock": 547265,
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": ""
+          "sku": "189451",
+          "desc": "ERVA DOCE DES ROLLON CLASSICO 70ML ARG",
+          "stock": 296536,
+          "changed": true,
+          "originalSku": "189452",
+          "originalDesc": "TODODIA DES ROLLON SEM PERFUME 70ML ARG"
         },
         {
           "slot": 2,
