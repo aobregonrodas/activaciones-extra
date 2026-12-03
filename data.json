@@ -1,0 +1,240 @@
+{
+  "updatedAt": "2026-12-03T01:40:20.288Z",
+  "ciclos": [
+    "202618",
+    "202617"
+  ],
+  "areas": [
+    {
+      "name": "Atraccion",
+      "encargado": "Melina Domengue"
+    },
+    {
+      "name": "Campañas",
+      "encargado": "Camila Cassano"
+    },
+    {
+      "name": "MKT",
+      "encargado": "Catalina Pelella"
+    },
+    {
+      "name": "Recuperos",
+      "encargado": "Contanza Natalini"
+    }
+  ],
+  "kits": [
+    {
+      "ciclo": "202618",
+      "area": "Recuperos",
+      "encargado": "Contanza Natalini",
+      "kitCode": "280064",
+      "kitDesc": "Accion Recuperos",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "189452",
+          "desc": "TODODIA DES ROLLON SEM PERFUME 70ML ARG",
+          "stock": 547265,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": ""
+        },
+        {
+          "slot": 2,
+          "sku": "2831",
+          "desc": "TODODIA FRAMBOESA SAB BARRA 5X90G COL",
+          "stock": 44643,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": ""
+        },
+        {
+          "slot": 3,
+          "sku": "132557",
+          "desc": "TODODIA HID DES FRAM 400ML ETQ ARG AVN",
+          "stock": 190471,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": ""
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Recuperos",
+      "encargado": "Contanza Natalini",
+      "kitCode": "280037",
+      "kitDesc": "Accion Recuperos",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "158720",
+          "desc": "AVON DELINEADOR LIQ SUPER DEF BLACK",
+          "stock": 9215,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": ""
+        },
+        {
+          "slot": 2,
+          "sku": "238349",
+          "desc": "POWERSTAY BATOM ROSEY POSEY 7ML ARG",
+          "stock": 2346,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": ""
+        },
+        {
+          "slot": 3,
+          "sku": "207584",
+          "desc": "AVON CRUSHED CRYSTALS ESMALTE PEARL",
+          "stock": 18252,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": ""
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Recuperos",
+      "encargado": "Contanza Natalini",
+      "kitCode": "280217",
+      "kitDesc": "Accion recuperos Avon",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "214891",
+          "desc": "CARTA PARA ACCIONES",
+          "stock": 1025999,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": ""
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Recuperos",
+      "encargado": "Contanza Natalini",
+      "kitCode": "280069",
+      "kitDesc": "Accion recuperos Natura",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "214891",
+          "desc": "CARTA PARA ACCIONES",
+          "stock": 1025999,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": ""
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "228809",
+      "kitDesc": "KMPP",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "207793",
+          "desc": "AVON CARE FRUTOS ROJOS CREMA CORPORAL 1L",
+          "stock": 8306,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": ""
+        },
+        {
+          "slot": 2,
+          "sku": "207741",
+          "desc": "ADV TECH NUTRICIÓN ABSOLUTA SERUM 30ML",
+          "stock": 101053,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": ""
+        },
+        {
+          "slot": 3,
+          "sku": "207820",
+          "desc": "AVON POWERSTAY LAB LÍQ VINYL MAGENTA FAS",
+          "stock": 7463,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": ""
+        },
+        {
+          "slot": 4,
+          "sku": "2831",
+          "desc": "TODODIA FRAMBOESA SAB BARRA 5X90G COL",
+          "stock": 44643,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": ""
+        }
+      ]
+    },
+    {
+      "ciclo": "202617",
+      "area": "Atraccion",
+      "encargado": "Melina Domengue",
+      "kitCode": "228810",
+      "kitDesc": "KMPP",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "189451",
+          "desc": "ERVA DOCE DES ROLLON CLASSICO 70ML ARG",
+          "stock": 296536,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": ""
+        },
+        {
+          "slot": 2,
+          "sku": "2831",
+          "desc": "TODODIA FRAMBOESA SAB BARRA 5X90G COL",
+          "stock": 44643,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": ""
+        },
+        {
+          "slot": 3,
+          "sku": "207793",
+          "desc": "AVON CARE FRUTOS ROJOS CREMA CORPORAL 1L",
+          "stock": 8306,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": ""
+        },
+        {
+          "slot": 4,
+          "sku": "207741",
+          "desc": "ADV TECH NUTRICIÓN ABSOLUTA SERUM 30ML",
+          "stock": 101053,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": ""
+        },
+        {
+          "slot": 5,
+          "sku": "207820",
+          "desc": "AVON POWERSTAY LAB LÍQ VINYL MAGENTA FAS",
+          "stock": 7463,
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": ""
+        }
+      ]
+    }
+  ]
+}
