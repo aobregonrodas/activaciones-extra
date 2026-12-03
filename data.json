@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T02:32:37.293Z",
+  "updatedAt": "2026-12-03T02:41:46.840Z",
   "ciclos": [
     "202618",
     "202617"
@@ -24,14 +24,6 @@
     {
       "name": "Comms CF",
       "encargado": "Sofia Korbenfeld"
-    },
-    {
-      "name": "Reconocimientos",
-      "encargado": ""
-    },
-    {
-      "name": "Muestras",
-      "encargado": ""
     }
   ],
   "kits": [
@@ -40,7 +32,7 @@
       "area": "Recuperos",
       "encargado": "Contanza Natalini",
       "kitCode": "280064",
-      "kitDesc": "Accion Recuperos - ¡Aprovecha este kit al 75%! (Natura)",
+      "kitDesc": "Accion Recuperos",
       "changesCount": 0,
       "components": [
         {
@@ -92,7 +84,7 @@
       "area": "Recuperos",
       "encargado": "Contanza Natalini",
       "kitCode": "280037",
-      "kitDesc": "Accion Recuperos - ¡Aprovecha este kit al 75%! (Avon)",
+      "kitDesc": "Accion Recuperos",
       "changesCount": 1,
       "components": [
         {
@@ -144,7 +136,7 @@
       "area": "Recuperos",
       "encargado": "Contanza Natalini",
       "kitCode": "280217",
-      "kitDesc": "Accion recuperos Avon - Envio gratis Avon",
+      "kitDesc": "Accion Recuperos",
       "changesCount": 0,
       "components": [
         {
@@ -168,7 +160,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "289407",
-      "kitDesc": "Regalo a inicios y reinicios (de ciclo 17) que pasen 2 pedidos consecutivos en sus primeros 2 ciclos(se cobra en ciclo 18) - Si pasan pedido en ciclo 17, se llevan este regalo a elegir(marca natura o avon)",
+      "kitDesc": "Kit de Inicios",
       "changesCount": 0,
       "components": [
         {
@@ -206,7 +198,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "289406",
-      "kitDesc": "Regalo a inicios y reinicios (de ciclo 17) que pasen 2 pedidos consecutivos en sus primeros 2 ciclos(se cobra en ciclo 18) - Si pasan pedido en ciclo 17, se llevan este regalo a elegir(marca natura o avon)",
+      "kitDesc": "Kit de Inicios",
       "changesCount": 0,
       "components": [
         {
@@ -244,7 +236,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "228809",
-      "kitDesc": "KMPP C18 - Kit bonificado Avon paso 1",
+      "kitDesc": "KMPP C18",
       "changesCount": 2,
       "components": [
         {
@@ -324,7 +316,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "228810",
-      "kitDesc": "KMPP C18 - Kit bonificado Natura paso 1",
+      "kitDesc": "KMPP C18",
       "changesCount": 0,
       "components": [
         {
@@ -404,7 +396,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "228811",
-      "kitDesc": "KMPP C18 - Kit bonificado Avon paso 2",
+      "kitDesc": "KMPP C18",
       "changesCount": 2,
       "components": [
         {
@@ -484,7 +476,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "228812",
-      "kitDesc": "KMPP C18 - Kit bonificado Natura paso 2",
+      "kitDesc": "KMPP C18",
       "changesCount": 0,
       "components": [
         {
@@ -536,7 +528,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "228813",
-      "kitDesc": "KMPP C18 - Kit bonificado Avon paso 3",
+      "kitDesc": "KMPP C18",
       "changesCount": 1,
       "components": [
         {
@@ -574,7 +566,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "228814",
-      "kitDesc": "KMPP C18 - Kit bonificado Natura paso 3",
+      "kitDesc": "KMPP C18",
       "changesCount": 1,
       "components": [
         {
@@ -612,7 +604,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "228815",
-      "kitDesc": "KMPP C18 - Kit bonificado Avon paso 4",
+      "kitDesc": "KMPP C18",
       "changesCount": 3,
       "components": [
         {
@@ -692,7 +684,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "228816",
-      "kitDesc": "KMPP C18 - Kit bonificado Natura paso 4",
+      "kitDesc": "KMPP C18",
       "changesCount": 0,
       "components": [
         {
@@ -772,7 +764,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "274928",
-      "kitDesc": "Regalo a inicios en su primer pedido regalo a elegir. PEDIDO NATURA",
+      "kitDesc": "Kit de Inicios",
       "changesCount": 0,
       "components": [
         {
@@ -838,7 +830,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "274926",
-      "kitDesc": "Regalo a inicios en su primer pedido regalo a elegir. PEDIDO AVON",
+      "kitDesc": "Kit de Inicios",
       "changesCount": 0,
       "components": [
         {
@@ -904,7 +896,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "282558",
-      "kitDesc": "Kit digitable para cbs que hacen su pedido avon o c&e con un 50% off",
+      "kitDesc": "Premio por Indicar cbs",
       "changesCount": 2,
       "components": [
         {
@@ -998,7 +990,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "289411",
-      "kitDesc": "Kit digitable para cbs que hacen su pedido Natura con un 50% off",
+      "kitDesc": "Premio por Indicar cbs",
       "changesCount": 1,
       "components": [
         {
@@ -1120,7 +1112,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "289399",
-      "kitDesc": "Premio por Indicar cbs - hasta c1 2027 - pedido natura",
+      "kitDesc": "Premio por Indicar cbs",
       "changesCount": 0,
       "components": [
         {
@@ -1172,7 +1164,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "289398",
-      "kitDesc": "Premio por Indicar cbs - hasta c1 2027 - pedido natura",
+      "kitDesc": "Premio por Indicar cbs",
       "changesCount": 1,
       "components": [
         {
@@ -1210,7 +1202,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "289401",
-      "kitDesc": "Premio por Indicar cbs - hasta c1 2027 - pedido natura",
+      "kitDesc": "Premio por Indicar cbs",
       "changesCount": 0,
       "components": [
         {
@@ -1234,7 +1226,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "289408",
-      "kitDesc": "Premio por Indicar cbs - hasta c1 2027 - pedido natura",
+      "kitDesc": "Premio por Indicar cbs",
       "changesCount": 0,
       "components": [
         {
@@ -1272,7 +1264,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "289397",
-      "kitDesc": "Premio por Indicar cbs - hasta c1 2027 - pedido avon",
+      "kitDesc": "Premio por Indicar cbs",
       "changesCount": 0,
       "components": [
         {
@@ -1324,7 +1316,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "289403",
-      "kitDesc": "Premio por Indicar cbs - hasta c1 2027 - pedido avon",
+      "kitDesc": "Premio por Indicar cbs",
       "changesCount": 1,
       "components": [
         {
@@ -1376,7 +1368,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "289402",
-      "kitDesc": "Premio por Indicar cbs - hasta c1 2027 - pedido avon",
+      "kitDesc": "Premio por Indicar cbs",
       "changesCount": 0,
       "components": [
         {
@@ -1400,7 +1392,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "289405",
-      "kitDesc": "Premio por Indicar cbs - hasta c1 2027 - pedido avon",
+      "kitDesc": "Premio por Indicar cbs",
       "changesCount": 0,
       "components": [
         {
@@ -1452,7 +1444,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "289404",
-      "kitDesc": "Regalo a inicios y reinicios (de ciclo 16) que pasen 3 pedidos en sus primeros 3 ciclos(se cobra en ciclo 18) - regalo a elegir",
+      "kitDesc": "Kit de Inicios",
       "changesCount": 0,
       "components": [
         {
@@ -1490,7 +1482,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "289400",
-      "kitDesc": "Regalo a inicios y reinicios (de ciclo 16) que pasen 3 pedidos en sus primeros 3 ciclos(se cobra en ciclo 18) - regalo a elegir",
+      "kitDesc": "Kit de Inicios",
       "changesCount": 0,
       "components": [
         {
@@ -1528,7 +1520,7 @@
       "area": "Recuperos",
       "encargado": "Contanza Natalini",
       "kitCode": "280069",
-      "kitDesc": "Accion recuperos Natura - Envio gratis Natura",
+      "kitDesc": "Accion Recuperos",
       "changesCount": 0,
       "components": [
         {
@@ -1669,34 +1661,10 @@
     },
     {
       "ciclo": "202618",
-      "area": "Reconocimientos",
-      "encargado": "",
-      "kitCode": "SIN-KIT-05",
-      "kitDesc": "Se le entrega como regalo en proximo pedido una pulcera a las CBs que alcanzaron por primera vez el nivel zafiro en la V1 2026",
-      "changesCount": 0,
-      "components": [
-        {
-          "slot": 1,
-          "sku": "96814",
-          "desc": "PULSERA DIJE ZAFIRO ARG",
-          "stock": 1994,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        }
-      ]
-    },
-    {
-      "ciclo": "202618",
       "area": "MKT",
       "encargado": "Catalina Pelella",
       "kitCode": "SIN-KIT-06",
-      "kitDesc": "Muestras de regalo para activas pasando pedido Avon",
+      "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
       "changesCount": 0,
       "components": [
         {
@@ -1717,10 +1685,10 @@
     },
     {
       "ciclo": "202618",
-      "area": "Muestras",
-      "encargado": "",
-      "kitCode": "MUESTRAS",
-      "kitDesc": "Muestras del ciclo",
+      "area": "MKT",
+      "encargado": "Catalina Pelella",
+      "kitCode": "SIN-COD-35",
+      "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
       "changesCount": 0,
       "components": [
         {
@@ -1772,7 +1740,7 @@
       "area": "Recuperos",
       "encargado": "Contanza Natalini",
       "kitCode": "270614",
-      "kitDesc": "Pasa pedido y llevate este kit al 75% (Natura)",
+      "kitDesc": "Accion Recuperos",
       "changesCount": 0,
       "components": [
         {
@@ -1796,7 +1764,7 @@
       "area": "Recuperos",
       "encargado": "Contanza Natalini",
       "kitCode": "270557",
-      "kitDesc": "Pasa pedido y llevate este kit al 75% (Avon)",
+      "kitDesc": "Accion Recuperos",
       "changesCount": 0,
       "components": [
         {
@@ -1834,7 +1802,7 @@
       "area": "Recuperos",
       "encargado": "Contanza Natalini",
       "kitCode": "280069",
-      "kitDesc": "Accion recuperos Natura - Envio gratis Natura",
+      "kitDesc": "Accion Recuperos",
       "changesCount": 0,
       "components": [
         {
@@ -1858,7 +1826,7 @@
       "area": "Recuperos",
       "encargado": "Contanza Natalini",
       "kitCode": "280217",
-      "kitDesc": "Accion recuperos Avon - Envio gratis Avon",
+      "kitDesc": "Accion Recuperos",
       "changesCount": 0,
       "components": [
         {
@@ -1882,7 +1850,7 @@
       "area": "Campañas",
       "encargado": "Camila Cassano",
       "kitCode": "296984",
-      "kitDesc": "PREMIO TRAMO 1 - BRONCE OP1 (Labial Rojo Malva) - COD ESPEJO NATURA",
+      "kitDesc": "PREMIO TRAMO 1 - BRONCE OP1",
       "changesCount": 0,
       "components": [
         {
@@ -1948,7 +1916,7 @@
       "area": "Campañas",
       "encargado": "Camila Cassano",
       "kitCode": "296955",
-      "kitDesc": "PREMIO TRAMO 1 - BRONCE OP2 (Labial Nude Terracota) - COD ESPEJO NATURA",
+      "kitDesc": "PREMIO TRAMO 1 - BRONCE OP2",
       "changesCount": 0,
       "components": [
         {
@@ -2014,7 +1982,7 @@
       "area": "Campañas",
       "encargado": "Camila Cassano",
       "kitCode": "296983",
-      "kitDesc": "PREMIO TRAMO 1 - PLATA OP1 (LUNA CLASSICO) - COD ESPEJO NATURA",
+      "kitDesc": "PREMIO TRAMO 1 - PLATA OP1",
       "changesCount": 0,
       "components": [
         {
@@ -2052,7 +2020,7 @@
       "area": "Campañas",
       "encargado": "Camila Cassano",
       "kitCode": "296967",
-      "kitDesc": "PREMIO TRAMO 1 - PLATA OP2 (LUNA ABSOLUTA) - COD ESPEJO NATURA",
+      "kitDesc": "PREMIO TRAMO 1 - PLATA OP2",
       "changesCount": 1,
       "components": [
         {
@@ -2090,7 +2058,7 @@
       "area": "Campañas",
       "encargado": "Camila Cassano",
       "kitCode": "296971",
-      "kitDesc": "PREMIO TRAMO 1 - ORO OP1 (SERUM PLATINUM) - COD ESPEJO NATURA",
+      "kitDesc": "PREMIO TRAMO 1 - ORO OP1",
       "changesCount": 1,
       "components": [
         {
@@ -2156,7 +2124,7 @@
       "area": "Campañas",
       "encargado": "Camila Cassano",
       "kitCode": "296966",
-      "kitDesc": "PREMIO TRAMO 1 - ORO OP2 (POWER SERUM) - COD ESPEJO NATURA",
+      "kitDesc": "PREMIO TRAMO 1 - ORO OP2",
       "changesCount": 0,
       "components": [
         {
@@ -2222,7 +2190,7 @@
       "area": "Campañas",
       "encargado": "Camila Cassano",
       "kitCode": "297122",
-      "kitDesc": "PREMIO TRAMO 1 - BRONCE OP1 (Labial Rojo Malva) - COD ESPEJO AVON",
+      "kitDesc": "PREMIO TRAMO 1 - BRONCE OP1",
       "changesCount": 0,
       "components": [
         {
@@ -2288,7 +2256,7 @@
       "area": "Campañas",
       "encargado": "Camila Cassano",
       "kitCode": "297145",
-      "kitDesc": "PREMIO TRAMO 1 - BRONCE OP2 (Labial Nude Terracota) - COD ESPEJO AVON",
+      "kitDesc": "PREMIO TRAMO 1 - BRONCE OP2",
       "changesCount": 0,
       "components": [
         {
@@ -2354,7 +2322,7 @@
       "area": "Campañas",
       "encargado": "Camila Cassano",
       "kitCode": "297120",
-      "kitDesc": "PREMIO TRAMO 1 - PLATA OP1 (LUNA CLASSICO) - COD ESPEJO AVON",
+      "kitDesc": "PREMIO TRAMO 1 - PLATA OP1",
       "changesCount": 0,
       "components": [
         {
@@ -2392,7 +2360,7 @@
       "area": "Campañas",
       "encargado": "Camila Cassano",
       "kitCode": "297134",
-      "kitDesc": "PREMIO TRAMO 1 - PLATA OP2 (LUNA ABSOLUTA) - COD ESPEJO AVON",
+      "kitDesc": "PREMIO TRAMO 1 - PLATA OP2",
       "changesCount": 1,
       "components": [
         {
@@ -2430,7 +2398,7 @@
       "area": "Campañas",
       "encargado": "Camila Cassano",
       "kitCode": "297160",
-      "kitDesc": "PREMIO TRAMO 1 - ORO OP1 (SERUM PLATINUM) - COD ESPEJO AVON",
+      "kitDesc": "PREMIO TRAMO 1 - ORO OP1",
       "changesCount": 0,
       "components": [
         {
@@ -2496,7 +2464,7 @@
       "area": "Campañas",
       "encargado": "Camila Cassano",
       "kitCode": "297131",
-      "kitDesc": "PREMIO TRAMO 1 - ORO OP2 (POWER SERUM) - COD ESPEJO AVON",
+      "kitDesc": "PREMIO TRAMO 1 - ORO OP2",
       "changesCount": 0,
       "components": [
         {
@@ -2658,7 +2626,7 @@
       "area": "MKT",
       "encargado": "Catalina Pelella",
       "kitCode": "SIN-KIT-04",
-      "kitDesc": "Muestras de regalo para activas Oro + pasando pedido Avon en la mezclada",
+      "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
       "changesCount": 0,
       "components": [
         {
@@ -2682,7 +2650,7 @@
       "area": "MKT",
       "encargado": "Catalina Pelella",
       "kitCode": "299989",
-      "kitDesc": "Muestras de regalo para activas Oro + pasando pedido Natura en la mezclada",
+      "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
       "changesCount": 0,
       "components": [
         {
@@ -2706,7 +2674,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "289407",
-      "kitDesc": "Regalo a inicios y reinicios (de ciclo 16) que pasen 2 pedidos en sus primeros 2 ciclos(se cobra en ciclo 17) - Si pasan pedido en ciclo 16, se llevan este regalo a elegir(marca natura o avon)",
+      "kitDesc": "Kit de Inicios",
       "changesCount": 0,
       "components": [
         {
@@ -2744,7 +2712,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "289406",
-      "kitDesc": "Regalo a inicios y reinicios (de ciclo 16) que pasen 2 pedidos en sus primeros 2 ciclos(se cobra en ciclo 17) - Si pasan pedido en ciclo 16, se llevan este regalo a elegir(marca natura o avon)",
+      "kitDesc": "Kit de Inicios",
       "changesCount": 0,
       "components": [
         {
@@ -2782,7 +2750,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "228809",
-      "kitDesc": "KMPP C17 - Kit bonificado",
+      "kitDesc": "KMPP C17",
       "changesCount": 2,
       "components": [
         {
@@ -2862,7 +2830,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "228810",
-      "kitDesc": "KMPP C17 - Kit bonificado",
+      "kitDesc": "KMPP C17",
       "changesCount": 0,
       "components": [
         {
@@ -2942,7 +2910,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "228811",
-      "kitDesc": "KMPP C17 - Kit bonificado",
+      "kitDesc": "KMPP C17",
       "changesCount": 0,
       "components": [
         {
@@ -2994,7 +2962,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "228812",
-      "kitDesc": "KMPP C17 - Kit bonificado",
+      "kitDesc": "KMPP C17",
       "changesCount": 0,
       "components": [
         {
@@ -3046,7 +3014,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "228813",
-      "kitDesc": "KMPP C17 - Kit bonificado",
+      "kitDesc": "KMPP C17",
       "changesCount": 0,
       "components": [
         {
@@ -3084,7 +3052,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "228814",
-      "kitDesc": "KMPP C17 - Kit bonificado",
+      "kitDesc": "KMPP C17",
       "changesCount": 0,
       "components": [
         {
@@ -3122,7 +3090,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "228815",
-      "kitDesc": "KMPP C17 - Kit bonificado",
+      "kitDesc": "KMPP C17",
       "changesCount": 1,
       "components": [
         {
@@ -3202,7 +3170,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "228816",
-      "kitDesc": "KMPP C17 - Kit bonificado",
+      "kitDesc": "KMPP C17",
       "changesCount": 0,
       "components": [
         {
@@ -3282,7 +3250,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "238565",
-      "kitDesc": "Regalo a inicios en su primer pedido regalo a elegir",
+      "kitDesc": "Kit de Inicios",
       "changesCount": 0,
       "components": [
         {
@@ -3320,7 +3288,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "238561",
-      "kitDesc": "Regalo a inicios en su primer pedido regalo a elegir",
+      "kitDesc": "Kit de Inicios",
       "changesCount": 0,
       "components": [
         {
@@ -3358,7 +3326,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "282558",
-      "kitDesc": "Kit digitable para cbs que hacen su pedido avon o c&e con un 50% off",
+      "kitDesc": "Kit de Inicios",
       "changesCount": 2,
       "components": [
         {
@@ -3452,7 +3420,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "289411",
-      "kitDesc": "Kit digitable para cbs que hacen su pedido Natura con un 50% off",
+      "kitDesc": "Kit de Inicios",
       "changesCount": 1,
       "components": [
         {
@@ -3574,7 +3542,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "289399",
-      "kitDesc": "Premio por Indicar cbs - hasta c1 2027 - pedido natura",
+      "kitDesc": "Premio por Indicar cbs",
       "changesCount": 0,
       "components": [
         {
@@ -3626,7 +3594,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "289398",
-      "kitDesc": "Premio por Indicar cbs - hasta c1 2027 - pedido natura",
+      "kitDesc": "Premio por Indicar cbs",
       "changesCount": 0,
       "components": [
         {
@@ -3664,7 +3632,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "289408",
-      "kitDesc": "Premio por Indicar cbs - hasta c1 2027 - pedido natura",
+      "kitDesc": "Premio por Indicar cbs",
       "changesCount": 0,
       "components": [
         {
@@ -3702,7 +3670,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "289397",
-      "kitDesc": "Premio por Indicar cbs - hasta c1 2027 - pedido avon",
+      "kitDesc": "Premio por Indicar cbs",
       "changesCount": 0,
       "components": [
         {
@@ -3754,7 +3722,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "289403",
-      "kitDesc": "Premio por Indicar cbs - hasta c1 2027 - pedido avon",
+      "kitDesc": "Premio por Indicar cbs",
       "changesCount": 0,
       "components": [
         {
@@ -3792,7 +3760,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "289405",
-      "kitDesc": "Premio por Indicar cbs - hasta c1 2027 - pedido avon",
+      "kitDesc": "Premio por Indicar cbs",
       "changesCount": 0,
       "components": [
         {
@@ -3844,7 +3812,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "289404",
-      "kitDesc": "Regalo a inicios y reinicios (de ciclo 15) que pasen 3 pedidos en sus primeros 3 ciclos(se cobra en ciclo 17) - regalo a elegir",
+      "kitDesc": "Kit de Inicios",
       "changesCount": 2,
       "components": [
         {
@@ -3882,7 +3850,7 @@
       "area": "Atraccion",
       "encargado": "Melina Domengue",
       "kitCode": "289400",
-      "kitDesc": "Regalo a inicios y reinicios (de ciclo 15) que pasen 3 pedidos en sus primeros 3 ciclos(se cobra en ciclo 17) - regalo a elegir",
+      "kitDesc": "Premio por Indicar cbs",
       "changesCount": 2,
       "components": [
         {
@@ -4061,628 +4029,10 @@
     },
     {
       "ciclo": "202617",
-      "area": "Comms CF",
-      "encargado": "Sofia Korbenfeld",
-      "kitCode": "SIN-KIT-11",
-      "kitDesc": "Destacados del ciclo Natura C18 (Natura) Precio $3000",
-      "changesCount": 0,
-      "components": [
-        {
-          "slot": 1,
-          "sku": "283939",
-          "desc": "REVISTA IMPRESA NATURA C18",
-          "stock": 24686,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        }
-      ]
-    },
-    {
-      "ciclo": "202617",
-      "area": "Comms CF",
-      "encargado": "Sofia Korbenfeld",
-      "kitCode": "SIN-KIT-12",
-      "kitDesc": "Destacados del ciclo Avon C18 (Avon) Precio $3000",
-      "changesCount": 0,
-      "components": [
-        {
-          "slot": 1,
-          "sku": "283938",
-          "desc": "REVISTA IMPRESA AVON C18",
-          "stock": 18075,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        }
-      ]
-    },
-    {
-      "ciclo": "202617",
-      "area": "Comms CF",
-      "encargado": "Sofia Korbenfeld",
-      "kitCode": "287225",
-      "kitDesc": "Kit x 5 Natura Exclusivo Diamante (Natura) $12000",
-      "changesCount": 0,
-      "components": [
-        {
-          "slot": 1,
-          "sku": "283939",
-          "desc": "REVISTA IMPRESA NATURA C18",
-          "stock": 24686,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        }
-      ]
-    },
-    {
-      "ciclo": "202617",
-      "area": "Comms CF",
-      "encargado": "Sofia Korbenfeld",
-      "kitCode": "288853",
-      "kitDesc": "Kit x 5 Natura Exclusivo Diamante (Avon) $12000",
-      "changesCount": 0,
-      "components": [
-        {
-          "slot": 1,
-          "sku": "283939",
-          "desc": "REVISTA IMPRESA NATURA C18",
-          "stock": 24686,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        }
-      ]
-    },
-    {
-      "ciclo": "202617",
-      "area": "Comms CF",
-      "encargado": "Sofia Korbenfeld",
-      "kitCode": "288851",
-      "kitDesc": "Kit x 5 Avon Exclusivo Diamante (Natura) $1200",
-      "changesCount": 0,
-      "components": [
-        {
-          "slot": 1,
-          "sku": "283939",
-          "desc": "REVISTA IMPRESA NATURA C18",
-          "stock": 24686,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        }
-      ]
-    },
-    {
-      "ciclo": "202617",
-      "area": "Comms CF",
-      "encargado": "Sofia Korbenfeld",
-      "kitCode": "287222",
-      "kitDesc": "Kit x 5 Avon Exclusivo Diamante (Avon) $12000",
-      "changesCount": 0,
-      "components": [
-        {
-          "slot": 1,
-          "sku": "283939",
-          "desc": "REVISTA IMPRESA NATURA C18",
-          "stock": 24686,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        }
-      ]
-    },
-    {
-      "ciclo": "202617",
-      "area": "Reconocimientos",
-      "encargado": "",
-      "kitCode": "93213-1",
-      "kitDesc": "Reposición Diamante - Reposición Diamante (V1 2025) (Parte 1/4)",
-      "changesCount": 0,
-      "components": [
-        {
-          "slot": 1,
-          "sku": "31488",
-          "desc": "UNA ESTOJO QUARTETO SOMBRAS LAVANDA",
-          "stock": 1220,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 2,
-          "sku": "54378",
-          "desc": "UNA BATOM MATTE INTRANSF ROUGE 6M",
-          "stock": 886,
-          "minStock": 1000,
-          "stockStatus": "low",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 3,
-          "sku": "74058",
-          "desc": "LUMINA SH QUIMICA TRATADOS 300ML LATAM",
-          "stock": 616,
-          "minStock": 1000,
-          "stockStatus": "low",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 4,
-          "sku": "128752",
-          "desc": "FACES DEMAQ BALSAMO 45G",
-          "stock": 5231,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 5,
-          "sku": "132564",
-          "desc": "TODODIA HID DES AV CAS 400ML ETQ ARG AVN",
-          "stock": 56618,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 6,
-          "sku": "132566",
-          "desc": "TODODIA HID DES FRU V 400ML ETQ ARG AVN",
-          "stock": 107432,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 7,
-          "sku": "132669",
-          "desc": "EKOS HIDRA DES CORP MARACUJA 400ML LTM",
-          "stock": 398,
-          "minStock": 1000,
-          "stockStatus": "low",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 8,
-          "sku": "133869",
-          "desc": "EKOS RYOS EDT CHUVA 75ML MX",
-          "stock": 13181,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        }
-      ]
-    },
-    {
-      "ciclo": "202617",
-      "area": "Reconocimientos",
-      "encargado": "",
-      "kitCode": "93213-2",
-      "kitDesc": "Reposición Diamante - Reposición Diamante (V1 2025) (Parte 2/4)",
-      "changesCount": 0,
-      "components": [
-        {
-          "slot": 1,
-          "sku": "135123",
-          "desc": "AT ACONDICIONADOR HIDRAT PROFUNDA 250ML",
-          "stock": 1555,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 2,
-          "sku": "135896",
-          "desc": "SEGNO IMPACT DEO PARFUM 100ML",
-          "stock": 2985,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 3,
-          "sku": "147461",
-          "desc": "CHRONOS MINI ESFOLIANTE PSE 15G",
-          "stock": 523,
-          "minStock": 1000,
-          "stockStatus": "low",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 4,
-          "sku": "148479",
-          "desc": "EKOS EAU DE PARFUM ALMA 50ML",
-          "stock": 1550,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 5,
-          "sku": "158812",
-          "desc": "AVON POWERSTAY TINTE CEJAS DARK BROWN",
-          "stock": 9034,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 6,
-          "sku": "174196",
-          "desc": "LUMINA COND MASC ANTSSI PS 250ML PS",
-          "stock": 10055,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 7,
-          "sku": "174202",
-          "desc": "EKOS HID MAOS MARAC 40G",
-          "stock": 10754,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 8,
-          "sku": "177400",
-          "desc": "ESSENCIAL EAU PARFUM ATRAI MAS 100ML LTM",
-          "stock": 540,
-          "minStock": 1000,
-          "stockStatus": "low",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        }
-      ]
-    },
-    {
-      "ciclo": "202617",
-      "area": "Reconocimientos",
-      "encargado": "",
-      "kitCode": "93213-3",
-      "kitDesc": "Reposición Diamante - Reposición Diamante (V1 2025) (Parte 3/4)",
-      "changesCount": 0,
-      "components": [
-        {
-          "slot": 1,
-          "sku": "184838",
-          "desc": "CTR DELINEADOR LIQUIDO NEGRO MET IMP",
-          "stock": 16823,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 2,
-          "sku": "187747",
-          "desc": "AVON POLVO COMPCT ILUMINADOR ROSE GOLD",
-          "stock": 31029,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 3,
-          "sku": "187748",
-          "desc": "AVON BRONCEADOR EN POLVO SUN SOAKED",
-          "stock": 16864,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 4,
-          "sku": "189452",
-          "desc": "TODODIA DES ROLLON SEM PERFUME 70ML ARG",
-          "stock": 547265,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 5,
-          "sku": "204458",
-          "desc": "LUNA EDT NUIT 75ML LTM",
-          "stock": 4216,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 6,
-          "sku": "207501",
-          "desc": "AVON ULTRA ESMALTE UÑAS NUDE SECRET",
-          "stock": 5880,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 7,
-          "sku": "207551",
-          "desc": "TTA EVERLASTING EDP PARA ELLA 50ML",
-          "stock": 9802,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 8,
-          "sku": "207577",
-          "desc": "FAR AWAY MOON EDP PARA ELLA 50ML",
-          "stock": 4631,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        }
-      ]
-    },
-    {
-      "ciclo": "202617",
-      "area": "Reconocimientos",
-      "encargado": "",
-      "kitCode": "93213-4",
-      "kitDesc": "Reposición Diamante - Reposición Diamante (V1 2025) (Parte 4/4)",
-      "changesCount": 0,
-      "components": [
-        {
-          "slot": 1,
-          "sku": "207616",
-          "desc": "ANEW POWER CREMA CONTORNO DE OJOS 15G",
-          "stock": 9721,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 2,
-          "sku": "207683",
-          "desc": "ADV TECH ARGAN MASCARILLA TRATAMIE 150ML",
-          "stock": 18180,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 3,
-          "sku": "207705",
-          "desc": "ANEW AGUA MICELAR FACIAL 150ML",
-          "stock": 28724,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 4,
-          "sku": "207722",
-          "desc": "FOOTWORKS CR HIDRATANT NOCTURNA PIES 80G",
-          "stock": 12435,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 5,
-          "sku": "207744",
-          "desc": "AVON CARE FIRMEZA CREMA CORPORAL 400ML",
-          "stock": 15597,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 6,
-          "sku": "207799",
-          "desc": "AVON CARE CREMA MANOS SILICONA 75G",
-          "stock": 28399,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 7,
-          "sku": "236362",
-          "desc": "MUSK EDT PROVISORIO M 75ML",
-          "stock": 15879,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        }
-      ]
-    },
-    {
-      "ciclo": "202617",
       "area": "Recuperos",
       "encargado": "Contanza Natalini",
       "kitCode": "280036",
-      "kitDesc": "Pasa pedido y llevate este kit al 75% (Natura)",
+      "kitDesc": "Accion Recuperos",
       "changesCount": 0,
       "components": [
         {
