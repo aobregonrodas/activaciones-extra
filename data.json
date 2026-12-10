@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T13:59:04Z",
+  "updatedAt": "2026-12-10T14:40:53Z",
   "ciclos": [
     "202618",
     "202617"
@@ -1546,8 +1546,8 @@
           "sku": "288417",
           "desc": "MATE IYG N",
           "stock": 1348,
-          "minStock": 80000,
-          "stockStatus": "low",
+          "minStock": 200,
+          "stockStatus": "ok",
           "changed": false,
           "originalSku": "",
           "originalDesc": "",
