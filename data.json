@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T14:34:07Z",
+  "updatedAt": "2026-12-14T15:04:55Z",
   "ciclos": [
     "202701",
     "202618"
@@ -3702,20 +3702,6 @@
           "originalStock": null,
           "originalMinStock": null,
           "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 3,
-          "sku": "176914",
-          "desc": "NATURA SOLAR CORPORAL FPS50 200ML",
-          "stock": -22,
-          "minStock": 1000,
-          "stockStatus": "zero",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
         }
       ]
     },
@@ -3748,20 +3734,6 @@
           "stock": 37457,
           "minStock": 1000,
           "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 3,
-          "sku": "176914",
-          "desc": "NATURA SOLAR CORPORAL FPS50 200ML",
-          "stock": -22,
-          "minStock": 1000,
-          "stockStatus": "zero",
           "changed": false,
           "originalSku": "",
           "originalDesc": "",
