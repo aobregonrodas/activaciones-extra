@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T12:09:57Z",
+  "updatedAt": "2026-12-15T13:56:31Z",
   "ciclos": [
     "202701",
     "202618"
@@ -4400,6 +4400,54 @@
           "sku": "294322",
           "desc": "DESTACADOS DEL CICLO AVON C2A (X 5 UNIDADES)",
           "stock": 42728,
+          "minStock": 1000,
+          "stockStatus": "ok",
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null,
+          "originalMinStock": null,
+          "originalStockStatus": "unknown"
+        }
+      ]
+    },
+    {
+      "ciclo": "202701",
+      "area": "Muestras",
+      "encargado": "Catalina Pelella",
+      "kitCode": "SIN-COD-97",
+      "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "6067",
+          "desc": "HUMOR BEIJO DE HUMOR MASC EDT AMO 3x1mlML",
+          "stock": 5283,
+          "minStock": 1000,
+          "stockStatus": "ok",
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null,
+          "originalMinStock": null,
+          "originalStockStatus": "unknown"
+        }
+      ]
+    },
+    {
+      "ciclo": "202701",
+      "area": "Muestras",
+      "encargado": "Catalina Pelella",
+      "kitCode": "SIN-COD-98",
+      "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "6059",
+          "desc": "HUMOR BEIJO DE HUMOR FEM EDT AMO 3X1ML",
+          "stock": 11121,
           "minStock": 1000,
           "stockStatus": "ok",
           "changed": false,
