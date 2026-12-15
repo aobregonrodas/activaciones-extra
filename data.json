@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T13:56:31Z",
+  "updatedAt": "2026-12-15T15:01:55Z",
   "ciclos": [
     "202701",
     "202618"
@@ -1103,7 +1103,7 @@
       "encargado": "Melina Domengue",
       "kitCode": "228815",
       "kitDesc": "KMPP C18",
-      "changesCount": 3,
+      "changesCount": 4,
       "components": [
         {
           "slot": 1,
@@ -1135,11 +1135,11 @@
         },
         {
           "slot": 3,
-          "sku": "207625",
-          "desc": "ANEW POWER SÉRUM FACIAL 30ML",
-          "stock": 82,
-          "minStock": 1000,
-          "stockStatus": "low",
+          "sku": "207622",
+          "desc": "ANEW HID ANTIS POWER 50G ARG",
+          "stock": 888,
+          "minStock": 500,
+          "stockStatus": "ok",
           "changed": true,
           "originalSku": "207623",
           "originalDesc": "ANEW VITAMINA C SÉRUM FAC ANTIOXIDA 30ML",
@@ -1163,17 +1163,17 @@
         },
         {
           "slot": 5,
-          "sku": "235677",
-          "desc": "BOLSO KIT 4 MIS PRIMEROS PASOS",
-          "stock": 2422,
+          "sku": "284020",
+          "desc": "KIT INDICANTE 1 NAT",
+          "stock": 902,
           "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
+          "stockStatus": "low",
+          "changed": true,
+          "originalSku": "235677",
+          "originalDesc": "BOLSO KIT 4 MIS PRIMEROS PASOS",
+          "originalStock": 2422,
+          "originalMinStock": 1000,
+          "originalStockStatus": "ok"
         }
       ]
     },
@@ -1183,7 +1183,7 @@
       "encargado": "Melina Domengue",
       "kitCode": "228815",
       "kitDesc": "KMPP C1 - Kit bonificado Avon paso 4",
-      "changesCount": 3,
+      "changesCount": 4,
       "components": [
         {
           "slot": 1,
@@ -1215,11 +1215,11 @@
         },
         {
           "slot": 3,
-          "sku": "207625",
-          "desc": "ANEW POWER SÉRUM FACIAL 30ML",
-          "stock": 82,
-          "minStock": 1000,
-          "stockStatus": "low",
+          "sku": "207622",
+          "desc": "ANEW HID ANTIS POWER 50G ARG",
+          "stock": 888,
+          "minStock": 500,
+          "stockStatus": "ok",
           "changed": true,
           "originalSku": "207623",
           "originalDesc": "ANEW VITAMINA C SÉRUM FAC ANTIOXIDA 30ML",
@@ -1243,17 +1243,17 @@
         },
         {
           "slot": 5,
-          "sku": "235677",
-          "desc": "BOLSO KIT 4 MIS PRIMEROS PASOS",
-          "stock": 2422,
+          "sku": "284020",
+          "desc": "KIT INDICANTE 1 NAT",
+          "stock": 902,
           "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
+          "stockStatus": "low",
+          "changed": true,
+          "originalSku": "235677",
+          "originalDesc": "BOLSO KIT 4 MIS PRIMEROS PASOS",
+          "originalStock": 2422,
+          "originalMinStock": 1000,
+          "originalStockStatus": "ok"
         }
       ]
     },
@@ -1747,11 +1747,11 @@
         },
         {
           "slot": 6,
-          "sku": "207625",
-          "desc": "ANEW POWER SÉRUM FACIAL 30ML",
-          "stock": 82,
-          "minStock": 1000,
-          "stockStatus": "low",
+          "sku": "207622",
+          "desc": "ANEW HID ANTIS POWER 50G ARG",
+          "stock": 888,
+          "minStock": 500,
+          "stockStatus": "ok",
           "changed": true,
           "originalSku": "207623",
           "originalDesc": "ANEW VITAMINA C SÉRUM FAC ANTIOXIDA 30ML",
