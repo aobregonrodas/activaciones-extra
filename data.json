@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T15:01:55Z",
+  "updatedAt": "2026-12-15T15:11:20Z",
   "ciclos": [
     "202701",
     "202618"
@@ -1166,8 +1166,8 @@
           "sku": "284020",
           "desc": "KIT INDICANTE 1 NAT",
           "stock": 902,
-          "minStock": 1000,
-          "stockStatus": "low",
+          "minStock": 800,
+          "stockStatus": "ok",
           "changed": true,
           "originalSku": "235677",
           "originalDesc": "BOLSO KIT 4 MIS PRIMEROS PASOS",
@@ -1246,8 +1246,8 @@
           "sku": "284020",
           "desc": "KIT INDICANTE 1 NAT",
           "stock": 902,
-          "minStock": 1000,
-          "stockStatus": "low",
+          "minStock": 800,
+          "stockStatus": "ok",
           "changed": true,
           "originalSku": "235677",
           "originalDesc": "BOLSO KIT 4 MIS PRIMEROS PASOS",
