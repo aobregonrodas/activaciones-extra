@@ -31,7 +31,7 @@
     </script>
     <style>
         body.modal-open { overflow: hidden !important; }
-        .animate-fade-in { animation: fadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        .animate-fade-in { animation: fadeIn 0.34s cubic-bezier(0.16, 1, 0.3, 1) both; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
         .state-swap { animation: swapIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both; }
         @keyframes swapIn { from { opacity: 0; transform: scale(0.975); } to { opacity: 1; transform: scale(1); } }
@@ -70,46 +70,65 @@
         .area-rect-card:focus-visible {
             background: linear-gradient(135deg, #FFF5F0 0%, #FFE8D9 100%);
             border-color: #FF6B00;
-            box-shadow: 0 14px 28px -10px rgba(255, 107, 0, 0.24), 0 4px 12px -4px rgba(255, 107, 0, 0.10);
-            transform: translateY(-3px);
+            box-shadow: 0 16px 32px -12px rgba(255, 107, 0, 0.26), 0 4px 12px -4px rgba(255, 107, 0, 0.12);
+            transform: translateY(-4px);
         }
     </style>
 </head>
 <body class="bg-ui-app text-text-main font-sans antialiased min-h-screen flex flex-col modal-open pb-16 selection:bg-brand-orange/15 selection:text-brand-orange">
 
-    <!-- BIENVENIDA -->
+    <!-- BIENVENIDA MODERNA -->
     <div id="cycle-modal" class="fixed inset-0 z-[100] bg-cover bg-center p-4 transition-all duration-500 flex justify-center items-center" style="background-image: url('https://i.ytimg.com/vi/nB0ozLVYQUI/maxresdefault.jpg');">
-        <div class="absolute inset-0 bg-gradient-to-br from-stone-950/80 via-stone-900/65 to-orange-950/55 backdrop-blur-md"></div>
+        <div class="absolute inset-0 bg-gradient-to-br from-stone-950/85 via-stone-900/75 to-orange-950/65 backdrop-blur-md"></div>
+        <!-- Resplandor ambiental sutil -->
+        <div class="absolute w-[420px] h-[420px] rounded-full bg-brand-orange/20 blur-3xl pointer-events-none"></div>
 
-        <div class="relative bg-white/95 backdrop-blur-xl p-7 sm:p-8 rounded-[2rem] shadow-2xl border border-white/50 max-w-md w-full animate-fade-in z-10">
-            <div class="flex items-center justify-center mb-4">
+        <div class="relative bg-white/95 backdrop-blur-2xl p-7 sm:p-9 rounded-[2rem] shadow-2xl border border-white/60 max-w-lg w-full animate-fade-in z-10">
+            <div class="flex items-center justify-between gap-2 mb-5">
                 <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-light border border-brand-orange/20 text-[10px] font-extrabold uppercase tracking-[0.18em] text-brand-orange">
                     <span class="w-1.5 h-1.5 rounded-full bg-brand-orange animate-pulse"></span>
                     Natura · Portal Comercial
                 </span>
+                <span id="welcome-total-badge" class="hidden text-[10px] font-bold text-text-sec bg-gray-100 px-2.5 py-1 rounded-full"></span>
             </div>
 
-            <div class="text-center mb-6">
-                <h2 class="text-2xl sm:text-[26px] font-extrabold text-text-main tracking-tight mb-1.5">Activaciones Extra</h2>
-                <p class="text-text-sec text-xs sm:text-[13px] leading-relaxed max-w-xs mx-auto">
-                    Elegí el ciclo comercial para consultar áreas, kits vigentes y alertas de stock.
+            <div class="mb-6">
+                <h2 class="text-2xl sm:text-[28px] font-extrabold text-text-main tracking-tight mb-1.5">Activaciones Extra</h2>
+                <p class="text-text-sec text-xs sm:text-[13px] leading-relaxed">
+                    Seleccioná el ciclo para explorar activaciones por área, o buscá un SKU directamente.
                 </p>
             </div>
 
-            <div id="welcome-ciclos-container" class="grid grid-cols-2 gap-3 mb-6">
-                <button type="button" onclick="selectInitialCiclo('202617')" class="group text-left p-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white transition-all shadow-md hover:-translate-y-0.5 active:scale-95 cursor-pointer border border-slate-800">
-                    <span class="block text-[9px] font-bold uppercase tracking-widest text-slate-400 mb-0.5">2026 · C17</span>
-                    <span class="flex items-center justify-between text-sm font-extrabold tracking-tight">Ciclo 17 <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 group-hover:text-white group-hover:translate-x-0.5 transition-all"></i></span>
+            <!-- Buscador directo desde la bienvenida -->
+            <form onsubmit="handleWelcomeSearch(event)" class="mb-5">
+                <div class="relative flex items-center">
+                    <i data-lucide="search" class="w-4 h-4 text-text-mut absolute left-3.5 pointer-events-none"></i>
+                    <input type="text" id="welcome-search-input" placeholder="Búsqueda rápida: escribí un Kit o SKU y presioná Enter..." class="w-full bg-brand-gray/90 hover:bg-brand-gray focus:bg-white border border-gray-200/90 focus:border-brand-orange rounded-2xl pl-10 pr-20 py-3 text-xs font-semibold text-text-main placeholder:text-text-mut focus:outline-none focus:ring-4 focus:ring-brand-orange/15 transition-all" />
+                    <button type="submit" class="absolute right-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-brand-orange text-white text-[11px] font-bold transition-colors cursor-pointer">
+                        Buscar
+                    </button>
+                </div>
+            </form>
+
+            <div class="mb-2 flex items-center justify-between">
+                <span class="text-[10px] font-extrabold uppercase tracking-widest text-text-mut">Ciclos disponibles</span>
+                <span class="text-[10px] font-semibold text-text-mut">Clic para ingresar</span>
+            </div>
+
+            <div id="welcome-ciclos-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                <button type="button" onclick="selectInitialCiclo('202618')" class="group text-left p-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white transition-all shadow-md hover:-translate-y-0.5 active:scale-95 cursor-pointer border border-slate-800">
+                    <span class="block text-[9px] font-bold uppercase tracking-widest text-slate-400 mb-0.5">2026 · C18</span>
+                    <span class="flex items-center justify-between text-base font-extrabold tracking-tight">Ciclo 18 <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 group-hover:text-white group-hover:translate-x-0.5 transition-all"></i></span>
                 </button>
-                <button type="button" onclick="selectInitialCiclo('202618')" class="group text-left p-4 rounded-2xl bg-gradient-to-br from-brand-orange to-orange-500 hover:from-brand-orangeHover hover:to-brand-orange text-white transition-all shadow-lg shadow-brand-orange/25 hover:-translate-y-0.5 active:scale-95 cursor-pointer">
-                    <span class="block text-[9px] font-bold uppercase tracking-widest text-orange-100 mb-0.5">2026 · C18</span>
-                    <span class="flex items-center justify-between text-sm font-extrabold tracking-tight">Ciclo 18 <i data-lucide="arrow-right" class="w-4 h-4 text-white group-hover:translate-x-0.5 transition-all"></i></span>
+                <button type="button" onclick="selectInitialCiclo('202701')" class="group text-left p-4 rounded-2xl bg-gradient-to-br from-brand-orange to-orange-500 hover:from-brand-orangeHover hover:to-brand-orange text-white transition-all shadow-lg shadow-brand-orange/25 hover:-translate-y-0.5 active:scale-95 cursor-pointer">
+                    <span class="block text-[9px] font-bold uppercase tracking-widest text-orange-100 mb-0.5">2027 · C01</span>
+                    <span class="flex items-center justify-between text-base font-extrabold tracking-tight">Ciclo 1 <i data-lucide="arrow-right" class="w-4 h-4 text-white group-hover:translate-x-0.5 transition-all"></i></span>
                 </button>
             </div>
 
             <div class="pt-4 border-t border-gray-100 flex items-center justify-between text-[10px] text-text-mut font-semibold">
-                <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i> Base sincronizada</span>
-                <span id="welcome-sync-time">Listo para consultar</span>
+                <span class="flex items-center gap-1.5 text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i> Base sincronizada</span>
+                <span id="welcome-sync-time" class="text-text-sec">Listo para consultar</span>
             </div>
         </div>
     </div>
@@ -148,8 +167,8 @@
                     <label for="ciclo-select" class="block text-[10px] font-bold uppercase tracking-widest text-text-sec mb-1 pl-1">Ciclo</label>
                     <div class="relative">
                         <select id="ciclo-select" class="w-full appearance-none bg-brand-gray border border-gray-200/80 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-text-main focus:bg-white focus:outline-none focus:border-brand-orange cursor-pointer transition-all">
-                            <option value="202617">Ciclo 17</option>
                             <option value="202618">Ciclo 18</option>
+                            <option value="202701">Ciclo 1</option>
                         </select>
                         <i data-lucide="chevron-down" class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-sec pointer-events-none stroke-[2.5]"></i>
                     </div>
@@ -225,17 +244,20 @@
 
         <!-- VISTA DE RECTÁNGULOS POR ÁREA (PANTALLA PRINCIPAL DEL CICLO) -->
         <section id="areas-overview-section" class="hidden animate-fade-in">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
                 <div>
-                    <h2 class="text-base sm:text-lg font-extrabold text-text-main tracking-tight">Áreas del <span id="areas-ciclo-title" class="text-brand-orange">Ciclo</span></h2>
-                    <p class="text-xs text-text-sec">Seleccioná un área para ver sus activaciones, componentes y cambios vigentes.</p>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <h2 class="text-lg sm:text-xl font-extrabold text-text-main tracking-tight">Áreas del <span id="areas-ciclo-title" class="text-brand-orange">Ciclo</span></h2>
+                        <span id="cycle-summary-pills" class="inline-flex flex-wrap items-center gap-1.5"></span>
+                    </div>
+                    <p class="text-xs text-text-sec mt-0.5">Seleccioná un área para explorar sus kits, componentes y cambios vigentes.</p>
                 </div>
-                <button type="button" onclick="showAllKitsFlat()" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-white hover:bg-brand-light border border-gray-200 hover:border-brand-orange/40 text-xs font-bold text-text-sec hover:text-brand-orange transition-all cursor-pointer flex items-center gap-1.5 shadow-2xs">
+                <button type="button" onclick="showAllKitsFlat()" class="self-start md:self-auto px-4 py-2.5 rounded-xl bg-white hover:bg-brand-light border border-gray-200 hover:border-brand-orange/40 text-xs font-bold text-text-sec hover:text-brand-orange transition-all cursor-pointer flex items-center gap-2 shadow-2xs shrink-0">
                     <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
                     <span>Ver todos los kits (<span id="total-cycle-kits-count">0</span>)</span>
                 </button>
             </div>
-            <div id="areas-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+            <div id="areas-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 items-stretch"></div>
         </section>
 
         <!-- ENCABEZADO DE NAVEGACIÓN DENTRO DE UN ÁREA -->
@@ -355,6 +377,39 @@
             return encodeURI(`./${clean}`);
         };
 
+        function getAreaIconName(areaName) {
+            const n = String(areaName || '').toLowerCase();
+            if (n.includes('atracc')) return 'sparkles';
+            if (n.includes('campa')) return 'megaphone';
+            if (n.includes('recupero')) return 'refresh-cw';
+            if (n.includes('reconoc')) return 'award';
+            if (n.includes('ejecu')) return 'briefcase';
+            if (n.includes('planea')) return 'compass';
+            if (n.includes('muestra')) return 'droplets';
+            if (n.includes('comms')) return 'message-circle';
+            return 'layers';
+        }
+
+        function getAreaPreviewThumbs(areaKits, maxThumbs = 4) {
+            const urls = [];
+            const seen = new Set();
+            for (const k of areaKits) {
+                const candidates = [String(k.kitCode || '').trim().toLowerCase()];
+                for (const c of (k.components || [])) {
+                    if (c.sku) candidates.push(String(c.sku).trim().toLowerCase());
+                }
+                for (const code of candidates) {
+                    if (code && repoImageMap[code] && !seen.has(repoImageMap[code])) {
+                        seen.add(repoImageMap[code]);
+                        urls.push(repoImageMap[code]);
+                        break; // Una foto representativa por kit para variedad visual
+                    }
+                }
+                if (urls.length >= maxThumbs) break;
+            }
+            return urls;
+        }
+
         function isSingleSkuKit(kit) {
             const code = String(kit.kitCode || '').trim().toUpperCase();
             const comps = kit.components || [];
@@ -397,6 +452,35 @@
             };
             document.addEventListener('keydown', e => { if (e.key === 'Escape') closeKitModal(); });
             await fetchJsonData(true);
+        }
+
+        function handleWelcomeSearch(ev) {
+            ev.preventDefault();
+            const q = document.getElementById('welcome-search-input').value.trim().toLowerCase();
+            if (!q) {
+                const latest = db.ciclos[db.ciclos.length - 1] || '202701';
+                selectInitialCiclo(latest);
+                return;
+            }
+
+            // Buscar en qué ciclo aparece primero (priorizando el ciclo más reciente)
+            const sortedDesc = [...db.ciclos].reverse();
+            let targetCiclo = sortedDesc[0] || '';
+            for (const c of sortedDesc) {
+                const cDigits = String(c).replace(/\D/g, '');
+                const found = db.kits.some(k => {
+                    if (cDigits && !String(k.ciclo || '').replace(/\D/g, '').endsWith(cDigits)) return false;
+                    const inKit = [k.kitCode, k.kitDesc, k.area].some(v => String(v).toLowerCase().includes(q));
+                    const inComp = (k.components || []).some(comp => [comp.sku, comp.desc, comp.originalSku, comp.originalDesc].some(v => String(v || '').toLowerCase().includes(q)));
+                    return inKit || inComp;
+                });
+                if (found) {
+                    targetCiclo = c;
+                    break;
+                }
+            }
+
+            selectInitialCiclo(targetCiclo, q);
         }
 
         function enterArea(areaName) {
@@ -483,6 +567,12 @@
                 const welcomeTime = document.getElementById('welcome-sync-time');
                 if (welcomeTime) welcomeTime.textContent = `Act. ${formattedTime}`;
 
+                const totalBadge = document.getElementById('welcome-total-badge');
+                if (totalBadge && db.kits.length) {
+                    totalBadge.textContent = `${db.kits.length} ítems cargados`;
+                    totalBadge.classList.remove('hidden');
+                }
+
                 populateCiclos();
                 populateAreas();
                 if (!onlyWelcome) { document.getElementById('loading').classList.add('hidden'); render(); }
@@ -499,21 +589,44 @@
             const box = document.getElementById('welcome-ciclos-container');
             const sel = document.getElementById('ciclo-select');
             box.innerHTML = ''; sel.innerHTML = '';
+
             db.ciclos.forEach((c, i) => {
                 const label = formatCicloLabel(c);
                 const isLatest = i === db.ciclos.length - 1;
+                const cDigits = String(c).replace(/\D/g, '');
+                const cKits = db.kits.filter(k => !cDigits || String(k.ciclo || '').replace(/\D/g, '').endsWith(cDigits));
+                const areasCount = new Set(cKits.map(k => k.area)).size;
+                const changesCount = cKits.filter(k => k.changesCount > 0).length;
+                const alertsCount = cKits.filter(k => (k.components || []).some(comp => ['zero', 'low'].includes(getCompStockStatus(comp)))).length;
+
+                const statusPill = alertsCount > 0
+                    ? `<span class="px-2 py-0.5 rounded-md ${isLatest ? 'bg-white/20 text-white' : 'bg-amber-400/20 text-amber-300'} text-[9px] font-extrabold">${alertsCount} alerta${alertsCount === 1 ? '' : 's'}</span>`
+                    : changesCount > 0
+                        ? `<span class="px-2 py-0.5 rounded-md ${isLatest ? 'bg-white/20 text-white' : 'bg-orange-400/20 text-orange-300'} text-[9px] font-extrabold">${changesCount} cambio${changesCount === 1 ? '' : 's'}</span>`
+                        : `<span class="px-2 py-0.5 rounded-md ${isLatest ? 'bg-white/20 text-white' : 'bg-emerald-400/20 text-emerald-300'} text-[9px] font-extrabold">Stock OK</span>`;
+
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.onclick = () => selectInitialCiclo(c);
                 btn.className = isLatest
-                    ? 'group text-left p-4 rounded-2xl bg-gradient-to-br from-brand-orange to-orange-500 hover:from-brand-orangeHover hover:to-brand-orange text-white transition-all shadow-lg shadow-brand-orange/25 hover:-translate-y-0.5 active:scale-95 cursor-pointer'
-                    : 'group text-left p-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white transition-all shadow-md hover:-translate-y-0.5 active:scale-95 cursor-pointer border border-slate-800';
+                    ? 'group text-left p-4 rounded-2xl bg-gradient-to-br from-brand-orange to-orange-500 hover:from-brand-orangeHover hover:to-brand-orange text-white transition-all shadow-lg shadow-brand-orange/25 hover:-translate-y-0.5 active:scale-95 cursor-pointer flex flex-col justify-between'
+                    : 'group text-left p-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white transition-all shadow-md hover:-translate-y-0.5 active:scale-95 cursor-pointer border border-slate-800 flex flex-col justify-between';
+
                 btn.innerHTML = `
-                    <span class="block text-[9px] font-bold uppercase tracking-widest ${isLatest ? 'text-orange-100' : 'text-slate-400'} mb-0.5">${formatCicloSub(c)}</span>
-                    <span class="flex items-center justify-between text-sm font-extrabold tracking-tight">
-                        ${label}
-                        <i data-lucide="arrow-right" class="w-4 h-4 ${isLatest ? 'text-white' : 'text-slate-400 group-hover:text-white'} group-hover:translate-x-0.5 transition-all"></i>
-                    </span>`;
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="text-[9px] font-bold uppercase tracking-widest ${isLatest ? 'text-orange-100' : 'text-slate-400'}">${formatCicloSub(c)}</span>
+                            ${isLatest ? '<span class="px-1.5 py-0.5 rounded bg-white text-brand-orange text-[8px] font-extrabold uppercase tracking-wider">Vigente</span>' : ''}
+                        </div>
+                        <span class="flex items-center justify-between text-base font-extrabold tracking-tight mb-3">
+                            ${label}
+                            <i data-lucide="arrow-right" class="w-4 h-4 ${isLatest ? 'text-white' : 'text-slate-400 group-hover:text-white'} group-hover:translate-x-0.5 transition-all"></i>
+                        </span>
+                    </div>
+                    <div class="pt-2.5 border-t ${isLatest ? 'border-white/20' : 'border-slate-800'} flex items-center justify-between gap-2">
+                        <span class="text-[10px] font-semibold ${isLatest ? 'text-orange-50' : 'text-slate-300'}">${cKits.length} ítems · ${areasCount} áreas</span>
+                        ${statusPill}
+                    </div>`;
                 box.appendChild(btn);
 
                 const opt = document.createElement('option');
@@ -538,18 +651,21 @@
             else badge.classList.add('hidden');
         }
 
-        async function selectInitialCiclo(val) {
+        async function selectInitialCiclo(val, initialSearchQuery = '') {
             if (db.ciclos.length && !db.ciclos.includes(val)) {
                 const m = db.ciclos.find(c => String(c).endsWith(String(val).replace(/\D/g, '').slice(-2)));
                 if (m) val = m;
             }
             state.ciclo = val;
             state.area = '';
-            state.search = '';
+            state.search = initialSearchQuery;
             state.status = 'all';
             state.viewAll = false;
             document.getElementById('ciclo-select').value = val;
             document.getElementById('area-select').value = '';
+            document.getElementById('search-input').value = initialSearchQuery;
+            document.getElementById('clear-search-btn').classList.toggle('hidden', !initialSearchQuery);
+            document.getElementById('search-icon').classList.toggle('hidden', Boolean(initialSearchQuery));
             updateAreaBadge();
 
             const modal = document.getElementById('cycle-modal');
@@ -772,6 +888,7 @@
             const drillHeader = document.getElementById('area-drilldown-header');
             const pillsBar = document.getElementById('status-pills-bar');
             const kitGrid = document.getElementById('kit-grid');
+            const summaryPills = document.getElementById('cycle-summary-pills');
 
             drillHeader.classList.add('hidden');
             pillsBar.classList.add('hidden');
@@ -803,6 +920,7 @@
                     groupMap[key] = {
                         name: name,
                         encargado: k.encargado || meta?.encargado || '',
+                        kits: [],
                         total: 0,
                         changed: 0,
                         zero: 0,
@@ -811,17 +929,62 @@
                     areaGroups.push(groupMap[key]);
                 }
                 const g = groupMap[key];
+                g.kits.push(k);
                 g.total++;
                 if (k.changesCount > 0) g.changed++;
                 if ((k.components || []).some(c => getCompStockStatus(c) === 'zero')) g.zero++;
                 if ((k.components || []).some(c => getCompStockStatus(c) === 'low')) g.low++;
             });
 
+            // Resumen ejecutivo del ciclo junto al título
+            const totalChanged = cycleKits.filter(k => k.changesCount > 0).length;
+            if (summaryPills) {
+                summaryPills.innerHTML = `
+                    <span class="px-2.5 py-0.5 rounded-full bg-white border border-gray-200 text-[11px] font-bold text-text-sec">${areaGroups.length} áreas</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-white border border-gray-200 text-[11px] font-bold text-text-sec">${cycleKits.length} ítems</span>
+                    ${totalChanged > 0 ? `<span class="px-2.5 py-0.5 rounded-full bg-brand-light border border-brand-orange/20 text-[11px] font-extrabold text-brand-orange">${totalChanged} con cambios</span>` : ''}
+                `;
+            }
+
+            const totalCycleItems = Math.max(cycleKits.length, 1);
+
             areaGroups.forEach(g => {
                 const card = document.createElement('button');
                 card.type = 'button';
                 card.onclick = () => enterArea(g.name);
-                card.className = 'group area-rect-card text-left rounded-2xl p-5 shadow-soft cursor-pointer flex flex-col justify-between min-h-[144px] focus:outline-none';
+                card.className = 'group area-rect-card relative overflow-hidden h-full text-left rounded-2xl p-5 shadow-soft cursor-pointer flex flex-col justify-between min-h-[188px] focus:outline-none';
+
+                // Franja superior según criticidad
+                let topAccent = 'bg-emerald-500/80';
+                let barColor = 'bg-emerald-500';
+                if (g.zero > 0) {
+                    topAccent = 'bg-red-500';
+                    barColor = 'bg-red-500';
+                } else if (g.low > 0) {
+                    topAccent = 'bg-amber-400';
+                    barColor = 'bg-amber-400';
+                } else if (g.changed > 0) {
+                    topAccent = 'bg-brand-orange';
+                    barColor = 'bg-brand-orange';
+                }
+
+                // Miniaturas de productos del área
+                const thumbs = getAreaPreviewThumbs(g.kits, 4);
+                const extraThumbs = Math.max(0, g.total - thumbs.length);
+                const thumbsHtml = thumbs.length > 0
+                    ? `<div class="flex items-center justify-between gap-2 my-3">
+                        <div class="flex items-center -space-x-2">
+                            ${thumbs.map(src => `<div class="w-8 h-8 rounded-full bg-white border-2 border-white ring-1 ring-gray-200/90 shadow-2xs overflow-hidden flex items-center justify-center p-1"><img src="${src}" alt="" class="w-full h-full object-contain" /></div>`).join('')}
+                            ${extraThumbs > 0 ? `<div class="w-8 h-8 rounded-full bg-gray-100 group-hover:bg-white border-2 border-white ring-1 ring-gray-200/90 flex items-center justify-center text-[9px] font-extrabold text-text-sec">+${extraThumbs}</div>` : ''}
+                        </div>
+                        <span class="text-[10px] font-bold text-text-mut">${Math.round((g.total / totalCycleItems) * 100)}% del ciclo</span>
+                    </div>`
+                    : `<div class="flex items-center justify-between gap-2 my-3">
+                        <span class="text-[10px] font-semibold text-text-mut">Sin vista previa cargada</span>
+                        <span class="text-[10px] font-bold text-text-mut">${Math.round((g.total / totalCycleItems) * 100)}% del ciclo</span>
+                    </div>`;
+
+                const pct = Math.max(6, Math.round((g.total / totalCycleItems) * 100));
 
                 const badges = [];
                 if (g.zero > 0) {
@@ -838,17 +1001,24 @@
                 }
 
                 card.innerHTML = `
+                    <div class="absolute top-0 left-0 right-0 h-1 ${topAccent}"></div>
                     <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center justify-between gap-2 mb-2.5 pt-0.5">
                             <div class="w-9 h-9 rounded-xl bg-brand-light group-hover:bg-brand-orange text-brand-orange group-hover:text-white flex items-center justify-center transition-colors shadow-2xs">
-                                <i data-lucide="folder-open" class="w-4 h-4"></i>
+                                <i data-lucide="${getAreaIconName(g.name)}" class="w-4 h-4"></i>
                             </div>
                             <span class="px-2.5 py-1 rounded-lg bg-gray-100 group-hover:bg-white/90 text-text-sec group-hover:text-brand-orange text-[11px] font-extrabold transition-colors">
                                 ${g.total} ${g.total === 1 ? 'ítem' : 'ítems'}
                             </span>
                         </div>
                         <h3 class="text-base font-extrabold text-text-main group-hover:text-brand-orange transition-colors leading-snug">${g.name}</h3>
-                        ${g.encargado ? `<p class="text-[11px] font-medium text-text-sec mt-0.5 truncate">Resp: ${g.encargado}</p>` : ''}
+                        <p class="text-[11px] font-medium ${g.encargado ? 'text-text-sec' : 'text-text-mut'} mt-0.5 truncate">
+                            ${g.encargado ? `Resp: ${g.encargado}` : 'Activaciones comerciales'}
+                        </p>
+                        ${thumbsHtml}
+                        <div class="w-full h-1 bg-gray-100 group-hover:bg-white/80 rounded-full overflow-hidden">
+                            <div class="h-full ${barColor} rounded-full transition-all" style="width: ${pct}%"></div>
+                        </div>
                     </div>
                     <div class="pt-3 mt-3 border-t border-gray-100 group-hover:border-brand-orange/20 flex items-center justify-between gap-2">
                         <div class="flex flex-wrap items-center gap-1.5">
@@ -1067,14 +1237,12 @@
                 return true;
             });
 
-            // Si hay un área seleccionada pero no existe en el ciclo nuevo, volver a la vista de áreas
             if (state.area && !cycleKits.some(k => k.area.toLowerCase() === state.area.toLowerCase())) {
                 state.area = '';
                 document.getElementById('area-select').value = '';
                 updateAreaBadge();
             }
 
-            // MODO PORTADA DE ÁREAS: cuando no hay área seleccionada, ni búsqueda activa, ni "ver todos"
             if (!state.area && !state.search && !state.viewAll) {
                 buildAndRenderAlertCenter(cycleKits);
                 renderAreasOverview(cycleKits);
@@ -1094,7 +1262,6 @@
                 return true;
             });
 
-            // Mostrar barra de regreso a Áreas
             drillHeader.classList.remove('hidden');
             const foundArea = db.areas.find(a => a.name.toLowerCase() === state.area.toLowerCase());
             if (state.area) {
