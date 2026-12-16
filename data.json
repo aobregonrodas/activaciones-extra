@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T12:10:02Z",
+  "updatedAt": "2026-12-16T14:04:26Z",
   "ciclos": [
     "202701",
     "202618"
@@ -27,7 +27,7 @@
     },
     {
       "name": "Reconocimientos",
-      "encargado": ""
+      "encargado": "Tomas Grosso"
     },
     {
       "name": "Ejecución Comercial",
@@ -3070,20 +3070,50 @@
     {
       "ciclo": "202701",
       "area": "Reconocimientos",
-      "encargado": "",
+      "encargado": "Tomas Grosso",
       "kitCode": "277896",
       "kitDesc": "TDR 10 años Femenino",
       "changesCount": 0,
-      "components": []
+      "components": [
+        {
+          "slot": 1,
+          "sku": "93641",
+          "desc": "ESSENCIAL OUD FEM EDP 100ML LTM",
+          "stock": 31248,
+          "minStock": 1000,
+          "stockStatus": "ok",
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null,
+          "originalMinStock": null,
+          "originalStockStatus": "unknown"
+        }
+      ]
     },
     {
       "ciclo": "202701",
       "area": "Reconocimientos",
-      "encargado": "",
+      "encargado": "Tomas Grosso",
       "kitCode": "277898",
       "kitDesc": "TDR 10 años Masculino",
       "changesCount": 0,
-      "components": []
+      "components": [
+        {
+          "slot": 1,
+          "sku": "93619",
+          "desc": "ESSENCIAL OUD MASC EDP 100ML LTM",
+          "stock": 27333,
+          "minStock": 1000,
+          "stockStatus": "ok",
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null,
+          "originalMinStock": null,
+          "originalStockStatus": "unknown"
+        }
+      ]
     },
     {
       "ciclo": "202701",
@@ -4448,6 +4478,54 @@
           "sku": "6059",
           "desc": "HUMOR BEIJO DE HUMOR FEM EDT AMO 3X1ML",
           "stock": 11003,
+          "minStock": 1000,
+          "stockStatus": "ok",
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null,
+          "originalMinStock": null,
+          "originalStockStatus": "unknown"
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Reconocimientos",
+      "encargado": "Tomas Grosso",
+      "kitCode": "SIN-COD-99",
+      "kitDesc": "Reconocimiento Zafiro Masculino",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "17821",
+          "desc": "BIROME ZAFIRO ARG",
+          "stock": 264,
+          "minStock": 1000,
+          "stockStatus": "low",
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null,
+          "originalMinStock": null,
+          "originalStockStatus": "unknown"
+        }
+      ]
+    },
+    {
+      "ciclo": "202618",
+      "area": "Reconocimientos",
+      "encargado": "Tomas Grosso",
+      "kitCode": "SIN-COD-100",
+      "kitDesc": "Reconocimiento Zafiro Femenino",
+      "changesCount": 0,
+      "components": [
+        {
+          "slot": 1,
+          "sku": "96814",
+          "desc": "PULSERA DIJE ZAFIRO ARG",
+          "stock": 1656,
           "minStock": 1000,
           "stockStatus": "ok",
           "changed": false,
