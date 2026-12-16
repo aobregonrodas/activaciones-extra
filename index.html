@@ -36,7 +36,7 @@
         .state-swap { animation: swapIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both; }
         @keyframes swapIn { from { opacity: 0; transform: scale(0.975); } to { opacity: 1; transform: scale(1); } }
         .card-interactive {
-            opacity: 0.92;
+            opacity: 0.94;
             transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
                         box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1),
                         opacity 0.26s ease,
@@ -58,6 +58,21 @@
         .card-zero-stock:hover {
             transform: translateY(-4px);
         }
+        .area-rect-card {
+            background: #FFFFFF;
+            border: 2px solid #E4E4E7;
+            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.22s ease,
+                        background 0.22s ease;
+        }
+        .area-rect-card:hover,
+        .area-rect-card:focus-visible {
+            background: linear-gradient(135deg, #FFF5F0 0%, #FFE8D9 100%);
+            border-color: #FF6B00;
+            box-shadow: 0 14px 28px -10px rgba(255, 107, 0, 0.24), 0 4px 12px -4px rgba(255, 107, 0, 0.10);
+            transform: translateY(-3px);
+        }
     </style>
 </head>
 <body class="bg-ui-app text-text-main font-sans antialiased min-h-screen flex flex-col modal-open pb-16 selection:bg-brand-orange/15 selection:text-brand-orange">
@@ -77,7 +92,7 @@
             <div class="text-center mb-6">
                 <h2 class="text-2xl sm:text-[26px] font-extrabold text-text-main tracking-tight mb-1.5">Activaciones Extra</h2>
                 <p class="text-text-sec text-xs sm:text-[13px] leading-relaxed max-w-xs mx-auto">
-                    Elegí el ciclo comercial para consultar kits vigentes, componentes y alertas de stock.
+                    Elegí el ciclo comercial para consultar áreas, kits vigentes y alertas de stock.
                 </p>
             </div>
 
@@ -104,7 +119,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
             <div class="flex-1 w-full">
                 <div class="flex items-center gap-3">
-                    <span class="text-2xl font-extrabold tracking-tight text-brand-orange">Natura</span>
+                    <button type="button" onclick="backToAreas()" class="text-2xl font-extrabold tracking-tight text-brand-orange cursor-pointer hover:opacity-85 transition-opacity">Natura</button>
                     <div class="h-5 w-px bg-gray-200"></div>
                     <h1 class="text-lg sm:text-xl font-bold text-text-main tracking-tight">Activaciones Extra</h1>
                 </div>
@@ -208,7 +223,37 @@
             </div>
         </section>
 
-        <!-- BARRA DE FILTROS RÁPIDOS -->
+        <!-- VISTA DE RECTÁNGULOS POR ÁREA (PANTALLA PRINCIPAL DEL CICLO) -->
+        <section id="areas-overview-section" class="hidden animate-fade-in">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                <div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-text-main tracking-tight">Áreas del <span id="areas-ciclo-title" class="text-brand-orange">Ciclo</span></h2>
+                    <p class="text-xs text-text-sec">Seleccioná un área para ver sus activaciones, componentes y cambios vigentes.</p>
+                </div>
+                <button type="button" onclick="showAllKitsFlat()" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-white hover:bg-brand-light border border-gray-200 hover:border-brand-orange/40 text-xs font-bold text-text-sec hover:text-brand-orange transition-all cursor-pointer flex items-center gap-1.5 shadow-2xs">
+                    <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+                    <span>Ver todos los kits (<span id="total-cycle-kits-count">0</span>)</span>
+                </button>
+            </div>
+            <div id="areas-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+        </section>
+
+        <!-- ENCABEZADO DE NAVEGACIÓN DENTRO DE UN ÁREA -->
+        <div id="area-drilldown-header" class="hidden mb-4 flex flex-wrap items-center justify-between gap-3 bg-white border border-gray-200/80 rounded-2xl px-4 py-3 shadow-2xs animate-fade-in">
+            <div class="flex items-center gap-3 min-w-0">
+                <button type="button" onclick="backToAreas()" class="px-3 py-1.5 rounded-xl bg-brand-light hover:bg-brand-orange text-brand-orange hover:text-white text-xs font-extrabold transition-all cursor-pointer flex items-center gap-1.5 shrink-0">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5 stroke-[2.5]"></i>
+                    <span>Áreas</span>
+                </button>
+                <div class="h-5 w-px bg-gray-200 shrink-0"></div>
+                <div class="min-w-0">
+                    <h2 id="drilldown-area-title" class="text-sm sm:text-base font-extrabold text-text-main truncate"></h2>
+                    <p id="drilldown-area-subtitle" class="text-[11px] text-text-sec font-medium truncate"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- BARRA DE FILTROS RÁPIDOS (DENTRO DEL ÁREA O BÚSQUEDA) -->
         <div id="status-pills-bar" class="hidden mb-6 flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-2">
                 <button type="button" onclick="setStatusFilter('all')" id="pill-all" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer bg-slate-900 text-white shadow-xs">
@@ -239,7 +284,7 @@
             <div class="bg-white p-6 rounded-3xl shadow-soft border border-gray-100 mb-5"><i data-lucide="search-x" class="w-12 h-12 text-text-mut stroke-[1.5]"></i></div>
             <h3 class="text-xl font-bold text-text-main mb-1.5">Sin resultados</h3>
             <p class="text-text-sec text-sm max-w-md mb-4">No encontramos kits o productos para esta combinación.</p>
-            <button type="button" onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-brand-light text-brand-orange text-xs font-bold hover:bg-brand-orange hover:text-white transition-colors cursor-pointer">Limpiar filtros</button>
+            <button type="button" onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-brand-light text-brand-orange text-xs font-bold hover:bg-brand-orange hover:text-white transition-colors cursor-pointer">Volver a Áreas</button>
         </div>
 
         <div id="kit-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 hidden"></div>
@@ -291,7 +336,7 @@
 
     <script>
         let db = { kits: [], areas: [], ciclos: [] };
-        let state = { ciclo: '', area: '', search: '', status: 'all' };
+        let state = { ciclo: '', area: '', search: '', status: 'all', viewAll: false };
         let currentFilteredKits = [];
         let currentCycleAlerts = { zero: [], low: [] };
         let activeModalKit = null;
@@ -332,8 +377,18 @@
         async function init() {
             if (window.lucide) lucide.createIcons();
             document.getElementById('year').textContent = new Date().getFullYear();
-            document.getElementById('ciclo-select').onchange = e => { state.ciclo = e.target.value; render(); };
-            document.getElementById('area-select').onchange = e => { state.area = e.target.value; updateAreaBadge(); render(); };
+            document.getElementById('ciclo-select').onchange = e => {
+                state.ciclo = e.target.value;
+                state.status = 'all';
+                render();
+            };
+            document.getElementById('area-select').onchange = e => {
+                state.area = e.target.value;
+                state.status = 'all';
+                state.viewAll = false;
+                updateAreaBadge();
+                render();
+            };
             document.getElementById('search-input').oninput = e => {
                 state.search = e.target.value.trim().toLowerCase();
                 document.getElementById('clear-search-btn').classList.toggle('hidden', !state.search);
@@ -342,6 +397,38 @@
             };
             document.addEventListener('keydown', e => { if (e.key === 'Escape') closeKitModal(); });
             await fetchJsonData(true);
+        }
+
+        function enterArea(areaName) {
+            state.area = areaName;
+            state.status = 'all';
+            state.viewAll = false;
+            document.getElementById('area-select').value = areaName;
+            updateAreaBadge();
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function backToAreas() {
+            state.area = '';
+            state.status = 'all';
+            state.viewAll = false;
+            state.search = '';
+            document.getElementById('area-select').value = '';
+            document.getElementById('search-input').value = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            document.getElementById('search-icon').classList.remove('hidden');
+            updateAreaBadge();
+            render();
+        }
+
+        function showAllKitsFlat() {
+            state.area = '';
+            state.status = 'all';
+            state.viewAll = true;
+            document.getElementById('area-select').value = '';
+            updateAreaBadge();
+            render();
         }
 
         function clearSearch() {
@@ -359,11 +446,7 @@
         }
 
         function resetFilters() {
-            state.area = '';
-            state.status = 'all';
-            document.getElementById('area-select').value = '';
-            updateAreaBadge();
-            clearSearch();
+            backToAreas();
         }
 
         function toggleAlertPanel() {
@@ -461,7 +544,14 @@
                 if (m) val = m;
             }
             state.ciclo = val;
+            state.area = '';
+            state.search = '';
+            state.status = 'all';
+            state.viewAll = false;
             document.getElementById('ciclo-select').value = val;
+            document.getElementById('area-select').value = '';
+            updateAreaBadge();
+
             const modal = document.getElementById('cycle-modal');
             modal.classList.add('opacity-0', 'pointer-events-none');
             setTimeout(() => { modal.style.display = 'none'; }, 400);
@@ -471,7 +561,6 @@
             else { document.getElementById('loading').classList.add('hidden'); render(); }
         }
 
-        // Imagen SIEMPRE visible en el DOM (sin display:none ni loading="lazy") para carga instantánea
         function renderImageSlot(ciclo, code, labelText, theme = 'default', aspectClass = 'aspect-square') {
             const cod = String(code || '').trim();
             const key = cod.toLowerCase();
@@ -543,6 +632,9 @@
         function focusOrOpenKit(kit) {
             if (!kit) return;
             if (isSingleSkuKit(kit)) {
+                if (!state.area && !state.viewAll) {
+                    enterArea(kit.area);
+                }
                 const uid = getKitUid(kit);
                 let targetCard = document.querySelector(`[data-kit-uid="${uid}"]`);
                 if (!targetCard) {
@@ -671,6 +763,105 @@
                 });
             }
             copyText(lines.join('\n'), 'Reporte de alertas copiado');
+        }
+
+        function renderAreasOverview(cycleKits) {
+            const overviewSec = document.getElementById('areas-overview-section');
+            const areasGrid = document.getElementById('areas-grid');
+            const empty = document.getElementById('empty-state');
+            const drillHeader = document.getElementById('area-drilldown-header');
+            const pillsBar = document.getElementById('status-pills-bar');
+            const kitGrid = document.getElementById('kit-grid');
+
+            drillHeader.classList.add('hidden');
+            pillsBar.classList.add('hidden');
+            kitGrid.classList.add('hidden');
+
+            document.getElementById('areas-ciclo-title').textContent = formatCicloLabel(state.ciclo);
+            document.getElementById('total-cycle-kits-count').textContent = cycleKits.length;
+
+            if (!cycleKits.length) {
+                overviewSec.classList.add('hidden');
+                empty.classList.remove('hidden'); empty.classList.add('flex');
+                if (window.lucide) lucide.createIcons();
+                return;
+            }
+
+            empty.classList.add('hidden'); empty.classList.remove('flex');
+            overviewSec.classList.remove('hidden');
+            areasGrid.innerHTML = '';
+
+            // Agrupar kits del ciclo por Área respetando el orden de aparición
+            const areaGroups = [];
+            const groupMap = {};
+
+            cycleKits.forEach(k => {
+                const name = k.area || 'Sin Área';
+                const key = name.toLowerCase();
+                if (!groupMap[key]) {
+                    const meta = db.areas.find(a => a.name.toLowerCase() === key);
+                    groupMap[key] = {
+                        name: name,
+                        encargado: k.encargado || meta?.encargado || '',
+                        total: 0,
+                        changed: 0,
+                        zero: 0,
+                        low: 0
+                    };
+                    areaGroups.push(groupMap[key]);
+                }
+                const g = groupMap[key];
+                g.total++;
+                if (k.changesCount > 0) g.changed++;
+                if ((k.components || []).some(c => getCompStockStatus(c) === 'zero')) g.zero++;
+                if ((k.components || []).some(c => getCompStockStatus(c) === 'low')) g.low++;
+            });
+
+            areaGroups.forEach(g => {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.onclick = () => enterArea(g.name);
+                card.className = 'group area-rect-card text-left rounded-2xl p-5 shadow-soft cursor-pointer flex flex-col justify-between min-h-[144px] focus:outline-none';
+
+                const badges = [];
+                if (g.zero > 0) {
+                    badges.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-red-100 text-red-700 text-[10px] font-extrabold"><span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>${g.zero} sin stock</span>`);
+                }
+                if (g.low > 0) {
+                    badges.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[10px] font-extrabold"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>${g.low} stock bajo</span>`);
+                }
+                if (g.changed > 0) {
+                    badges.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-orange-100 text-brand-orange text-[10px] font-extrabold">${g.changed} con cambios</span>`);
+                }
+                if (!badges.length) {
+                    badges.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[10px] font-bold">Todo OK</span>`);
+                }
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="w-9 h-9 rounded-xl bg-brand-light group-hover:bg-brand-orange text-brand-orange group-hover:text-white flex items-center justify-center transition-colors shadow-2xs">
+                                <i data-lucide="folder-open" class="w-4 h-4"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-gray-100 group-hover:bg-white/90 text-text-sec group-hover:text-brand-orange text-[11px] font-extrabold transition-colors">
+                                ${g.total} ${g.total === 1 ? 'ítem' : 'ítems'}
+                            </span>
+                        </div>
+                        <h3 class="text-base font-extrabold text-text-main group-hover:text-brand-orange transition-colors leading-snug">${g.name}</h3>
+                        ${g.encargado ? `<p class="text-[11px] font-medium text-text-sec mt-0.5 truncate">Resp: ${g.encargado}</p>` : ''}
+                    </div>
+                    <div class="pt-3 mt-3 border-t border-gray-100 group-hover:border-brand-orange/20 flex items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            ${badges.join('')}
+                        </div>
+                        <span class="text-xs font-extrabold text-text-mut group-hover:text-brand-orange group-hover:translate-x-0.5 transition-all shrink-0 flex items-center gap-0.5">
+                            Entrar <i data-lucide="chevron-right" class="w-4 h-4 stroke-[2.5]"></i>
+                        </span>
+                    </div>`;
+                areasGrid.appendChild(card);
+            });
+
+            if (window.lucide) lucide.createIcons();
         }
 
         function updatePillStyles(baseKits) {
@@ -862,12 +1053,37 @@
         }
 
         function render() {
-            const grid = document.getElementById('kit-grid'), empty = document.getElementById('empty-state'), pillsBar = document.getElementById('status-pills-bar');
+            const grid = document.getElementById('kit-grid');
+            const empty = document.getElementById('empty-state');
+            const pillsBar = document.getElementById('status-pills-bar');
+            const overviewSec = document.getElementById('areas-overview-section');
+            const drillHeader = document.getElementById('area-drilldown-header');
+
             grid.innerHTML = '';
             const selDigits = String(state.ciclo || '').replace(/\D/g, '');
 
-            const baseFiltered = db.kits.filter(k => {
+            const cycleKits = db.kits.filter(k => {
                 if (selDigits && !String(k.ciclo || '').replace(/\D/g, '').endsWith(selDigits)) return false;
+                return true;
+            });
+
+            // Si hay un área seleccionada pero no existe en el ciclo nuevo, volver a la vista de áreas
+            if (state.area && !cycleKits.some(k => k.area.toLowerCase() === state.area.toLowerCase())) {
+                state.area = '';
+                document.getElementById('area-select').value = '';
+                updateAreaBadge();
+            }
+
+            // MODO PORTADA DE ÁREAS: cuando no hay área seleccionada, ni búsqueda activa, ni "ver todos"
+            if (!state.area && !state.search && !state.viewAll) {
+                buildAndRenderAlertCenter(cycleKits);
+                renderAreasOverview(cycleKits);
+                return;
+            }
+
+            overviewSec.classList.add('hidden');
+
+            const baseFiltered = cycleKits.filter(k => {
                 if (state.area && k.area.toLowerCase() !== state.area.toLowerCase()) return false;
                 if (state.search) {
                     const q = state.search;
@@ -877,6 +1093,22 @@
                 }
                 return true;
             });
+
+            // Mostrar barra de regreso a Áreas
+            drillHeader.classList.remove('hidden');
+            const foundArea = db.areas.find(a => a.name.toLowerCase() === state.area.toLowerCase());
+            if (state.area) {
+                document.getElementById('drilldown-area-title').textContent = `${state.area} · ${formatCicloLabel(state.ciclo)}`;
+                document.getElementById('drilldown-area-subtitle').textContent = foundArea?.encargado
+                    ? `Responsable: ${foundArea.encargado} · ${baseFiltered.length} ${baseFiltered.length === 1 ? 'ítem' : 'ítems'}`
+                    : `${baseFiltered.length} ${baseFiltered.length === 1 ? 'ítem' : 'ítems'} en esta área`;
+            } else if (state.search) {
+                document.getElementById('drilldown-area-title').textContent = `Resultados para "${state.search}"`;
+                document.getElementById('drilldown-area-subtitle').textContent = `${baseFiltered.length} ${baseFiltered.length === 1 ? 'coincidencia' : 'coincidencias'} en ${formatCicloLabel(state.ciclo)}`;
+            } else {
+                document.getElementById('drilldown-area-title').textContent = `Todas las Áreas · ${formatCicloLabel(state.ciclo)}`;
+                document.getElementById('drilldown-area-subtitle').textContent = `Mostrando los ${baseFiltered.length} ítems activos del ciclo`;
+            }
 
             buildAndRenderAlertCenter(baseFiltered);
             updatePillStyles(baseFiltered);
@@ -1177,10 +1409,15 @@
         }
 
         function exportToExcel() {
-            if (!currentFilteredKits.length) return;
+            const selDigits = String(state.ciclo || '').replace(/\D/g, '');
+            const sourceList = (!state.area && !state.search && !state.viewAll)
+                ? db.kits.filter(k => !selDigits || String(k.ciclo || '').replace(/\D/g, '').endsWith(selDigits))
+                : currentFilteredKits;
+            if (!sourceList.length) return;
+
             const statusLabels = { zero: 'Sin stock', low: 'Stock bajo', ok: 'Stock OK', unknown: 'Sin datos' };
             const rows = [];
-            currentFilteredKits.forEach(k => (k.components || []).forEach(c => rows.push({
+            sourceList.forEach(k => (k.components || []).forEach(c => rows.push({
                 'Ciclo': formatCicloLabel(k.ciclo), 'Área': k.area, 'Responsable': k.encargado || '-',
                 'Código Kit': k.kitCode, 'Descripción Kit': k.kitDesc, 'Componente #': c.slot,
                 'SKU Implementado': c.sku, 'Descripción Implementada': c.desc,
