@@ -22,8 +22,8 @@
                     },
                     fontFamily: { sans: ['Montserrat', 'sans-serif'] },
                     boxShadow: {
-                        soft: '0 2px 10px -3px rgba(15, 23, 42, 0.06), 0 1px 3px -1px rgba(15, 23, 42, 0.03)',
-                        lift: '0 16px 32px -10px rgba(15, 23, 42, 0.14), 0 4px 12px -4px rgba(15, 23, 42, 0.06)'
+                        soft: '0 2px 12px -3px rgba(15, 23, 42, 0.06), 0 1px 3px -1px rgba(15, 23, 42, 0.03)',
+                        lift: '0 18px 34px -12px rgba(15, 23, 42, 0.14), 0 4px 12px -4px rgba(15, 23, 42, 0.06)'
                     }
                 }
             }
@@ -35,8 +35,14 @@
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
         .state-swap { animation: swapIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both; }
         @keyframes swapIn { from { opacity: 0; transform: scale(0.975); } to { opacity: 1; transform: scale(1); } }
+        .app-backdrop {
+            background-color: #F8FAFC;
+            background-image:
+                radial-gradient(at 12% 0%, rgba(255, 107, 0, 0.065) 0px, transparent 42%),
+                radial-gradient(at 88% 4%, rgba(251, 146, 60, 0.05) 0px, transparent 38%);
+        }
         .card-interactive {
-            opacity: 0.94;
+            opacity: 0.95;
             transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
                         box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1),
                         opacity 0.26s ease,
@@ -60,27 +66,26 @@
         }
         .area-rect-card {
             background: #FFFFFF;
-            border: 2px solid #E4E4E7;
-            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-                        box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-                        border-color 0.22s ease,
-                        background 0.22s ease;
+            border: 1.5px solid #E4E4E7;
+            transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.24s ease,
+                        background 0.24s ease;
         }
         .area-rect-card:hover,
         .area-rect-card:focus-visible {
-            background: linear-gradient(135deg, #FFF5F0 0%, #FFE8D9 100%);
+            background: linear-gradient(145deg, #FFFFFF 0%, #FFF5F0 55%, #FFEAD8 100%);
             border-color: #FF6B00;
-            box-shadow: 0 16px 32px -12px rgba(255, 107, 0, 0.26), 0 4px 12px -4px rgba(255, 107, 0, 0.12);
+            box-shadow: 0 18px 34px -12px rgba(255, 107, 0, 0.24), 0 4px 12px -4px rgba(255, 107, 0, 0.10);
             transform: translateY(-4px);
         }
     </style>
 </head>
-<body class="bg-ui-app text-text-main font-sans antialiased min-h-screen flex flex-col modal-open pb-16 selection:bg-brand-orange/15 selection:text-brand-orange">
+<body class="app-backdrop text-text-main font-sans antialiased min-h-screen flex flex-col modal-open pb-16 selection:bg-brand-orange/15 selection:text-brand-orange">
 
-    <!-- BIENVENIDA MODERNA -->
+    <!-- BIENVENIDA -->
     <div id="cycle-modal" class="fixed inset-0 z-[100] bg-cover bg-center p-4 transition-all duration-500 flex justify-center items-center" style="background-image: url('https://i.ytimg.com/vi/nB0ozLVYQUI/maxresdefault.jpg');">
         <div class="absolute inset-0 bg-gradient-to-br from-stone-950/85 via-stone-900/75 to-orange-950/65 backdrop-blur-md"></div>
-        <!-- Resplandor ambiental sutil -->
         <div class="absolute w-[420px] h-[420px] rounded-full bg-brand-orange/20 blur-3xl pointer-events-none"></div>
 
         <div class="relative bg-white/95 backdrop-blur-2xl p-7 sm:p-9 rounded-[2rem] shadow-2xl border border-white/60 max-w-lg w-full animate-fade-in z-10">
@@ -103,8 +108,8 @@
             <form onsubmit="handleWelcomeSearch(event)" class="mb-5">
                 <div class="relative flex items-center">
                     <i data-lucide="search" class="w-4 h-4 text-text-mut absolute left-3.5 pointer-events-none"></i>
-                    <input type="text" id="welcome-search-input" placeholder="Búsqueda rápida: escribí un Kit o SKU y presioná Enter..." class="w-full bg-brand-gray/90 hover:bg-brand-gray focus:bg-white border border-gray-200/90 focus:border-brand-orange rounded-2xl pl-10 pr-20 py-3 text-xs font-semibold text-text-main placeholder:text-text-mut focus:outline-none focus:ring-4 focus:ring-brand-orange/15 transition-all" />
-                    <button type="submit" class="absolute right-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-brand-orange text-white text-[11px] font-bold transition-colors cursor-pointer">
+                    <input type="text" id="welcome-search-input" placeholder="Buscar Kit o SKU (ej: 280064)..." class="w-full bg-brand-gray/90 hover:bg-brand-gray focus:bg-white border border-gray-200/90 focus:border-brand-orange rounded-2xl pl-10 pr-24 py-3 text-xs font-semibold text-text-main placeholder:text-text-mut focus:outline-none focus:ring-4 focus:ring-brand-orange/15 transition-all" />
+                    <button type="submit" class="absolute right-1.5 px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-brand-orange text-white text-[11px] font-bold transition-colors cursor-pointer">
                         Buscar
                     </button>
                 </div>
@@ -134,7 +139,7 @@
     </div>
 
     <!-- HEADER -->
-    <header id="main-header" class="bg-white/90 backdrop-blur-md border-b border-gray-200/70 shadow-soft sticky top-0 z-40 invisible">
+    <header id="main-header" class="bg-white/85 backdrop-blur-xl border-b border-gray-200/70 shadow-soft sticky top-0 z-40 invisible">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
             <div class="flex-1 w-full">
                 <div class="flex items-center gap-3">
@@ -155,7 +160,7 @@
                 <div class="w-full sm:w-60">
                     <label for="search-input" class="block text-[10px] font-bold uppercase tracking-widest text-text-sec mb-1 pl-1">Buscar Kit o SKU</label>
                     <div class="relative">
-                        <input type="text" id="search-input" placeholder="Ej: 280064 o producto..." class="w-full bg-brand-gray border border-gray-200/80 rounded-xl pl-3.5 pr-9 py-2.5 text-sm font-semibold text-text-main focus:bg-white focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/15 transition-all" />
+                        <input type="text" id="search-input" placeholder="Ej: 280064 o producto..." class="w-full bg-brand-gray/90 border border-gray-200/80 rounded-xl pl-3.5 pr-9 py-2.5 text-sm font-semibold text-text-main focus:bg-white focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/15 transition-all" />
                         <button type="button" id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-text-mut hover:text-text-main cursor-pointer">
                             <i data-lucide="x" class="w-3.5 h-3.5"></i>
                         </button>
@@ -166,7 +171,7 @@
                 <div class="w-full sm:w-36">
                     <label for="ciclo-select" class="block text-[10px] font-bold uppercase tracking-widest text-text-sec mb-1 pl-1">Ciclo</label>
                     <div class="relative">
-                        <select id="ciclo-select" class="w-full appearance-none bg-brand-gray border border-gray-200/80 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-text-main focus:bg-white focus:outline-none focus:border-brand-orange cursor-pointer transition-all">
+                        <select id="ciclo-select" class="w-full appearance-none bg-brand-gray/90 border border-gray-200/80 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-text-main focus:bg-white focus:outline-none focus:border-brand-orange cursor-pointer transition-all">
                             <option value="202618">Ciclo 18</option>
                             <option value="202701">Ciclo 1</option>
                         </select>
@@ -177,7 +182,7 @@
                 <div class="w-full sm:w-52">
                     <label for="area-select" class="block text-[10px] font-bold uppercase tracking-widest text-text-sec mb-1 pl-1">Área</label>
                     <div class="relative">
-                        <select id="area-select" class="w-full appearance-none bg-brand-gray border border-gray-200/80 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-text-main focus:bg-white focus:outline-none focus:border-brand-orange cursor-pointer transition-all">
+                        <select id="area-select" class="w-full appearance-none bg-brand-gray/90 border border-gray-200/80 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-text-main focus:bg-white focus:outline-none focus:border-brand-orange cursor-pointer transition-all">
                             <option value="">Todas las Áreas</option>
                         </select>
                         <i data-lucide="chevron-down" class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-sec pointer-events-none stroke-[2.5]"></i>
@@ -195,7 +200,7 @@
     <main id="main-content" class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-7 invisible">
 
         <!-- CENTRO DE ALERTAS DE STOCK -->
-        <section id="stock-alert-banner" class="hidden mb-6 rounded-2xl border border-amber-300/80 bg-gradient-to-r from-red-50/90 via-amber-50/90 to-white shadow-soft overflow-hidden animate-fade-in">
+        <section id="stock-alert-banner" class="hidden mb-7 rounded-2xl border border-amber-300/80 bg-gradient-to-r from-red-50/90 via-amber-50/90 to-white/95 backdrop-blur-sm shadow-soft overflow-hidden animate-fade-in">
             <div class="px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div class="flex items-start sm:items-center gap-3.5">
                     <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-700 shrink-0">
@@ -204,7 +209,7 @@
                     <div>
                         <div class="flex flex-wrap items-center gap-2">
                             <h2 id="alert-banner-title" class="text-sm font-extrabold text-text-main"></h2>
-                            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/80 text-text-sec border border-gray-200/70">Solo SKUs implementados</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/90 text-text-sec border border-gray-200/70">Solo SKUs implementados</span>
                         </div>
                         <p id="alert-banner-subtitle" class="text-xs text-text-sec mt-0.5"></p>
                     </div>
@@ -244,30 +249,34 @@
 
         <!-- VISTA DE RECTÁNGULOS POR ÁREA (PANTALLA PRINCIPAL DEL CICLO) -->
         <section id="areas-overview-section" class="hidden animate-fade-in">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
                 <div>
+                    <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.18em] text-brand-orange mb-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-brand-orange"></span>
+                        Vista por equipo
+                    </span>
                     <div class="flex flex-wrap items-center gap-2.5">
-                        <h2 class="text-lg sm:text-xl font-extrabold text-text-main tracking-tight">Áreas del <span id="areas-ciclo-title" class="text-brand-orange">Ciclo</span></h2>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-text-main tracking-tight">Áreas del <span id="areas-ciclo-title" class="text-brand-orange">Ciclo</span></h2>
                         <span id="cycle-summary-pills" class="inline-flex flex-wrap items-center gap-1.5"></span>
                     </div>
-                    <p class="text-xs text-text-sec mt-0.5">Seleccioná un área para explorar sus kits, componentes y cambios vigentes.</p>
+                    <p class="text-xs text-text-sec mt-1">Seleccioná un área para explorar sus kits, componentes y cambios vigentes.</p>
                 </div>
-                <button type="button" onclick="showAllKitsFlat()" class="self-start md:self-auto px-4 py-2.5 rounded-xl bg-white hover:bg-brand-light border border-gray-200 hover:border-brand-orange/40 text-xs font-bold text-text-sec hover:text-brand-orange transition-all cursor-pointer flex items-center gap-2 shadow-2xs shrink-0">
+                <button type="button" onclick="showAllKitsFlat()" class="self-start md:self-auto px-4 py-2.5 rounded-xl bg-white hover:bg-slate-900 border border-gray-200 hover:border-slate-900 text-xs font-bold text-text-main hover:text-white transition-all cursor-pointer flex items-center gap-2 shadow-soft shrink-0">
                     <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
                     <span>Ver todos los kits (<span id="total-cycle-kits-count">0</span>)</span>
                 </button>
             </div>
-            <div id="areas-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 items-stretch"></div>
+            <div id="areas-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 items-stretch"></div>
         </section>
 
         <!-- ENCABEZADO DE NAVEGACIÓN DENTRO DE UN ÁREA -->
-        <div id="area-drilldown-header" class="hidden mb-4 flex flex-wrap items-center justify-between gap-3 bg-white border border-gray-200/80 rounded-2xl px-4 py-3 shadow-2xs animate-fade-in">
+        <div id="area-drilldown-header" class="hidden mb-5 flex flex-wrap items-center justify-between gap-3 bg-white/90 backdrop-blur-sm border border-gray-200/80 rounded-2xl px-4 py-3.5 shadow-soft animate-fade-in">
             <div class="flex items-center gap-3 min-w-0">
-                <button type="button" onclick="backToAreas()" class="px-3 py-1.5 rounded-xl bg-brand-light hover:bg-brand-orange text-brand-orange hover:text-white text-xs font-extrabold transition-all cursor-pointer flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="backToAreas()" class="px-3.5 py-2 rounded-xl bg-brand-light hover:bg-brand-orange text-brand-orange hover:text-white text-xs font-extrabold transition-all cursor-pointer flex items-center gap-1.5 shrink-0">
                     <i data-lucide="arrow-left" class="w-3.5 h-3.5 stroke-[2.5]"></i>
                     <span>Áreas</span>
                 </button>
-                <div class="h-5 w-px bg-gray-200 shrink-0"></div>
+                <div class="h-6 w-px bg-gray-200 shrink-0"></div>
                 <div class="min-w-0">
                     <h2 id="drilldown-area-title" class="text-sm sm:text-base font-extrabold text-text-main truncate"></h2>
                     <p id="drilldown-area-subtitle" class="text-[11px] text-text-sec font-medium truncate"></p>
@@ -352,7 +361,7 @@
         <span id="copy-toast-text">Copiado</span>
     </div>
 
-    <footer id="main-footer" class="bg-white border-t border-gray-100 py-8 text-center px-4 invisible">
+    <footer id="main-footer" class="bg-white/80 backdrop-blur-sm border-t border-gray-100 py-8 text-center px-4 invisible">
         <p class="text-[10px] font-bold uppercase tracking-[0.3em] text-text-mut">&copy; <span id="year"></span> Natura &Co <span class="mx-2 opacity-30">|</span> Bien Estar Bien</p>
     </footer>
 
@@ -402,7 +411,7 @@
                     if (code && repoImageMap[code] && !seen.has(repoImageMap[code])) {
                         seen.add(repoImageMap[code]);
                         urls.push(repoImageMap[code]);
-                        break; // Una foto representativa por kit para variedad visual
+                        break;
                     }
                 }
                 if (urls.length >= maxThumbs) break;
@@ -463,7 +472,6 @@
                 return;
             }
 
-            // Buscar en qué ciclo aparece primero (priorizando el ciclo más reciente)
             const sortedDesc = [...db.ciclos].reverse();
             let targetCiclo = sortedDesc[0] || '';
             for (const c of sortedDesc) {
@@ -616,7 +624,6 @@
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-1">
                             <span class="text-[9px] font-bold uppercase tracking-widest ${isLatest ? 'text-orange-100' : 'text-slate-400'}">${formatCicloSub(c)}</span>
-                            ${isLatest ? '<span class="px-1.5 py-0.5 rounded bg-white text-brand-orange text-[8px] font-extrabold uppercase tracking-wider">Vigente</span>' : ''}
                         </div>
                         <span class="flex items-center justify-between text-base font-extrabold tracking-tight mb-3">
                             ${label}
@@ -908,7 +915,6 @@
             overviewSec.classList.remove('hidden');
             areasGrid.innerHTML = '';
 
-            // Agrupar kits del ciclo por Área respetando el orden de aparición
             const areaGroups = [];
             const groupMap = {};
 
@@ -936,55 +942,42 @@
                 if ((k.components || []).some(c => getCompStockStatus(c) === 'low')) g.low++;
             });
 
-            // Resumen ejecutivo del ciclo junto al título
             const totalChanged = cycleKits.filter(k => k.changesCount > 0).length;
             if (summaryPills) {
                 summaryPills.innerHTML = `
-                    <span class="px-2.5 py-0.5 rounded-full bg-white border border-gray-200 text-[11px] font-bold text-text-sec">${areaGroups.length} áreas</span>
-                    <span class="px-2.5 py-0.5 rounded-full bg-white border border-gray-200 text-[11px] font-bold text-text-sec">${cycleKits.length} ítems</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-white border border-gray-200 text-[11px] font-bold text-text-sec shadow-2xs">${areaGroups.length} áreas</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-white border border-gray-200 text-[11px] font-bold text-text-sec shadow-2xs">${cycleKits.length} ítems</span>
                     ${totalChanged > 0 ? `<span class="px-2.5 py-0.5 rounded-full bg-brand-light border border-brand-orange/20 text-[11px] font-extrabold text-brand-orange">${totalChanged} con cambios</span>` : ''}
                 `;
             }
-
-            const totalCycleItems = Math.max(cycleKits.length, 1);
 
             areaGroups.forEach(g => {
                 const card = document.createElement('button');
                 card.type = 'button';
                 card.onclick = () => enterArea(g.name);
-                card.className = 'group area-rect-card relative overflow-hidden h-full text-left rounded-2xl p-5 shadow-soft cursor-pointer flex flex-col justify-between min-h-[188px] focus:outline-none';
+                card.className = 'group area-rect-card relative overflow-hidden h-full text-left rounded-2xl p-5 shadow-soft cursor-pointer flex flex-col justify-between min-h-[178px] focus:outline-none';
 
-                // Franja superior según criticidad
-                let topAccent = 'bg-emerald-500/80';
-                let barColor = 'bg-emerald-500';
+                let topAccent = 'bg-emerald-500/85';
                 if (g.zero > 0) {
                     topAccent = 'bg-red-500';
-                    barColor = 'bg-red-500';
                 } else if (g.low > 0) {
                     topAccent = 'bg-amber-400';
-                    barColor = 'bg-amber-400';
                 } else if (g.changed > 0) {
                     topAccent = 'bg-brand-orange';
-                    barColor = 'bg-brand-orange';
                 }
 
-                // Miniaturas de productos del área
                 const thumbs = getAreaPreviewThumbs(g.kits, 4);
                 const extraThumbs = Math.max(0, g.total - thumbs.length);
                 const thumbsHtml = thumbs.length > 0
-                    ? `<div class="flex items-center justify-between gap-2 my-3">
-                        <div class="flex items-center -space-x-2">
-                            ${thumbs.map(src => `<div class="w-8 h-8 rounded-full bg-white border-2 border-white ring-1 ring-gray-200/90 shadow-2xs overflow-hidden flex items-center justify-center p-1"><img src="${src}" alt="" class="w-full h-full object-contain" /></div>`).join('')}
-                            ${extraThumbs > 0 ? `<div class="w-8 h-8 rounded-full bg-gray-100 group-hover:bg-white border-2 border-white ring-1 ring-gray-200/90 flex items-center justify-center text-[9px] font-extrabold text-text-sec">+${extraThumbs}</div>` : ''}
-                        </div>
-                        <span class="text-[10px] font-bold text-text-mut">${Math.round((g.total / totalCycleItems) * 100)}% del ciclo</span>
+                    ? `<div class="flex items-center -space-x-2 mt-3.5">
+                        ${thumbs.map(src => `<div class="w-8 h-8 rounded-full bg-white border-2 border-white ring-1 ring-gray-200/90 shadow-2xs overflow-hidden flex items-center justify-center p-1"><img src="${src}" alt="" class="w-full h-full object-contain" /></div>`).join('')}
+                        ${extraThumbs > 0 ? `<div class="w-8 h-8 rounded-full bg-gray-100 group-hover:bg-white border-2 border-white ring-1 ring-gray-200/90 flex items-center justify-center text-[9px] font-extrabold text-text-sec">+${extraThumbs}</div>` : ''}
                     </div>`
-                    : `<div class="flex items-center justify-between gap-2 my-3">
-                        <span class="text-[10px] font-semibold text-text-mut">Sin vista previa cargada</span>
-                        <span class="text-[10px] font-bold text-text-mut">${Math.round((g.total / totalCycleItems) * 100)}% del ciclo</span>
+                    : `<div class="mt-3.5">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gray-50 group-hover:bg-white/80 text-[10px] font-semibold text-text-mut">
+                            <i data-lucide="package" class="w-3 h-3"></i> Catálogo comercial
+                        </span>
                     </div>`;
-
-                const pct = Math.max(6, Math.round((g.total / totalCycleItems) * 100));
 
                 const badges = [];
                 if (g.zero > 0) {
@@ -1003,29 +996,27 @@
                 card.innerHTML = `
                     <div class="absolute top-0 left-0 right-0 h-1 ${topAccent}"></div>
                     <div>
-                        <div class="flex items-center justify-between gap-2 mb-2.5 pt-0.5">
-                            <div class="w-9 h-9 rounded-xl bg-brand-light group-hover:bg-brand-orange text-brand-orange group-hover:text-white flex items-center justify-center transition-colors shadow-2xs">
+                        <div class="flex items-center justify-between gap-2 mb-3 pt-0.5">
+                            <div class="w-10 h-10 rounded-xl bg-brand-light group-hover:bg-brand-orange text-brand-orange group-hover:text-white flex items-center justify-center transition-colors shadow-2xs">
                                 <i data-lucide="${getAreaIconName(g.name)}" class="w-4 h-4"></i>
                             </div>
-                            <span class="px-2.5 py-1 rounded-lg bg-gray-100 group-hover:bg-white/90 text-text-sec group-hover:text-brand-orange text-[11px] font-extrabold transition-colors">
+                            <span class="px-2.5 py-1 rounded-lg bg-gray-100 group-hover:bg-white text-text-sec group-hover:text-brand-orange text-[11px] font-extrabold transition-colors">
                                 ${g.total} ${g.total === 1 ? 'ítem' : 'ítems'}
                             </span>
                         </div>
-                        <h3 class="text-base font-extrabold text-text-main group-hover:text-brand-orange transition-colors leading-snug">${g.name}</h3>
-                        <p class="text-[11px] font-medium ${g.encargado ? 'text-text-sec' : 'text-text-mut'} mt-0.5 truncate">
-                            ${g.encargado ? `Resp: ${g.encargado}` : 'Activaciones comerciales'}
+                        <h3 class="text-[16px] font-extrabold text-text-main group-hover:text-brand-orange transition-colors leading-snug">${g.name}</h3>
+                        <p class="text-[11px] font-medium ${g.encargado ? 'text-text-sec' : 'text-text-mut'} mt-0.5 truncate flex items-center gap-1">
+                            <i data-lucide="user" class="w-3 h-3 opacity-60 shrink-0"></i>
+                            <span>${g.encargado || 'Equipo comercial'}</span>
                         </p>
                         ${thumbsHtml}
-                        <div class="w-full h-1 bg-gray-100 group-hover:bg-white/80 rounded-full overflow-hidden">
-                            <div class="h-full ${barColor} rounded-full transition-all" style="width: ${pct}%"></div>
-                        </div>
                     </div>
-                    <div class="pt-3 mt-3 border-t border-gray-100 group-hover:border-brand-orange/20 flex items-center justify-between gap-2">
+                    <div class="pt-3 mt-4 border-t border-gray-100 group-hover:border-brand-orange/20 flex items-center justify-between gap-2">
                         <div class="flex flex-wrap items-center gap-1.5">
                             ${badges.join('')}
                         </div>
-                        <span class="text-xs font-extrabold text-text-mut group-hover:text-brand-orange group-hover:translate-x-0.5 transition-all shrink-0 flex items-center gap-0.5">
-                            Entrar <i data-lucide="chevron-right" class="w-4 h-4 stroke-[2.5]"></i>
+                        <span class="w-7 h-7 rounded-full bg-gray-100 group-hover:bg-brand-orange text-text-sec group-hover:text-white flex items-center justify-center transition-all shrink-0">
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5 stroke-[2.5]"></i>
                         </span>
                     </div>`;
                 areasGrid.appendChild(card);
