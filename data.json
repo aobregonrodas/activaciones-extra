@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T16:47:39Z",
+  "updatedAt": "2026-12-18T17:08:36Z",
   "ciclos": [
     "202701",
     "202618"
@@ -4288,20 +4288,6 @@
       "components": [
         {
           "slot": 1,
-          "sku": "31488",
-          "desc": "UNA ESTOJO QUARTETO SOMBRAS LAVANDA",
-          "stock": 1224,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 2,
           "sku": "54378",
           "desc": "UNA BATOM MATTE INTRANSF ROUGE 6M",
           "stock": 841,
@@ -4315,12 +4301,26 @@
           "originalStockStatus": "unknown"
         },
         {
-          "slot": 3,
+          "slot": 2,
           "sku": "74058",
           "desc": "LUMINA SH QUIMICA TRATADOS 300ML LATAM",
           "stock": 678,
           "minStock": 1000,
           "stockStatus": "low",
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null,
+          "originalMinStock": null,
+          "originalStockStatus": "unknown"
+        },
+        {
+          "slot": 3,
+          "sku": "93615",
+          "desc": "ESSENCIAL CLASSICO MASC EDP 100ML LTM",
+          "stock": 5100,
+          "minStock": 1000,
+          "stockStatus": "ok",
           "changed": false,
           "originalSku": "",
           "originalDesc": "",
@@ -4423,7 +4423,7 @@
       "changesCount": 0,
       "components": [
         {
-          "slot": 2,
+          "slot": 1,
           "sku": "135896",
           "desc": "SEGNO IMPACT DEO PARFUM 100ML",
           "stock": 2963,
@@ -4437,7 +4437,7 @@
           "originalStockStatus": "unknown"
         },
         {
-          "slot": 3,
+          "slot": 2,
           "sku": "147461",
           "desc": "CHRONOS MINI ESFOLIANTE PSE 15G",
           "stock": 641,
@@ -4451,7 +4451,7 @@
           "originalStockStatus": "unknown"
         },
         {
-          "slot": 4,
+          "slot": 3,
           "sku": "148479",
           "desc": "EKOS EAU DE PARFUM ALMA 50ML",
           "stock": 1473,
@@ -4465,7 +4465,7 @@
           "originalStockStatus": "unknown"
         },
         {
-          "slot": 5,
+          "slot": 4,
           "sku": "158812",
           "desc": "AVON POWERSTAY TINTE CEJAS DARK BROWN",
           "stock": 8878,
@@ -4479,7 +4479,7 @@
           "originalStockStatus": "unknown"
         },
         {
-          "slot": 6,
+          "slot": 5,
           "sku": "174196",
           "desc": "LUMINA COND MASC ANTSSI PS 250ML PS",
           "stock": 9622,
@@ -4493,7 +4493,7 @@
           "originalStockStatus": "unknown"
         },
         {
-          "slot": 7,
+          "slot": 6,
           "sku": "174202",
           "desc": "EKOS HID MAOS MARAC 40G",
           "stock": 13239,
@@ -4507,7 +4507,7 @@
           "originalStockStatus": "unknown"
         },
         {
-          "slot": 8,
+          "slot": 7,
           "sku": "177400",
           "desc": "ESSENCIAL EAU PARFUM ATRAI MAS 100ML LTM",
           "stock": 239,
@@ -4521,10 +4521,24 @@
           "originalStockStatus": "unknown"
         },
         {
-          "slot": 9,
+          "slot": 8,
           "sku": "184838",
           "desc": "CTR DELINEADOR LIQUIDO NEGRO MET IMP",
           "stock": 16822,
+          "minStock": 1000,
+          "stockStatus": "ok",
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null,
+          "originalMinStock": null,
+          "originalStockStatus": "unknown"
+        },
+        {
+          "slot": 9,
+          "sku": "187747",
+          "desc": "AVON POLVO COMPCT ILUMINADOR ROSE GOLD",
+          "stock": 30554,
           "minStock": 1000,
           "stockStatus": "ok",
           "changed": false,
@@ -4545,21 +4559,7 @@
       "changesCount": 0,
       "components": [
         {
-          "slot": 2,
-          "sku": "187747",
-          "desc": "AVON POLVO COMPCT ILUMINADOR ROSE GOLD",
-          "stock": 30554,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 3,
+          "slot": 1,
           "sku": "187748",
           "desc": "AVON BRONCEADOR EN POLVO SUN SOAKED",
           "stock": 16522,
@@ -4573,7 +4573,7 @@
           "originalStockStatus": "unknown"
         },
         {
-          "slot": 4,
+          "slot": 2,
           "sku": "189452",
           "desc": "TODODIA DES ROLLON SEM PERFUME 70ML ARG",
           "stock": 527921,
@@ -4587,7 +4587,7 @@
           "originalStockStatus": "unknown"
         },
         {
-          "slot": 5,
+          "slot": 3,
           "sku": "204458",
           "desc": "LUNA EDT NUIT 75ML LTM",
           "stock": 24924,
@@ -4601,7 +4601,7 @@
           "originalStockStatus": "unknown"
         },
         {
-          "slot": 6,
+          "slot": 4,
           "sku": "207501",
           "desc": "AVON ULTRA ESMALTE UÑAS NUDE SECRET",
           "stock": 5316,
@@ -4615,7 +4615,7 @@
           "originalStockStatus": "unknown"
         },
         {
-          "slot": 7,
+          "slot": 5,
           "sku": "207551",
           "desc": "TTA EVERLASTING EDP PARA ELLA 50ML",
           "stock": 9160,
@@ -4629,7 +4629,7 @@
           "originalStockStatus": "unknown"
         },
         {
-          "slot": 8,
+          "slot": 6,
           "sku": "207577",
           "desc": "FAR AWAY MOON EDP PARA ELLA 50ML",
           "stock": 4529,
@@ -4643,10 +4643,38 @@
           "originalStockStatus": "unknown"
         },
         {
-          "slot": 9,
+          "slot": 7,
           "sku": "207616",
           "desc": "ANEW POWER CREMA CONTORNO DE OJOS 15G",
           "stock": 9381,
+          "minStock": 1000,
+          "stockStatus": "ok",
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null,
+          "originalMinStock": null,
+          "originalStockStatus": "unknown"
+        },
+        {
+          "slot": 8,
+          "sku": "207683",
+          "desc": "ADV TECH ARGAN MASCARILLA TRATAMIE 150ML",
+          "stock": 17972,
+          "minStock": 1000,
+          "stockStatus": "ok",
+          "changed": false,
+          "originalSku": "",
+          "originalDesc": "",
+          "originalStock": null,
+          "originalMinStock": null,
+          "originalStockStatus": "unknown"
+        },
+        {
+          "slot": 9,
+          "sku": "207705",
+          "desc": "ANEW AGUA MICELAR FACIAL 150ML",
+          "stock": 27332,
           "minStock": 1000,
           "stockStatus": "ok",
           "changed": false,
@@ -4667,35 +4695,7 @@
       "changesCount": 0,
       "components": [
         {
-          "slot": 2,
-          "sku": "207683",
-          "desc": "ADV TECH ARGAN MASCARILLA TRATAMIE 150ML",
-          "stock": 17972,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 3,
-          "sku": "207705",
-          "desc": "ANEW AGUA MICELAR FACIAL 150ML",
-          "stock": 27332,
-          "minStock": 1000,
-          "stockStatus": "ok",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 4,
+          "slot": 1,
           "sku": "207722",
           "desc": "FOOTWORKS CR HIDRATANT NOCTURNA PIES 80G",
           "stock": 9497,
@@ -4709,10 +4709,10 @@
           "originalStockStatus": "unknown"
         },
         {
-          "slot": 5,
-          "sku": "207744",
-          "desc": "AVON CARE FIRMEZA CREMA CORPORAL 400ML",
-          "stock": 15289,
+          "slot": 2,
+          "sku": "207722",
+          "desc": "FOOTWORKS CR HIDRATANT NOCTURNA PIES 80G",
+          "stock": 9497,
           "minStock": 1000,
           "stockStatus": "ok",
           "changed": false,
@@ -4723,7 +4723,7 @@
           "originalStockStatus": "unknown"
         },
         {
-          "slot": 6,
+          "slot": 3,
           "sku": "207799",
           "desc": "AVON CARE CREMA MANOS SILICONA 75G",
           "stock": 25938,
@@ -4737,7 +4737,7 @@
           "originalStockStatus": "unknown"
         },
         {
-          "slot": 7,
+          "slot": 4,
           "sku": "236362",
           "desc": "MUSK EDT PROVISORIO M 75ML",
           "stock": 14539,
