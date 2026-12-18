@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T12:09:59Z",
+  "updatedAt": "2026-12-18T13:01:00Z",
   "ciclos": [
     "202701",
     "202618"
@@ -3404,7 +3404,7 @@
       "encargado": "Melina Domengue",
       "kitCode": "289406",
       "kitDesc": "Kit de Inicios",
-      "changesCount": 0,
+      "changesCount": 1,
       "components": [
         {
           "slot": 1,
@@ -3422,17 +3422,17 @@
         },
         {
           "slot": 2,
-          "sku": "5852",
-          "desc": "TODODIA SAB LIQ FRAMBOESA 300ML MEX",
-          "stock": -942,
+          "sku": "5857",
+          "desc": "TODODIA SAB LIQ FRUVERME 300ML",
+          "stock": 472,
           "minStock": 1000,
-          "stockStatus": "zero",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
+          "stockStatus": "low",
+          "changed": true,
+          "originalSku": "5852",
+          "originalDesc": "TODODIA SAB LIQ FRAMBOESA 300ML MEX",
+          "originalStock": -942,
+          "originalMinStock": 1000,
+          "originalStockStatus": "zero"
         }
       ]
     },
@@ -3442,7 +3442,7 @@
       "encargado": "Melina Domengue",
       "kitCode": "289406",
       "kitDesc": "Amarre Inicios / Reinicios C18 (Pedido Avon)",
-      "changesCount": 0,
+      "changesCount": 1,
       "components": [
         {
           "slot": 1,
@@ -3460,17 +3460,17 @@
         },
         {
           "slot": 2,
-          "sku": "5852",
-          "desc": "TODODIA SAB LIQ FRAMBOESA 300ML MEX",
-          "stock": -942,
+          "sku": "5857",
+          "desc": "TODODIA SAB LIQ FRUVERME 300ML",
+          "stock": 472,
           "minStock": 1000,
-          "stockStatus": "zero",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
+          "stockStatus": "low",
+          "changed": true,
+          "originalSku": "5852",
+          "originalDesc": "TODODIA SAB LIQ FRAMBOESA 300ML MEX",
+          "originalStock": -942,
+          "originalMinStock": 1000,
+          "originalStockStatus": "zero"
         }
       ]
     },
@@ -3480,7 +3480,7 @@
       "encargado": "Melina Domengue",
       "kitCode": "289407",
       "kitDesc": "Kit de Inicios",
-      "changesCount": 0,
+      "changesCount": 1,
       "components": [
         {
           "slot": 1,
@@ -3498,17 +3498,17 @@
         },
         {
           "slot": 2,
-          "sku": "5852",
-          "desc": "TODODIA SAB LIQ FRAMBOESA 300ML MEX",
-          "stock": -942,
+          "sku": "5857",
+          "desc": "TODODIA SAB LIQ FRUVERME 300ML",
+          "stock": 472,
           "minStock": 1000,
-          "stockStatus": "zero",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
+          "stockStatus": "low",
+          "changed": true,
+          "originalSku": "5852",
+          "originalDesc": "TODODIA SAB LIQ FRAMBOESA 300ML MEX",
+          "originalStock": -942,
+          "originalMinStock": 1000,
+          "originalStockStatus": "zero"
         }
       ]
     },
@@ -3518,7 +3518,7 @@
       "encargado": "Melina Domengue",
       "kitCode": "289407",
       "kitDesc": "Amarre Inicios / Reinicios C18 (Pedido Natura)",
-      "changesCount": 0,
+      "changesCount": 1,
       "components": [
         {
           "slot": 1,
@@ -3536,17 +3536,17 @@
         },
         {
           "slot": 2,
-          "sku": "5852",
-          "desc": "TODODIA SAB LIQ FRAMBOESA 300ML MEX",
-          "stock": -942,
+          "sku": "5857",
+          "desc": "TODODIA SAB LIQ FRUVERME 300ML",
+          "stock": 472,
           "minStock": 1000,
-          "stockStatus": "zero",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
+          "stockStatus": "low",
+          "changed": true,
+          "originalSku": "5852",
+          "originalDesc": "TODODIA SAB LIQ FRAMBOESA 300ML MEX",
+          "originalStock": -942,
+          "originalMinStock": 1000,
+          "originalStockStatus": "zero"
         }
       ]
     },
