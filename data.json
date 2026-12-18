@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T18:03:17Z",
+  "updatedAt": "2026-12-18T18:21:19Z",
   "ciclos": [
     "202701",
     "202618"
@@ -1830,7 +1830,7 @@
       "encargado": "Melina Domengue",
       "kitCode": "289397",
       "kitDesc": "Premio por Indicar cbs",
-      "changesCount": 0,
+      "changesCount": 1,
       "components": [
         {
           "slot": 1,
@@ -1862,17 +1862,17 @@
         },
         {
           "slot": 3,
-          "sku": "148472",
-          "desc": "UNA BATOM ULTRA CARE 24H ROSA 2C 7ML 7ML",
-          "stock": 788,
+          "sku": "164821",
+          "desc": "UNA GLOSS LABIAL HID ATIVA ROSA 2 5ML",
+          "stock": 2141,
           "minStock": 1000,
-          "stockStatus": "low",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
+          "stockStatus": "ok",
+          "changed": true,
+          "originalSku": "148472",
+          "originalDesc": "UNA BATOM ULTRA CARE 24H ROSA 2C 7ML 7ML",
+          "originalStock": 788,
+          "originalMinStock": 1000,
+          "originalStockStatus": "low"
         }
       ]
     },
@@ -1882,7 +1882,7 @@
       "encargado": "Melina Domengue",
       "kitCode": "289397",
       "kitDesc": "Invita y Gana C15 - 17 - pedido avon",
-      "changesCount": 0,
+      "changesCount": 1,
       "components": [
         {
           "slot": 1,
@@ -1914,17 +1914,17 @@
         },
         {
           "slot": 3,
-          "sku": "148472",
-          "desc": "UNA BATOM ULTRA CARE 24H ROSA 2C 7ML 7ML",
-          "stock": 788,
+          "sku": "164821",
+          "desc": "UNA GLOSS LABIAL HID ATIVA ROSA 2 5ML",
+          "stock": 2141,
           "minStock": 1000,
-          "stockStatus": "low",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
+          "stockStatus": "ok",
+          "changed": true,
+          "originalSku": "148472",
+          "originalDesc": "UNA BATOM ULTRA CARE 24H ROSA 2C 7ML 7ML",
+          "originalStock": 788,
+          "originalMinStock": 1000,
+          "originalStockStatus": "low"
         }
       ]
     },
@@ -2476,7 +2476,7 @@
       "encargado": "Melina Domengue",
       "kitCode": "289399",
       "kitDesc": "Premio por Indicar cbs",
-      "changesCount": 0,
+      "changesCount": 1,
       "components": [
         {
           "slot": 1,
@@ -2508,17 +2508,17 @@
         },
         {
           "slot": 3,
-          "sku": "148472",
-          "desc": "UNA BATOM ULTRA CARE 24H ROSA 2C 7ML 7ML",
-          "stock": 788,
+          "sku": "164821",
+          "desc": "UNA GLOSS LABIAL HID ATIVA ROSA 2 5ML",
+          "stock": 2141,
           "minStock": 1000,
-          "stockStatus": "low",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
+          "stockStatus": "ok",
+          "changed": true,
+          "originalSku": "148472",
+          "originalDesc": "UNA BATOM ULTRA CARE 24H ROSA 2C 7ML 7ML",
+          "originalStock": 788,
+          "originalMinStock": 1000,
+          "originalStockStatus": "low"
         }
       ]
     },
@@ -2528,7 +2528,7 @@
       "encargado": "Melina Domengue",
       "kitCode": "289399",
       "kitDesc": "Invita y Gana C15 - 17 - pedido natura",
-      "changesCount": 0,
+      "changesCount": 1,
       "components": [
         {
           "slot": 1,
@@ -2560,17 +2560,17 @@
         },
         {
           "slot": 3,
-          "sku": "148472",
-          "desc": "UNA BATOM ULTRA CARE 24H ROSA 2C 7ML 7ML",
-          "stock": 788,
+          "sku": "164821",
+          "desc": "UNA GLOSS LABIAL HID ATIVA ROSA 2 5ML",
+          "stock": 2141,
           "minStock": 1000,
-          "stockStatus": "low",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
+          "stockStatus": "ok",
+          "changed": true,
+          "originalSku": "148472",
+          "originalDesc": "UNA BATOM ULTRA CARE 24H ROSA 2C 7ML 7ML",
+          "originalStock": 788,
+          "originalMinStock": 1000,
+          "originalStockStatus": "low"
         }
       ]
     },
@@ -3406,7 +3406,7 @@
       "encargado": "Melina Domengue",
       "kitCode": "289406",
       "kitDesc": "Kit de Inicios",
-      "changesCount": 1,
+      "changesCount": 0,
       "components": [
         {
           "slot": 1,
@@ -3421,20 +3421,6 @@
           "originalStock": null,
           "originalMinStock": null,
           "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 2,
-          "sku": "5857",
-          "desc": "TODODIA SAB LIQ FRUVERME 300ML",
-          "stock": 359,
-          "minStock": 1000,
-          "stockStatus": "low",
-          "changed": true,
-          "originalSku": "5852",
-          "originalDesc": "TODODIA SAB LIQ FRAMBOESA 300ML MEX",
-          "originalStock": -799,
-          "originalMinStock": 1000,
-          "originalStockStatus": "zero"
         }
       ]
     },
@@ -3444,7 +3430,7 @@
       "encargado": "Melina Domengue",
       "kitCode": "289406",
       "kitDesc": "Amarre Inicios / Reinicios C18 (Pedido Avon)",
-      "changesCount": 1,
+      "changesCount": 0,
       "components": [
         {
           "slot": 1,
@@ -3459,20 +3445,6 @@
           "originalStock": null,
           "originalMinStock": null,
           "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 2,
-          "sku": "5857",
-          "desc": "TODODIA SAB LIQ FRUVERME 300ML",
-          "stock": 359,
-          "minStock": 1000,
-          "stockStatus": "low",
-          "changed": true,
-          "originalSku": "5852",
-          "originalDesc": "TODODIA SAB LIQ FRAMBOESA 300ML MEX",
-          "originalStock": -799,
-          "originalMinStock": 1000,
-          "originalStockStatus": "zero"
         }
       ]
     },
@@ -3482,7 +3454,7 @@
       "encargado": "Melina Domengue",
       "kitCode": "289407",
       "kitDesc": "Kit de Inicios",
-      "changesCount": 1,
+      "changesCount": 0,
       "components": [
         {
           "slot": 1,
@@ -3497,20 +3469,6 @@
           "originalStock": null,
           "originalMinStock": null,
           "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 2,
-          "sku": "5857",
-          "desc": "TODODIA SAB LIQ FRUVERME 300ML",
-          "stock": 359,
-          "minStock": 1000,
-          "stockStatus": "low",
-          "changed": true,
-          "originalSku": "5852",
-          "originalDesc": "TODODIA SAB LIQ FRAMBOESA 300ML MEX",
-          "originalStock": -799,
-          "originalMinStock": 1000,
-          "originalStockStatus": "zero"
         }
       ]
     },
@@ -3520,7 +3478,7 @@
       "encargado": "Melina Domengue",
       "kitCode": "289407",
       "kitDesc": "Amarre Inicios / Reinicios C18 (Pedido Natura)",
-      "changesCount": 1,
+      "changesCount": 0,
       "components": [
         {
           "slot": 1,
@@ -3535,20 +3493,6 @@
           "originalStock": null,
           "originalMinStock": null,
           "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 2,
-          "sku": "5857",
-          "desc": "TODODIA SAB LIQ FRUVERME 300ML",
-          "stock": 359,
-          "minStock": 1000,
-          "stockStatus": "low",
-          "changed": true,
-          "originalSku": "5852",
-          "originalDesc": "TODODIA SAB LIQ FRAMBOESA 300ML MEX",
-          "originalStock": -799,
-          "originalMinStock": 1000,
-          "originalStockStatus": "zero"
         }
       ]
     },
