@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T17:08:36Z",
+  "updatedAt": "2026-12-18T18:03:17Z",
   "ciclos": [
     "202701",
     "202618"
@@ -4284,35 +4284,35 @@
       "encargado": "Tomas Grosso",
       "kitCode": "93213",
       "kitDesc": "Reconocimiento Accion - BLOQUE 1",
-      "changesCount": 0,
+      "changesCount": 3,
       "components": [
         {
           "slot": 1,
-          "sku": "54378",
-          "desc": "UNA BATOM MATTE INTRANSF ROUGE 6M",
-          "stock": 841,
+          "sku": "54395",
+          "desc": "UNA BATOM MATTE INTRANSF ROUGE 4M",
+          "stock": 2786,
           "minStock": 1000,
-          "stockStatus": "low",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
+          "stockStatus": "ok",
+          "changed": true,
+          "originalSku": "54378",
+          "originalDesc": "UNA BATOM MATTE INTRANSF ROUGE 6M",
+          "originalStock": 841,
+          "originalMinStock": 1000,
+          "originalStockStatus": "low"
         },
         {
           "slot": 2,
-          "sku": "74058",
-          "desc": "LUMINA SH QUIMICA TRATADOS 300ML LATAM",
-          "stock": 678,
+          "sku": "148170",
+          "desc": "LUMINA SH RECONSTRUCAO 300ML ARG",
+          "stock": 1818,
           "minStock": 1000,
-          "stockStatus": "low",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
+          "stockStatus": "ok",
+          "changed": true,
+          "originalSku": "74058",
+          "originalDesc": "LUMINA SH QUIMICA TRATADOS 300ML LATAM",
+          "originalStock": 678,
+          "originalMinStock": 1000,
+          "originalStockStatus": "low"
         },
         {
           "slot": 3,
@@ -4372,17 +4372,17 @@
         },
         {
           "slot": 7,
-          "sku": "132669",
-          "desc": "EKOS HIDRA DES CORP MARACUJA 400ML LTM",
-          "stock": 91,
+          "sku": "203390",
+          "desc": "EKOS DES HID TUKUMA 400ML",
+          "stock": 41646,
           "minStock": 1000,
-          "stockStatus": "low",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
+          "stockStatus": "ok",
+          "changed": true,
+          "originalSku": "132669",
+          "originalDesc": "EKOS HIDRA DES CORP MARACUJA 400ML LTM",
+          "originalStock": 91,
+          "originalMinStock": 1000,
+          "originalStockStatus": "low"
         },
         {
           "slot": 8,
@@ -4420,7 +4420,7 @@
       "encargado": "Tomas Grosso",
       "kitCode": "93213",
       "kitDesc": "Reconocimiento Accion - BLOQUE 2",
-      "changesCount": 0,
+      "changesCount": 2,
       "components": [
         {
           "slot": 1,
@@ -4438,17 +4438,17 @@
         },
         {
           "slot": 2,
-          "sku": "147461",
-          "desc": "CHRONOS MINI ESFOLIANTE PSE 15G",
-          "stock": 641,
+          "sku": "135057",
+          "desc": "CHRONOS D ESFOL TRIPLA ACAO PS 50G",
+          "stock": 8094,
           "minStock": 1000,
-          "stockStatus": "low",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
+          "stockStatus": "ok",
+          "changed": true,
+          "originalSku": "147461",
+          "originalDesc": "CHRONOS MINI ESFOLIANTE PSE 15G",
+          "originalStock": 641,
+          "originalMinStock": 1000,
+          "originalStockStatus": "low"
         },
         {
           "slot": 3,
@@ -4508,17 +4508,17 @@
         },
         {
           "slot": 7,
-          "sku": "177400",
-          "desc": "ESSENCIAL EAU PARFUM ATRAI MAS 100ML LTM",
-          "stock": 239,
+          "sku": "93615",
+          "desc": "ESSENCIAL CLASSICO MASC EDP 100ML LTM",
+          "stock": 5100,
           "minStock": 1000,
-          "stockStatus": "low",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
+          "stockStatus": "ok",
+          "changed": true,
+          "originalSku": "177400",
+          "originalDesc": "ESSENCIAL EAU PARFUM ATRAI MAS 100ML LTM",
+          "originalStock": 239,
+          "originalMinStock": 1000,
+          "originalStockStatus": "low"
         },
         {
           "slot": 8,
