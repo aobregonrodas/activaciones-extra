@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T18:21:19Z",
+  "updatedAt": "2026-12-18T18:25:14Z",
   "ciclos": [
     "202701",
     "202618"
@@ -3578,7 +3578,7 @@
       "encargado": "Melina Domengue",
       "kitCode": "289411",
       "kitDesc": "Premio por Indicar cbs",
-      "changesCount": 2,
+      "changesCount": 1,
       "components": [
         {
           "slot": 1,
@@ -3677,20 +3677,6 @@
           "originalStock": null,
           "originalMinStock": null,
           "originalStockStatus": "unknown"
-        },
-        {
-          "slot": 8,
-          "sku": "59313",
-          "desc": "UNA PRIMER BLUR BF 30ML",
-          "stock": 269,
-          "minStock": 1000,
-          "stockStatus": "low",
-          "changed": true,
-          "originalSku": "118797",
-          "originalDesc": "UNA PRIMER FACIAL FPS 40",
-          "originalStock": 223,
-          "originalMinStock": 1000,
-          "originalStockStatus": "low"
         }
       ]
     },
