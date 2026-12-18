@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T16:42:10Z",
+  "updatedAt": "2026-12-18T16:46:12Z",
   "ciclos": [
     "202701",
     "202618"
@@ -3837,10 +3837,10 @@
         {
           "slot": 1,
           "sku": "299453",
-          "desc": "SET TOALLAS PLAYERAS IYG N",
+          "desc": "SABANAS IYG",
           "stock": 500,
-          "minStock": 1000,
-          "stockStatus": "low",
+          "minStock": 200,
+          "stockStatus": "ok",
           "changed": false,
           "originalSku": "",
           "originalDesc": "",
@@ -3889,10 +3889,10 @@
         {
           "slot": 1,
           "sku": "299453",
-          "desc": "SET TOALLAS PLAYERAS IYG N",
+          "desc": "SABANAS IYG",
           "stock": 500,
-          "minStock": 1000,
-          "stockStatus": "low",
+          "minStock": 200,
+          "stockStatus": "ok",
           "changed": false,
           "originalSku": "",
           "originalDesc": "",
