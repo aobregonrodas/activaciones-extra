@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T13:25:37Z",
+  "updatedAt": "2026-12-18T14:26:28Z",
   "ciclos": [
     "202701",
     "202618"
@@ -3835,10 +3835,10 @@
         {
           "slot": 1,
           "sku": "299453",
-          "desc": "Producto 299453",
+          "desc": "SET TOALLAS PLAYERAS IYG N",
           "stock": 500,
-          "minStock": 1000,
-          "stockStatus": "low",
+          "minStock": 500,
+          "stockStatus": "ok",
           "changed": false,
           "originalSku": "",
           "originalDesc": "",
@@ -3887,10 +3887,10 @@
         {
           "slot": 1,
           "sku": "299453",
-          "desc": "Producto 299453",
+          "desc": "SET TOALLAS PLAYERAS IYG N",
           "stock": 500,
-          "minStock": 1000,
-          "stockStatus": "low",
+          "minStock": 500,
+          "stockStatus": "ok",
           "changed": false,
           "originalSku": "",
           "originalDesc": "",
@@ -3939,7 +3939,7 @@
         {
           "slot": 1,
           "sku": "298014",
-          "desc": "Producto 298014",
+          "desc": "SET TOALLAS PLAYERAS IYG N",
           "stock": 774,
           "minStock": 1000,
           "stockStatus": "low",
@@ -3977,7 +3977,7 @@
         {
           "slot": 1,
           "sku": "298014",
-          "desc": "Producto 298014",
+          "desc": "SET TOALLAS PLAYERAS IYG N",
           "stock": 774,
           "minStock": 1000,
           "stockStatus": "low",
@@ -4241,8 +4241,8 @@
           "sku": "17821",
           "desc": "BIROME ZAFIRO ARG",
           "stock": 264,
-          "minStock": 1000,
-          "stockStatus": "low",
+          "minStock": 100,
+          "stockStatus": "ok",
           "changed": false,
           "originalSku": "",
           "originalDesc": "",
