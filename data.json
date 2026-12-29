@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T12:09:56Z",
+  "updatedAt": "2026-12-29T15:53:48Z",
   "ciclos": [
     "202701"
   ],
@@ -701,11 +701,11 @@
         },
         {
           "slot": 3,
-          "sku": "207622",
-          "desc": "ANEW HID ANTIS POWER 50G ARG",
-          "stock": 174,
-          "minStock": 500,
-          "stockStatus": "low",
+          "sku": "201541",
+          "desc": "ANEW SERUM PLATINIUM",
+          "stock": 8383,
+          "minStock": 1000,
+          "stockStatus": "ok",
           "changed": true,
           "originalSku": "207623",
           "originalDesc": "ANEW VITAMINA C SÉRUM FAC ANTIOXIDA 30ML",
@@ -2513,45 +2513,21 @@
       "encargado": "Catalina Pelella",
       "kitCode": "SIN-COD-50",
       "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
-      "changesCount": 0,
+      "changesCount": 1,
       "components": [
         {
           "slot": 1,
-          "sku": "6067",
-          "desc": "HUMOR BEIJO DE HUMOR MASC EDT AMO 3x1mlML",
-          "stock": 228,
+          "sku": "203312",
+          "desc": "HUMOR AMS EDT FESTIVAL PG 3X1ML TERC LTM",
+          "stock": 54106,
           "minStock": 1000,
-          "stockStatus": "low",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        }
-      ]
-    },
-    {
-      "ciclo": "202701",
-      "area": "Muestras",
-      "encargado": "Catalina Pelella",
-      "kitCode": "SIN-COD-51",
-      "kitDesc": "Regalo por pasar pedido de Natura - Muestras de regalo",
-      "changesCount": 0,
-      "components": [
-        {
-          "slot": 1,
-          "sku": "6059",
-          "desc": "HUMOR BEIJO DE HUMOR FEM EDT AMO 3X1ML",
-          "stock": -592,
-          "minStock": 1000,
-          "stockStatus": "zero",
-          "changed": false,
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
+          "stockStatus": "ok",
+          "changed": true,
+          "originalSku": "6059",
+          "originalDesc": "HUMOR BEIJO DE HUMOR FEM EDT AMO 3X1ML",
+          "originalStock": -592,
+          "originalMinStock": 1000,
+          "originalStockStatus": "zero"
         }
       ]
     },
