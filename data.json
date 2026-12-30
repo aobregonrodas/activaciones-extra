@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T16:24:23Z",
+  "updatedAt": "2026-12-30T12:05:35Z",
   "ciclos": [
     "202701"
   ],
@@ -2520,13 +2520,13 @@
           "sku": "203312",
           "desc": "HUMOR AMS EDT FESTIVAL PG 3X1ML TERC LTM",
           "stock": 52224,
-          "minStock": 1000,
+          "minStock": 5000,
           "stockStatus": "ok",
           "changed": true,
           "originalSku": "6059",
           "originalDesc": "HUMOR BEIJO DE HUMOR FEM EDT AMO 3X1ML",
           "originalStock": 507,
-          "originalMinStock": 1000,
+          "originalMinStock": 5000,
           "originalStockStatus": "low"
         }
       ]
