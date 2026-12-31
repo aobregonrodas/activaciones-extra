@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T17:09:05Z",
+  "updatedAt": "2026-12-31T12:05:31Z",
   "ciclos": [
     "202702A",
     "202701"
@@ -4384,34 +4384,6 @@
     },
     {
       "ciclo": "202702A",
-      "area": "Campañas",
-      "encargado": "Camila Cassano",
-      "kitCode": "SIN-COD-80",
-      "kitDesc": "Materiales de Apoyo",
-      "changesCount": 0,
-      "removedCount": 0,
-      "components": [
-        {
-          "slot": 1,
-          "sku": "123274",
-          "desc": "ESTUCHE PARA MUESTRAS ARGENTINA 2022",
-          "stock": 0,
-          "minStock": 1000,
-          "stockStatus": "zero",
-          "changed": false,
-          "removed": false,
-          "removedReason": "",
-          "removedNote": "",
-          "originalSku": "",
-          "originalDesc": "",
-          "originalStock": null,
-          "originalMinStock": null,
-          "originalStockStatus": "unknown"
-        }
-      ]
-    },
-    {
-      "ciclo": "202702A",
       "area": "Modelos Comerciales",
       "encargado": "",
       "kitCode": "306749",
@@ -4594,7 +4566,7 @@
       "ciclo": "202702A",
       "area": "Muestras",
       "encargado": "Catalina Pelella",
-      "kitCode": "SIN-COD-85",
+      "kitCode": "SIN-COD-84",
       "kitDesc": "Muestras de regalos",
       "changesCount": 0,
       "removedCount": 0,
@@ -4622,7 +4594,7 @@
       "ciclo": "202702A",
       "area": "Muestras",
       "encargado": "Catalina Pelella",
-      "kitCode": "SIN-COD-86",
+      "kitCode": "SIN-COD-85",
       "kitDesc": "Muestras de regalos",
       "changesCount": 0,
       "removedCount": 0,
